@@ -8,6 +8,7 @@ const ROUTED_PAGES: Record<string, string> = {
   careers: 'Careers',
   use: 'Use Galaxy',
   'events/archive': 'Events Archive',
+  'projects/esg4stars': 'ESG4Stars',
 };
 
 // Each hub-hosted subsite has a home page (/eu/, /us/, ...) titled by its landing-page label
