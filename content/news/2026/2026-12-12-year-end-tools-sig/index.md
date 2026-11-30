@@ -5,7 +5,7 @@ tease: "Our first full year as a SIG: 100+ new tools, smoother IUC reviews, a ne
 hide_tease: false
 tags:
   - tools
-  - iuc
+  - year-in-review
   - community
   - sig
   - training
