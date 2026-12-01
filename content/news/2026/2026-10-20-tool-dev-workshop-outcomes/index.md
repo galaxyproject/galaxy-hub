@@ -83,6 +83,6 @@ We also asked how to improve the next edition, and we are taking the suggestions
 
 ## Thank you!
 
-A huge thank you to everyone who made these three days possible: our trainers Matthias Bernt, Pavan Videm, Rand Zoabi, Amirhossein Nilchi, and Paul Zierep, and the organisers Saim Momin, Matthias Bernt, and Paul Zierep. Thanks also to [de.NBI (ELIXIR Germany)](https://www.denbi.de/) for their generous support, and of course to all participants for their curiosity and energy.
+A huge thank you to everyone who made these three days possible: our trainers [@bernt-matthias](https://github.com/bernt-matthias), [@pavanvidem](https://github.com/pavanvidem), [@RZ9082](https://github.com/RZ9082), [@nilchia](https://github.com/nilchia), and [@paulzierep](https://github.com/paulzierep), and the organisers [@SaimMomin12](https://github.com/SaimMomin12), [@bernt-matthias](https://github.com/bernt-matthias), and [@paulzierep](https://github.com/paulzierep). Thanks also to [de.NBI (ELIXIR Germany)](https://www.denbi.de/) for their generous support, and of course to all participants for their curiosity and energy.
 
 If you could not make it this time: the [Galaxy Tool Developer's SIG](https://galaxyproject.org/community/sig/tool-developers/) meets regularly, the community hangs out in the [Galaxy Matrix channels](https://matrix.to/#/#galaxyproject:matrix.org), and the [IUC repository](https://github.com/galaxyproject/tools-iuc) always has open tool requests waiting for a first contribution. We would love to see you at the next edition!
