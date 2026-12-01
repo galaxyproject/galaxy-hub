@@ -1,6 +1,6 @@
 ---
 title: Verifiable Agentic Science on Public Infrastructure
-date: '2026-10-30'
+date: '2026-12-01'
 tease: Pairing coding agents with public Galaxy infrastructure leaves a reproducibility
   trail anyone can inspect, from tool choice to final dataset.
 hide_tease: false
@@ -70,6 +70,7 @@ We evaluated this architecture across seven biological investigations and an eig
 Read the full preprint, then follow the trail yourself—every history, session log, and workflow is public.
 
 - **[Read the Preprint on bioRxiv](https://www.biorxiv.org/content/10.64898/2026.10.26.761864v1)**
+- **[Connect Your AI Agent to Galaxy in 2 Minutes](/agents/)**
 
 ## Citation
 
