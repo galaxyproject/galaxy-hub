@@ -9,7 +9,7 @@ Partners can show parts of the [ESG4Stars](/projects/esg4stars/) overview on the
 
 Each part has its own address under `https://galaxyproject.org/bare/projects/esg4stars/`:
 
-- `head/`: name, status and project facts
+- `head/`: name, status and project facts, with a "Learn more" link to the whole overview
 - `pillars/`: the five pillars
 - `architecture/`: project architecture (work streams)
 - `partners/`: the partner table
@@ -50,7 +50,7 @@ The frame does not resize itself, so set a fixed height. These values fit today'
 
 | Part          | Desktop (px) | Phone (px) | Grows with                                  |
 | ------------- | -----------: | ---------: | ------------------------------------------- |
-| head          |          580 |        580 | number of project facts                     |
+| head          |          615 |        615 | number of project facts                     |
 | pillars       |          380 |        590 | number of pillars                           |
 | architecture  |          460 |        750 | number of work streams                      |
 | partners      |         1060 |       2060 | each partner: +70 px desktop, +160 px phone |
