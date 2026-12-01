@@ -1,7 +1,7 @@
 ---
 title: 'Blinded Agentic Peer Review at Scale: Strengthening Manuscripts with BARS,
   Coming Soon to Galaxy'
-date: '2026-11-05'
+date: '2026-12-05'
 tease: Blinded agentic review with BARS offers a fast four-cent quality check—available
   now and coming soon to usegalaxy.org.
 hide_tease: false
