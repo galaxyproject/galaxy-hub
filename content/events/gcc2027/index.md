@@ -25,10 +25,6 @@ contributions:
   }
 
   @container (max-width: 480px) {
-    .gcc-hero__date {
-      flex-direction: column;
-    }
-
     .gcc-hero__location-extra {
       display: none;
     }
@@ -45,23 +41,24 @@ contributions:
   }
 `}</style>
 
+{/* TODO: Add a rotating/carousel-like alert once open, e.g. Register / Submit an abstract / Apply for a fellowship */}
+
 <div class="gcc-hero">
     <div class="gcc-hero__grid grid gap-6 items-center">
         <img class="w-full max-w-md mx-auto" src="/images/events/gcc2027/gcc2027-logo-transparent.png" alt="GCC2027 Conference Logo" />
         <div>
             <div class="gcc-hero__badges not-prose flex flex-wrap items-center justify-center gap-3 leading-tight">
-                <div class="gcc-hero__date inline-flex overflow-hidden rounded-lg border-2 border-galaxy-primary">
-                    <span class="flex items-center justify-center bg-galaxy-primary px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-white whitespace-nowrap">Save the date</span>
-                    <span class="px-4 py-1.5 text-center text-xl font-bold text-galaxy-dark whitespace-nowrap">June 26 – July 1, 2027</span>
+                <div class="gx-date-badge">
+                    <span class="gx-date-badge__label">Save the date</span>
+                    <span class="gx-date-badge__value">June&nbsp;26 – July&nbsp;1, 2027</span>
                 </div>
                 <a class="inline-flex items-center gap-2 rounded-full border border-galaxy-primary px-4 py-1 text-sm font-semibold text-galaxy-primary no-underline whitespace-nowrap hover:bg-galaxy-primary hover:text-white" href="https://maps.app.goo.gl/fLKHeTxgrkXHvmXF6" target="_blank" rel="noopener noreferrer">
                     <Icon name="map-pin" />
                     <span>Longueuil<span class="gcc-hero__location-extra"> (Montréal area)</span>, Québec, Canada</span>
                 </a>
             </div>
-            <h3 style="margin-top: 1rem;">Held at Université de Sherbrooke - Campus Longueuil, in the riverside city of <a href="https://www.google.com/maps/search/?api=1&query=Longueuil%2C+Qu%C3%A9bec%2C+Canada" target="_blank" rel="noopener noreferrer">Longueuil, Québec</a></h3>
-            <p class="text-lg text-galaxy-grey">Registration, abstract submission, and fellowship applications open in <strong>November 2026</strong>.</p>
-            {/* TODO: add buttons once open, e.g. Register / Submit an abstract / Apply for a fellowship */}
+            <h3 style="margin-top: 1rem;">Held at Université de Sherbrooke - Campus Longueuil, in the city of <a href="https://www.google.com/maps/search/?api=1&query=Longueuil%2C+Qu%C3%A9bec%2C+Canada" target="_blank" rel="noopener noreferrer">Longueuil, Québec</a></h3>
+            <p class="text-lg text-galaxy-grey"><a href="/events/gcc2027/register/">Registration</a>, <a href="/events/gcc2027/abstracts/">abstract submission</a>, and <a href="/events/gcc2027/fellowships/">fellowship applications</a> are <strong>now open</strong>.</p>
         </div>
     </div>
 </div>
@@ -109,7 +106,7 @@ contributions:
 <a class="gx-tile gx-tile--link" href="/events/gcc2027/fellowships/">
   <img class="gx-tile__media" src="/images/events/gcc2026/Scholarships.jpg" alt="Scholarship recipients for GCC2026" />
   <div class="gx-tile__title">GCC2027 fellowships</div>
-  <p class="gx-tile__teaser">Financial support shouldn't be a barrier to joining us. Applications open in <strong class="text-galaxy-primary">November 2026</strong>, with full details on awards and eligibility to follow.</p>
+  <p class="gx-tile__teaser">Financial support shouldn't be a barrier to joining us. Applications open <strong class="text-galaxy-primary">November 18, 2026</strong> and close <strong class="text-galaxy-primary">March 15, 2027</strong>.</p>
   <span class="gx-tile__more">See fellowship details →</span>
 </a>
 

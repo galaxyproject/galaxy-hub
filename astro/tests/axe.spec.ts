@@ -6,16 +6,27 @@ import { AxeBuilder } from '@axe-core/playwright';
 // The chrome itself is scanned once per viewport on chromePage.
 //
 // A new news post or event, or the date moving on, does not change what the scans see. The news
-// and events listings open a past year from the "Older..." dropdown, so their items stay the same
-// (the recent-year chips and their counts still change; on the events view their only violation
-// is masked).
-// Regions that list the latest news, upcoming events or ESG news and past events are excluded, and
-// each must match exactly `count` elements, so a renamed hook fails instead of letting live content
-// back into the scan. News teasers, tags and dates are covered on the news year view, past event
-// items on the events year view. Upcoming event cards on /events/ and the item lists on the home
-// page, bare feed cards, embed overview and ESG page are not scanned; the rest of those pages is.
-// Edits to a scanned page or its inserts, and new platforms on /use/, are still checked on purpose.
+// and events listings open a past year that sits in the "Older years" select (?year=2020), so their
+// items stay the same (the recent-year chips and their counts still change); the US citations list
+// opens the same year.
+// Regions that list the latest news, upcoming events or the news and events of a project overview
+// (ESG, ESG4Stars) are excluded, and each must match exactly `count` elements, so a renamed hook fails
+// instead of letting live content back into the scan. News teasers, tags and dates are covered on the
+// news year view, past event items on the events year view. On that view the year filter also empties
+// the upcoming list, so its region is the "No upcoming events" notice; upcoming event cards and the
+// item lists on the home page, bare feed cards, embed overview and project overviews are not scanned;
+// the rest of those pages is. The ESG news page opens a fixed past year like /news/. The ESG past
+// events page is scanned whole: the project has ended, so its list (ProjectRows) changes only when an
+// ESG event is edited or added. The ESG4Stars news and events pages are not scanned: the project runs,
+// so both lists change with each new post or event and as dates pass. They use the same NewsList and
+// ProjectRows as the ESG pages; the unmuted date line of upcoming rows (galaxy-dark) is darker than the
+// muted one scanned on the ESG past events page. The projects index (/projects/) is scanned whole: its
+// cards come from content/projects/, not from news or events.
+// Edits to a scanned page or its inserts, and new platforms on /use/ or /projects/, are still checked
+// on purpose.
 const fixedYear = 2020;
+// ESG news started in 2022; 2023 is a full past year of the project
+const esgNewsYear = 2023;
 
 type Region = { name: string; count: number; locate: (page: Page) => Locator };
 type ScanTarget = { path: string; ready?: (page: Page) => Locator; exclude?: Region[] };
@@ -42,18 +53,18 @@ const pages: ScanTarget[] = [
   { path: '/events/2025-admin-training-brno/' }, // event page
   { path: '/events/gcc2026/' }, // ConferenceLayout
   {
-    path: '/projects/esg/', // ESGLayout
-    exclude: [
-      {
-        name: 'news and past events lists',
-        count: 2,
-        locate: (page) =>
-          page
-            .locator('section')
-            .filter({ has: page.getByRole('link', { name: 'More News', exact: true }) })
-            .locator('ul'),
-      },
-    ],
+    path: '/projects/esg/', // project page (BaseLayout, band, facts box)
+    exclude: [{ name: 'news and past events lists', count: 2, locate: css('[data-project-list]') }],
+  },
+  {
+    path: `/projects/esg/news/?year=${esgNewsYear}`, // project section page with NewsList
+    ready: (page) => page.getByText(new RegExp(`^\\s*\\d+ articles?\\s+in ${esgNewsYear}\\s*$`)),
+  },
+  { path: '/projects/esg/events/' }, // project section page; scans the ProjectRows past event list
+  { path: '/projects/' }, // projects index (cards from content/projects/)
+  {
+    path: '/projects/esg4stars/', // second project page from the shared components (pillars, partner table)
+    exclude: [{ name: 'news and events lists', count: 2, locate: css('[data-project-list]') }],
   },
   { path: '/use/usegalaxy-eu/' }, // PlatformLayout
   {
@@ -66,6 +77,10 @@ const pages: ScanTarget[] = [
   {
     path: '/bare/eu/usegalaxy/main/', // BareArticleLayout
     exclude: [{ name: 'news and events card items', count: 2, locate: css('.latest-feeds .card-body') }],
+  },
+  {
+    path: '/bare/projects/esg4stars/', // bare copy of the ESG4Stars overview (prose-less BareArticleLayout)
+    exclude: [{ name: 'news and events lists', count: 2, locate: css('[data-project-list]') }],
   },
   {
     path: '/bare/eu/latest/news/', // bare feed widget
@@ -86,12 +101,17 @@ const pages: ScanTarget[] = [
           page
             .locator('section')
             .filter({ has: page.getByRole('heading', { name: /^Upcoming Events/ }) })
-            .or(page.getByText('No upcoming events for this subsite.')),
+            .or(page.getByText(/^No upcoming events/)),
       },
     ],
   },
+  {
+    path: `/us/citations/?year=${fixedYear}`, // CitationList + CitationFilters (server list, filter bar island)
+    ready: (page) => page.getByText(new RegExp(`^\\s*\\d+ citations?\\s+in ${fixedYear}\\s*$`)),
+  },
   { path: '/use/' },
   { path: '/search/' },
+  { path: '/hub/contributing/new/' }, // PostCreator
 ];
 
 const viewports = {
@@ -100,7 +120,7 @@ const viewports = {
 };
 type ViewportName = keyof typeof viewports;
 
-// BaseLayout chrome: sidebar (main nav, region switcher), mobile banner header and site footer.
+// BaseLayout chrome: sidebar (main nav, context header), mobile banner header and site footer.
 // print.css hides the same three hooks. HomeLayout, EmbedLayout and the bare pages have none of them.
 const chromeSelectors = ['aside.site-sidebar', 'header.site-mobile-header', 'footer.site-footer'];
 const chromePage = '/community/';
@@ -115,44 +135,7 @@ const failingImpacts = new Set(['serious', 'critical']);
 // An entry masks its rule only at the viewports it lists. At those viewports it must still fire,
 // or the test fails as stale; at any other viewport the rule fails as new. A fix that clears a
 // rule at one viewport removes that viewport from the entry, and the entry goes once none is left.
-const both: ViewportName[] = ['desktop', 'mobile'];
-const knownIssues: Record<string, Record<string, KnownIssue>> = {
-  [chromeKey]: {
-    'color-contrast': {
-      reason:
-        'sidebar and footer text-chicago-400 on #2c3143 is 3.59:1 (SidebarNav.vue, SubsiteSwitcher.vue, Sidebar.astro, BaseLayout.astro); mobile shows only the footer',
-      viewports: both,
-    },
-  },
-  '/': {
-    'color-contrast': {
-      reason: 'home stat labels 3.68:1 and citation guide link 4.35:1 (pages/index.astro)',
-      viewports: both,
-    },
-    'link-in-text-block': {
-      reason: 'citation DOI link is not underlined, 1.32:1 against body text (pages/index.astro)',
-      viewports: both,
-    },
-  },
-  '/use/usegalaxy-eu/': {
-    'color-contrast': {
-      reason: 'platform location text-chicago-500 is 4.04:1 (PlatformLayout.astro)',
-      viewports: both,
-    },
-  },
-  '/bare/eu/usegalaxy/main/': {
-    'link-name': {
-      reason: 'card header SVG icon links have no accessible name (LatestNewsCard.astro, LatestEventsCard.astro)',
-      viewports: both,
-    },
-  },
-  '/bare/eu/latest/news/': {
-    'link-name': { reason: 'card header SVG icon link has no accessible name (LatestNewsCard.astro)', viewports: both },
-  },
-  [`/events/?year=${fixedYear}`]: {
-    'color-contrast': { reason: 'year button counts opacity-75 are 3.64:1 (EventsList.vue)', viewports: both },
-  },
-};
+const knownIssues: Record<string, Record<string, KnownIssue>> = {};
 
 function indent(text: string, spaces: number): string {
   return text
