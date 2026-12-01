@@ -38,6 +38,12 @@ test.describe('ESG4Stars bare overview', () => {
     await expect(page.getByRole('region', { name: 'Funding' })).toContainText('Grant Agreement number 101290798');
   });
 
+  test('does not link to itself with a Learn more link', async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('.project-bare-head')).toHaveCount(1);
+    await expect(page.locator('[data-more-link]')).toHaveCount(0);
+  });
+
   test('has no Hub chrome', async ({ page }) => {
     await page.goto(path);
     expect(await hubChromeCount(page)).toBe(0);
@@ -129,6 +135,18 @@ const parts: { part: string; anchor: string; ready: (page: Page) => Locator; tit
     title: /^(Past e|E)vents/,
   },
 ];
+
+test.describe('ESG4Stars head part', () => {
+  test('links to the full bare page in a new tab', async ({ page }) => {
+    await page.goto('/bare/projects/esg4stars/head/');
+    const more = page.locator('.project-bare-head [data-more-link]');
+    await expect(more).toHaveCount(1);
+    await expect(more).toHaveAttribute('href', 'https://galaxyproject.org/bare/projects/esg4stars/');
+    await expect(more).toHaveAttribute('target', '_blank');
+    await expect(more).toHaveAttribute('rel', /noopener/);
+    await expect(more).toHaveAccessibleName('Learn more about ESG4Stars (opens in a new tab)');
+  });
+});
 
 test.describe('ESG4Stars bare parts', () => {
   for (const { part, anchor, ready, title } of parts) {
