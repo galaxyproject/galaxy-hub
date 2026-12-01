@@ -17,6 +17,7 @@ contributions:
   funding:
     - deNBI
     - mwk
+    - ufz
 ---
 
 A year ago, a small group of tool wrappers meeting every other week in Freiburg decided to open their doors. The idea, first raised at the [European Galaxy Days 2025](https://galaxyproject.org/news/2025-10-15-egd2025/), was simple: tool development in Galaxy should not depend on a handful of people in one place. So we formed the [**Galaxy Tool Developers Special Interest Group (SIG)**](https://galaxyproject.org/community/sig/tool-developers/), set up a [GitHub project board](https://github.com/orgs/galaxyproject/projects/81), and invited anyone who builds, maintains or reviews Galaxy tools to join us.
@@ -38,10 +39,11 @@ The [IUC repository](https://github.com/galaxyproject/tools-iuc) is where most c
 
 - **A label for autoupdate PRs** ([tools-iuc#8825](https://github.com/galaxyproject/tools-iuc/pull/8825)), so bot-generated updates are easy to tell apart from human contributions.
 
-- **A more reliable autoupdate bot.** Without conda, the Planemo autoupdate relied on a fuzzy package search that missed short, mixed-case or line-wrapped package names, causing 24 tools-iuc repositories to fail on every bot run. Arash's fix ([planemo#1786](https://github.com/galaxyproject/planemo/pull/1786)) switched to an exact, case-insensitive lookup per channel that also skips broken builds.
+- **A more reliable autoupdate bot.** Without conda, the Planemo autoupdate relied on a fuzzy package search that missed short, mixed-case or line-wrapped package names, causing 24 tools-iuc repositories to fail on every bot run. [@arash77](https://github.com/arash77)'s fix ([planemo#1786](https://github.com/galaxyproject/planemo/pull/1786)) switched to an exact, case-insensitive lookup per channel that also skips broken builds.
 
 - **Clearer rules.** Wolfgang updated the IUC contributing guidelines ([tools-iuc#8308](https://github.com/galaxyproject/tools-iuc/pull/8308)), and a best-practices update was proposed for the [IUC standards](https://github.com/galaxy-iuc/standards/pull/92). We also kept chipping away at legacy `.lint_skip` files and linter warnings.
 
+- **A shared home for test data.** Large test files are a common issue for tool developers. After discussions that started in the SIG's early meetings, [@nilchia](https://github.com/nilchia) added guidance to the IUC best practices on sharing test data through the **Galaxy Tool Developers community on Zenodo** ([standards#80](https://github.com/galaxy-iuc/standards/pull/80), merged in July). It covers uploading new data or adding existing records to the community, keeping the original license and noting provenance for derived data, and adding keywords so the data is easy to find.
 
 ## Cleaning up the IUC
  
@@ -54,7 +56,7 @@ A healthy tool repository is not only about adding new tools. This year we put a
 
 ## A home page for the IUC
 
-Thanks to Björn, the IUC now has its own website: https://iuc.galaxyproject.org. It brings together statistics on the repository and a contributors page that recognises the people behind the tools. The SIG spent several meetings discussing how to make the contributors tab fairer and more useful, and the site went live in November.
+Thanks to [@bgruening](https://github.com/bgruening), the IUC now has its own website: https://iuc.galaxyproject.org. It brings together statistics on the repository and a contributors page that recognises the people behind the tools. The SIG spent several meetings discussing how to make the contributors tab fairer and more useful, and the site went live in November.
 
 ## Listening to users: the New Tool Request form
 
@@ -76,11 +78,11 @@ Well-used tools such as SPAdes, IQ-TREE, MultiQC, BUSCO, GATK4, Freyja, NCBI Dat
 ## Learning and sharing
 
 Our meetings are also a place to learn from each other. Highlights included:
-- **A dedicated GTN tutorial on Data Managers.** Reference data was a recurring topic in our meetings, and a short talk by Wolfgang on data managers and data tables was among the SIG's first sessions. In October, Wolfgang published [Understanding Galaxy Data Managers](https://training.galaxyproject.org/training-material/topics/dev/tutorials/data-manager-architecture/tutorial.html), reviewed by Matthias and Paul. It explains how data managers automate the preparation of reference data, how their components talk to Galaxy, and how to test them.
+- **A dedicated GTN tutorial on Data Managers.** Reference data was a recurring topic in our meetings, and a short talk by [@wm74](https://github.com/wm74) on data managers and data tables was among the SIG's first sessions. In October, [@wm74](https://github.com/wm74) published [Understanding Galaxy Data Managers](https://training.galaxyproject.org/training-material/topics/dev/tutorials/data-manager-architecture/tutorial.html), reviewed by [@bernt-matthias](https://github.com/bernt-matthias) and [@paulzierep](https://github.com/paulzierep). It explains how data managers automate the preparation of reference data, how their components talk to Galaxy, and how to test them.
 
-- **Using LLMs for Galaxy tool development**, a talk by Dannon in April.
+- **Using LLMs for Galaxy tool development**, a talk by [@dannon](https://github.com/dannon) in April.
 
-- **Planemo monitor and multi-package containers**, presented by Matthias in February.
+- **Planemo monitor and multi-package containers**, presented by [@bernt-matthias](https://github.com/bernt-matthias) in February.
 
 - **Takeaways from GCC2026**, including ongoing work on AI-assisted tool wrapping and tool-refactoring helpers that could be integrated into Planemo.
 - Recurring technical discussions on **Interactive Tools** (moving them to a dedicated repository, versioning, Napari performance and security, GPU-enabled tools such as an OpenFold3 wrapper), **reference data and data managers**, and shared data table schemas.
@@ -97,6 +99,7 @@ The idea was born in the SIG in July. Over the summer we agreed on the agenda, r
 
 Participants valued the supportive instructors, the practical approach and the prerequisites guide. They also gave us clear ideas for next time. We will use this feedback for future editions, and SIG members are already supporting a tool development session at an upcoming [deNBI German hackathon](https://www.denbi.de/de-nbi-events/2051-5th-biohackathon-germany).
 
+
 ### Hackathons and community events
 
 SIG members took part in the [microGalaxy hackathon](https://galaxyproject.org/news/2026-09-22-microgalaxy-hackathon/ this autumn, where updating outdated tools was the whole point. Earlier in the year we also collected CoFest ideas for GCC2026, from an IUC cleanup hackathon to migrating Interactive Tools into a dedicated repository.
@@ -105,7 +108,7 @@ SIG members took part in the [microGalaxy hackathon](https://galaxyproject.org/n
 
 The SIG started with a handful of regulars and grew steadily through the year. We welcomed contributors from the **single-cell community**, the **Earth system community** (who brought their first tools towards the IUC), and the **digital humanities**. 
 
-A big thank you to everyone who attended, reviewed, wrapped or simply asked a good question this year, including Saim, Matthias, Amirhossein, Rand, Pavan, Paul, Michaela, Wolfgang, Björn, Arash, Boris, Kevin, Marius, Ahmad, Leonid, Marie, Pauline, Teresa, Yvan, Mirella and many more.
+A big thank you to everyone who attended, reviewed, wrapped or simply asked a good question this year, including [@SaimMomin12](https://github.com/SaimMomin12), [@bernt-matthias](https://github.com/bernt-matthias), [@nilchia](https://github.com/nilchia), [@RZ9082](https://github.com/RZ9082), [@pavanvidem](https://github.com/pavanvidem), [@paulzierep](https://github.com/paulzierep), Michaela, [@wm74](https://github.com/wm74), [@bgruening](https://github.com/bgruening), [@arash77](https://github.com/arash77), Boris, Kevin, [@mvdbeek](https://github.com/mvdbeek), [@kostrykin](https://github.com/kostrykin) and many more.
 
 ## Looking ahead to 2027
 
