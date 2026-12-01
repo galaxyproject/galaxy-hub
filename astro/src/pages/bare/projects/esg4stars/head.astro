@@ -9,10 +9,17 @@ import { getEsg4StarsOverview } from '@/utils/esg4starsOverview';
 const { project } = await getEsg4StarsOverview();
 // The partner table is not in this frame, so its link goes to the Hub section instead of a dead #partners
 const partnersHref = `${HUB_ORIGIN}/projects/${project.id}/#partners`;
+// The full bare page, absolute so it never loads inside this head-sized frame
+const fullPageHref = `${HUB_ORIGIN}/bare/projects/${project.id}/`;
 ---
 
 <Esg4StarsBarePart title={project.name} description={project.description}>
-  <ProjectBareHead name={project.name} description={project.description} facts={project.facts} />
+  <ProjectBareHead
+    name={project.name}
+    description={project.description}
+    facts={project.facts}
+    moreHref={fullPageHref}
+  />
   <ProjectFactsBox
     class="project-facts--rail e4s-head__facts"
     idPrefix="facts"
