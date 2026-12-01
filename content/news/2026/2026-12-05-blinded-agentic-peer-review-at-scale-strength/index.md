@@ -10,7 +10,7 @@ tags:
 - reproducibility
 - tools
 subsites:
-- all
+- global
 contributions:
   authorship:
   - nekrut
