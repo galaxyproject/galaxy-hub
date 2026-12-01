@@ -1,5 +1,4 @@
 ---
-components: true
 ---
 
 <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:0.75rem;">
