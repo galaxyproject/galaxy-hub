@@ -1,8 +1,7 @@
 ---
-title: Verifiable Agentic Science on Public Infrastructure
+title: 'Pairing coding agents with public Galaxy infrastructure: reproducible AI in science'
 date: '2026-12-01'
-tease: Pairing coding agents with public Galaxy infrastructure leaves a reproducibility
-  trail anyone can inspect, from tool choice to final dataset.
+tease: 'New preprint — Verifiable Agentic Science on Public Infrastructure: pairing coding agents with public Galaxy leaves an inspectable reproducibility trail from tool choice to final dataset.'
 hide_tease: false
 tags:
 - ai
@@ -10,7 +9,7 @@ tags:
 - reproducibility
 - workflow
 subsites:
-- all
+- global
 contributions:
   authorship:
   - dannon
