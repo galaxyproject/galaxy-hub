@@ -1,6 +1,6 @@
 ---
 title: "Expanding the Digital Humanities & Social Sciences Community - with Montreal Forced Aligner and New-Fave"
-date: "2026-12-01"
+date: "2026-12-03"
 tease: "Montreal Forced Aligner and New Fave are important tools in linguistics. Adding them to Galaxy shows the widening of the Digital Humanities and Social Sciences Community in Galaxy."
 subsites: [global,eu,freiburg]
 main_subsite: freiburg
@@ -52,7 +52,7 @@ Once the tools were good to go, [Ivo Leist](https://github.com/IvoLeist/) ported
 (If you want to read more on the technical process, stay tuned for Jessica's second step of the journey!)
 Thanks to all of them, you can run new-fave and Montreal Forced Aligner directly on Galaxy. Click the buttons below to give them a try.
 
-<slot name="/news/2026/2026-12-01-mfa-new-fave/mfa_new-fave_buttons" />
+<slot name="/news/2026/2026-12-03-mfa-new-fave/mfa_new-fave_buttons" />
 
 ## From Tools to Workflow to Trainings
 Making the tools accessible outside of command-line settings can already be super helpful for many researchers.
@@ -64,6 +64,6 @@ Jessica did just that by contributing a tutorial on [how to use Montreal Forced 
 That way, she opened the door to showcasing how Galaxy could be useful for linguists and broadened the Galaxy DH SIG even more.
 But her regular analysis still included [Praat](https://praat.org/), an interactive phonetics tool not yet available on Galaxy. Below you see an schematic overview over the whole envisioned workflow.
 
-<slot name="/news/2026/2026-12-01-mfa-new-fave/mfa_new-fave_praat_flow" />
+<slot name="/news/2026/2026-12-03-mfa-new-fave/mfa_new-fave_praat_flow" />
 
 Stay tuned to read more on Jessica's galactic journey and how we are growing the DH community on Galaxy step by step and tool by tool.
