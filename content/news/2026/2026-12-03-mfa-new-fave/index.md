@@ -50,7 +50,7 @@ Jessica tested extensively to identify where the tools needed improvements and w
 For this, Jessica's domain knowledge, insights and enthusiasm were essential.
 Once the tools were good to go, [Ivo Leist](https://github.com/IvoLeist/) ported them from the test status into Galaxy Toolshed-ready tools.
 (If you want to read more on the technical process, stay tuned for Jessica's second step of the journey!)
-Thanks to all of them, you can run new-fave and Montreal Forced Aligner directly on Galaxy. Click the buttons below to give them a try.
+Thanks to all of them, you can now run new-fave and Montreal Forced Aligner directly on Galaxy. Click the buttons below to give them a try.
 
 <slot name="/news/2026/2026-12-03-mfa-new-fave/mfa_new-fave_buttons" />
 
