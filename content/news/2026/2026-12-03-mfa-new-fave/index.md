@@ -1,7 +1,7 @@
 ---
 title: "Building the Digital Humanities and Social Sciences Community - with Montreal Forced Aligner and New-Fave"
 date: "2026-12-03"
-tease: "Montreal Forced Aligner and New Fave are important tools in linguistics. Adding them to Galaxy shows the widening of the Digital Humanities and Social Sciences Community in Galaxy."
+tease: "Montreal Forced Aligner and New-Fave are important tools in linguistics. Adding them to Galaxy shows the widening of the Digital Humanities and Social Sciences Community in Galaxy."
 subsites: [global,eu,freiburg]
 main_subsite: freiburg
 tags: [humanities, tools, sig, tutorial, uni-freiburg]
@@ -23,7 +23,7 @@ Galaxy has many [Special Interest Groups](https://galaxyproject.org/community/si
 When I, [Daniela Schneider](https://github.com/Sch-Da) joined the Freiburg Galaxy Team, despite the many options to choose from, none of the above SIGs matched my research profile.
 What defines a community, and how do you create a new one?
 
-## Community building in the Digital Humanities Special Interest Group - Step by Step and Tool by Tool
+## Community Building in the Digital Humanities Special Interest Group - Step by Step and Tool by Tool
 I have asked myself this question a lot since I started out with the Freiburg Galaxy Team.
 Due to my background, it seemed only natural for me to start the [Digital Humanities and Social Sciences Special Interest Group](https://galaxyproject.org/community/sig/digital-humanities/) (DH SIG) and broaden the Galaxy in yet another dimension.
 But how does one set up a new community from scratch?  
@@ -36,13 +36,13 @@ She is a researcher in the English Department at the University of Freiburg, is 
 We had met several times - mostly around meetings of the University of Freiburg's [Central Data Facility (CDF)](https://uni-freiburg.de/cdf-en/) when I pitched her my vision. 
 She accepted the challenge to create one of her usual linguistics workflows on Galaxy and
 suggested adding two command-line tools: 
-[Montreal Forced Aligner (MFA)](https://montreal-forced-aligner.readthedocs.io/) and [new fave](https://pypi.org/project/new-fave/).
+[Montreal Forced Aligner (MFA)](https://montreal-forced-aligner.readthedocs.io/) and [New-Fave](https://pypi.org/project/new-fave/).
 
-## Adding new linguistics tools: Montreal Forced Aligner and new fave
-The Montreal Forced Aligner breaks speech down into individual speech sounds and aligns these with their corresponding transcription. New fave can use this output to extract the vowel measurements for further analysis.
+## Adding New Linguistics Tools: Montreal Forced Aligner and New-Fave
+The Montreal Forced Aligner breaks speech down into individual speech sounds and aligns these with their corresponding transcription. New-Fave can use this output to extract the vowel measurements for further analysis.
 
 Both are command-line tools that require some technical knowledge, which can present a barrier for researchers accustomed to graphical user interfaces.
-Wrapping MFA and new-fave for Galaxy made them accessible through a web interface. 
+Wrapping MFA and New-Fave for Galaxy made them accessible through a web interface. 
 That way, researchers without programming skills could also use them.
 My colleagues [Armin Dadras](https://github.com/dadrasarmin/) and [Wolfgang Maier](https://github.com/wm75) wrapped the tools and made them available as test tools.
 
@@ -50,7 +50,7 @@ Jessica tested extensively to identify where the tools needed improvements and w
 For this, Jessica's domain knowledge, insights and enthusiasm were essential.
 Once the tools were good to go, [Ivo Leist](https://github.com/IvoLeist/) ported them from the test status into Galaxy Toolshed-ready tools.
 (If you want to read more on the technical process, stay tuned for Jessica's second step of the journey!)
-Thanks to all of them, you can now run new-fave and Montreal Forced Aligner directly on Galaxy. Click the buttons below to give them a try.
+Thanks to all of them, you can now run New-Fave and Montreal Forced Aligner directly on Galaxy. Click the buttons below to give them a try.
 
 <slot name="/news/2026/2026-12-03-mfa-new-fave/mfa_new-fave_buttons" />
 
@@ -60,9 +60,9 @@ But the real power of Galaxy lies in creating [workflows](https://gxy.io/GTN:T00
 This is particularly useful because MFA includes many sub-tools for specific tasks. 
 In a workflow, they can be easily combined and adjusted to a user's needs.
 Those workflows can be used as a basis for writing tutorials for the [Galaxy Training Network](https://training.galaxyproject.org/training-material/) to support the community in using those tools.
-Jessica did just that by contributing a tutorial on [how to use Montreal Forced Aligner](https://gxy.io/GTN:T00585) to align speech recordings with their transcriptions, providing the foundation for subsequent vowel formant extraction with new-fave.
+Jessica did just that by contributing a tutorial on [how to use Montreal Forced Aligner](https://gxy.io/GTN:T00585) to align speech recordings with their transcriptions, providing the foundation for subsequent vowel formant extraction with New-Fave.
 That way, she opened the door to showcasing how Galaxy could be useful for linguists and broadened the Galaxy DH SIG even more.
-But her regular analysis still included [Praat](https://praat.org/), an interactive phonetics tool not yet available on Galaxy. Below you can see an schematic overview over the whole envisioned workflow.
+But her regular analysis still included [Praat](https://praat.org/), an interactive phonetics tool not yet available on Galaxy. Below, you can see a schematic overview of the whole envisioned workflow.
 
 <slot name="/news/2026/2026-12-03-mfa-new-fave/mfa_new-fave_praat_flow" />
 
