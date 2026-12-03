@@ -62,7 +62,7 @@ In a workflow, they can be easily combined and adjusted to a user's needs.
 Those workflows can be used as a basis for writing tutorials for the [Galaxy Training Network](https://training.galaxyproject.org/training-material/) to support the community in using those tools.
 Jessica did just that by contributing a tutorial on [how to use Montreal Forced Aligner](https://gxy.io/GTN:T00585) to align speech recordings with their transcriptions, providing the foundation for subsequent vowel formant extraction with new-fave.
 That way, she opened the door to showcasing how Galaxy could be useful for linguists and broadened the Galaxy DH SIG even more.
-But her regular analysis still included [Praat](https://praat.org/), an interactive phonetics tool not yet available on Galaxy. Below you see an schematic overview over the whole envisioned workflow.
+But her regular analysis still included [Praat](https://praat.org/), an interactive phonetics tool not yet available on Galaxy. Below you can see an schematic overview over the whole envisioned workflow.
 
 <slot name="/news/2026/2026-12-03-mfa-new-fave/mfa_new-fave_praat_flow" />
 
