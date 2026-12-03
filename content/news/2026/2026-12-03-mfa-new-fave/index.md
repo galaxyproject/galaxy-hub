@@ -20,7 +20,7 @@ contributions:
 
 # Galaxy Special Interest Groups
 Galaxy has many [Special Interest Groups](https://galaxyproject.org/community/sig/) (SIGs), some organised around scientific fields, some around shared methodologies, or some regional.
-When I started at the Freiburg Galaxy Team, despite the many options to choose from, none of the above SIGs met my research profile.
+When I, [Daniela Schneider](https://github.com/Sch-Da) joined the Freiburg Galaxy Team, despite the many options to choose from, none of the above SIGs matched my research profile.
 What defines a community, and how do you create a new one?
 
 ## Community building in the Digital Humanities Special Interest Group - Step by Step and Tool by Tool
