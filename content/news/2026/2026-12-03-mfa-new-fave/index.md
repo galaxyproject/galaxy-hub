@@ -1,6 +1,6 @@
 ---
 title: "Building the Digital Humanities and Social Sciences Community - with Montreal Forced Aligner and New-Fave"
-date: "2026-10-01"
+date: "2026-12-03"
 tease: "Montreal Forced Aligner and New Fave are important tools in linguistics. Adding them to Galaxy shows the widening of the Digital Humanities and Social Sciences Community in Galaxy."
 subsites: [global,eu,freiburg]
 main_subsite: freiburg
@@ -50,9 +50,9 @@ Jessica tested extensively to identify where the tools needed improvements and w
 For this, Jessica's domain knowledge, insights and enthusiasm were essential.
 Once the tools were good to go, [Ivo Leist](https://github.com/IvoLeist/) ported them from the test status into Galaxy Toolshed-ready tools.
 (If you want to read more on the technical process, stay tuned for Jessica's second step of the journey!)
-Thanks to all of them, you can run [Montreal Forced Aligner](https://ssh.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fmfa_align%2Fmfa_align%2F3.4.2%2B0&version=latest) and [new-fave](https://ssh.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/bgruening/new_fave_extract/new_fave_extract/1.3.0+galaxy0) directly on Galaxy.
+Thanks to all of them, you can now run new-fave and Montreal Forced Aligner directly on Galaxy. Click the buttons below to give them a try.
 
-<a href="https://ssh.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fmfa_align%2Fmfa_align%2F3.4.2%2B0&version=latest"><button type="button" class="btn btn-success">Click to test MFA Align on Galaxy Europe!</button></a>
+<slot name="/news/2026/2026-12-03-mfa-new-fave/mfa_new-fave_buttons" />
 
 ## From Tools to Workflow to Trainings
 Making the tools accessible outside of command-line settings can already be super helpful for many researchers.
@@ -62,21 +62,8 @@ In a workflow, they can be easily combined and adjusted to a user's needs.
 Those workflows can be used as a basis for writing tutorials for the [Galaxy Training Network](https://training.galaxyproject.org/training-material/) to support the community in using those tools.
 Jessica did just that by contributing a tutorial on [how to use Montreal Forced Aligner](https://gxy.io/GTN:T00585) to align speech recordings with their transcriptions, providing the foundation for subsequent vowel formant extraction with new-fave.
 That way, she opened the door to showcasing how Galaxy could be useful for linguists and broadened the Galaxy DH SIG even more.
-But her regular analysis still included [Praat](https://praat.org/), an interactive phonetics tool not yet available on Galaxy. Below you see an schematic overview over the whole envisioned workflow
+But her regular analysis still included [Praat](https://praat.org/), an interactive phonetics tool not yet available on Galaxy. Below you can see an schematic overview over the whole envisioned workflow.
 
-```mermaid
-flowchart LR
-    A["Audio recording + Transcription"]
-    B["MFA<br/>Word- and phone-level alignment"]
-    C["TextGrid files<br/>Word and phone boundaries"]
-    D["Praat<br/>Inspect and manually correct alignments"]
-    E["new-fave<br/>Vowel formant extraction"]
-    F["Vowel formant data"]
+<slot name="/news/2026/2026-12-03-mfa-new-fave/mfa_new-fave_praat_flow" />
 
-    A --> B
-    B --> C
-    C --> D
-    D -->|"Corrected TextGrid + original audio recording"| E
-    E --> F
-```
 Stay tuned to read more on Jessica's galactic journey and how we are growing the DH community on Galaxy step by step and tool by tool.
