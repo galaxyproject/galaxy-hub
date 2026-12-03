@@ -79,6 +79,22 @@ const pages: ScanTarget[] = [
     exclude: [{ name: 'news and events card items', count: 2, locate: css('.latest-feeds .card-body') }],
   },
   {
+    path: '/bare/projects/esg4stars/', // bare copy of the ESG4Stars overview (prose-less BareArticleLayout)
+    exclude: [{ name: 'news and events lists', count: 2, locate: css('[data-project-list]') }],
+  },
+  { path: '/bare/projects/esg4stars/head/' }, // embeddable part: name, status and facts box
+  { path: '/bare/projects/esg4stars/pillars/' }, // embeddable part: five pillars
+  { path: '/bare/projects/esg4stars/architecture/' }, // embeddable part: work streams
+  { path: '/bare/projects/esg4stars/partners/' }, // embeddable part: partner table
+  {
+    path: '/bare/projects/esg4stars/latest/news/', // embeddable news feed (project row list)
+    exclude: [{ name: 'news list', count: 1, locate: css('[data-project-list]') }],
+  },
+  {
+    path: '/bare/projects/esg4stars/latest/events/', // embeddable events feed (project row list)
+    exclude: [{ name: 'events list', count: 1, locate: css('[data-project-list]') }],
+  },
+  {
     path: '/bare/eu/latest/news/', // bare feed widget
     exclude: [{ name: 'news card items', count: 1, locate: css('.card-body') }],
   },
@@ -131,15 +147,7 @@ const failingImpacts = new Set(['serious', 'critical']);
 // An entry masks its rule only at the viewports it lists. At those viewports it must still fire,
 // or the test fails as stale; at any other viewport the rule fails as new. A fix that clears a
 // rule at one viewport removes that viewport from the entry, and the entry goes once none is left.
-const knownIssues: Record<string, Record<string, KnownIssue>> = {
-  [chromeKey]: {
-    'color-contrast': {
-      reason:
-        'sidebar text-chicago-400 on #2c3143 is 3.59:1 (SidebarNav.vue, Sidebar.astro); mobile hides the sidebar',
-      viewports: ['desktop'],
-    },
-  },
-};
+const knownIssues: Record<string, Record<string, KnownIssue>> = {};
 
 function indent(text: string, spaces: number): string {
   return text

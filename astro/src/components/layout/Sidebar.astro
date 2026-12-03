@@ -22,7 +22,7 @@ const { navbar, initialSubsite, persistKey, projectNav = [] } = Astro.props as P
 ---
 
 <aside
-  class="site-sidebar hidden lg:flex flex-col w-64 bg-galaxy-dark text-white fixed left-0 top-0 h-screen overflow-y-auto z-40"
+  class="site-sidebar focus-scope-dark hidden lg:flex flex-col w-64 bg-galaxy-dark text-white fixed left-0 top-0 h-screen overflow-y-auto z-40"
   transition:persist={persistKey}
 >
   <!-- Logo Section -->
@@ -47,7 +47,7 @@ const { navbar, initialSubsite, persistKey, projectNav = [] } = Astro.props as P
           placeholder="Search..."
           aria-keyshortcuts="Meta+K Control+K"
           data-search-shortcut="sidebar"
-          class="peer w-full bg-medium-bg text-white placeholder-chicago-200 rounded-md py-2 px-3 pr-20 text-sm focus:outline-none focus:ring-2 focus:ring-galaxy-gold"
+          class="peer w-full bg-medium-bg text-white placeholder-chicago-200 rounded-md py-2 px-3 pr-20 text-sm"
         />
         <kbd
           data-search-shortcut-hint
@@ -85,7 +85,7 @@ const { navbar, initialSubsite, persistKey, projectNav = [] } = Astro.props as P
   </div>
 
   <!-- Archive notice -->
-  <div id="archive-notice" class="mx-3 mb-3 p-3 rounded-md bg-medium-bg text-xs text-chicago-300 leading-relaxed">
+  <div id="archive-notice" class="mx-3 mb-3 p-3 rounded-md bg-medium-bg text-xs text-chicago-200 leading-relaxed">
     <div class="flex items-start justify-between gap-2">
       <p class="m-0">
         Missing something?<br />
@@ -100,7 +100,7 @@ const { navbar, initialSubsite, persistKey, projectNav = [] } = Astro.props as P
       </p>
       <button
         id="archive-dismiss"
-        class="shrink-0 text-chicago-500 hover:text-chicago-300 transition-colors"
+        class="shrink-0 text-chicago-300 hover:text-white transition-colors"
         aria-label="Dismiss"
       >
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

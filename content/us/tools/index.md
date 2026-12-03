@@ -2,7 +2,7 @@
 # THIS FILE IS AUTO-GENERATED. DO NOT EDIT MANUALLY.
 # To update, run: python3 scripts/update-tools.py --server https://usegalaxy.org --name "Galaxy US" --output content/us/tools/index.md
 title: Galaxy US Tools
-description: "2399 tools and counting"
+description: "2433 tools and counting"
 ---
 
 
@@ -224,6 +224,7 @@ description: "2399 tools and counting"
 <a href="https://usegalaxy.org/root?tool_id=flash" target="_top" title="adjust length of short reads">FLASH</a>
 <a href="https://usegalaxy.org/root?tool_id=fasta-stats" target="_top" title="display summary statistics for a FASTA file">Fasta Statistics</a>
 <a href="https://usegalaxy.org/root?tool_id=fasta_regex_finder" target="_top" title="Search in fasta for regexp match">Fasta regular expression finder</a>
+<a href="https://usegalaxy.org/root?tool_id=fastq_groupmerge" target="_top" title="Group FASTQ files together based on a set grouping in a metadata file">Fastq groupmerge</a>
 <a href="https://usegalaxy.org/root?tool_id=filter_by_fasta_ids" target="_top" title="on the headers and/or the sequences">Filter FASTA</a>
 <a href="https://usegalaxy.org/root?tool_id=fastq_filter" target="_top" title="reads by quality score and length">Filter FASTQ</a>
 <a href="https://usegalaxy.org/root?tool_id=cshl_fastq_quality_filter" target="_top" title="">Filter by quality</a>
@@ -257,6 +258,7 @@ description: "2399 tools and counting"
 <a href="https://usegalaxy.org/root?tool_id=fastp" target="_top" title="fast all-in-one preprocessing for FASTQ files">fastp</a>
 <a href="https://usegalaxy.org/root?tool_id=fastq_join" target="_top" title="- Joins two paired-end reads on the overlapping ends">fastq-join</a>
 <a href="https://usegalaxy.org/root?tool_id=filtlong" target="_top" title="Filtering long reads by quality">filtlong</a>
+<a href="https://usegalaxy.org/root?tool_id=rasusa" target="_top" title="Randomly subsample reads to a specified coverage">rasusa</a>
 
 </div>
 
@@ -307,6 +309,7 @@ description: "2399 tools and counting"
 <a href="https://usegalaxy.org/root?tool_id=samtools_collate" target="_top" title="shuffle and group reads together by their names">Samtools collate</a>
 <a href="https://usegalaxy.org/root?tool_id=samtools_coverage" target="_top" title="Produces a histogram or table of coverage per chromosome">Samtools coverage</a>
 <a href="https://usegalaxy.org/root?tool_id=samtools_depth" target="_top" title="compute the depth at each position or region">Samtools depth</a>
+<a href="https://usegalaxy.org/root?tool_id=samtools_faidx" target="_top" title="Index a FASTA file">Samtools faidx</a>
 <a href="https://usegalaxy.org/root?tool_id=samtools_fastx" target="_top" title="extract FASTA or FASTQ from alignment files">Samtools fastx</a>
 <a href="https://usegalaxy.org/root?tool_id=samtools_fixmate" target="_top" title="fill mate coordinates, ISIZE and mate related flags">Samtools fixmate</a>
 <a href="https://usegalaxy.org/root?tool_id=samtools_flagstat" target="_top" title="tabulate descriptive stats for BAM datset">Samtools flagstat</a>
@@ -581,6 +584,17 @@ description: "2399 tools and counting"
 ## Genomics Analysis
 
 
+### Loops
+
+<div class="tool-list">
+
+<a href="https://usegalaxy.org/root?tool_id=focaloop_expressionloop" target="_top" title="stream RNA-seq reads for adaptive differential gene and isoform expression">Focaloop ExpressionLoop</a>
+<a href="https://usegalaxy.org/root?tool_id=focaloop_geneloop" target="_top" title="annotate eukaryotic genes using protein homology and adaptive RNA-seq streaming">Focaloop GeneLoop</a>
+<a href="https://usegalaxy.org/root?tool_id=focaloop_query" target="_top" title="run instant follow-up comparisons on saved Focaloop results without re-downloading reads">Focaloop Query</a>
+<a href="https://usegalaxy.org/root?tool_id=focaloop_variationloop" target="_top" title="call genomic variants (SNVs and indels) across cohorts or single samples from paired FASTQ collections, BAM, indexed CRAM, or Logan unitigs">Focaloop VariationLoop</a>
+
+</div>
+
 ### Assembly
 
 <div class="tool-list">
@@ -591,6 +605,7 @@ description: "2399 tools and counting"
 <a href="https://usegalaxy.org/root?tool_id=bandage_info" target="_top" title="determine statistics of de novo assembly graphs">Bandage Info</a>
 <a href="https://usegalaxy.org/root?tool_id=bionano_scaffold" target="_top" title="automates the scaffolding process">Bionano Hybrid Scaffold</a>
 <a href="https://usegalaxy.org/root?tool_id=blobtoolkit" target="_top" title="Genome Assembly QC">BlobToolKit</a>
+<a href="https://usegalaxy.org/root?tool_id=canu" target="_top" title="Assembler optimized for long error-prone reads such as PacBio, Oxford Nanopore">Canu assembler</a>
 <a href="https://usegalaxy.org/root?tool_id=unicycler" target="_top" title="pipeline for bacterial genomes">Create assemblies with Unicycler</a>
 <a href="https://usegalaxy.org/root?tool_id=disco" target="_top" title="to assemble metagenomics data using an overlap-layout-consensus (OLC) approach">DISCO</a>
 <a href="https://usegalaxy.org/root?tool_id=fastga" target="_top" title="align whole genomes">FastGA</a>
@@ -600,7 +615,7 @@ description: "2399 tools and counting"
 <a href="https://usegalaxy.org/root?tool_id=bellerophon" target="_top" title="chimeric reads from Arima Genomics">Filter and merge</a>
 <a href="https://usegalaxy.org/root?tool_id=genomescope" target="_top" title="reference-free genome profiling">GenomeScope</a>
 <a href="https://usegalaxy.org/root?tool_id=halfdeep" target="_top" title="identifies genomic regions with half-depth coverage based on sequencing read mappings.">HalfDeep</a>
-<a href="https://usegalaxy.org/root?tool_id=hifiasm" target="_top" title="haplotype-resolved de novo assembler for PacBio Hifi reads">Hifiasm</a>
+<a href="https://usegalaxy.org/root?tool_id=hifiasm" target="_top" title="haplotype-resolved de novo assembler for PacBio Hifi and ONT reads">Hifiasm</a>
 <a href="https://usegalaxy.org/root?tool_id=idba_hybrid" target="_top" title="Iterative de Bruijn Graph Assembler for hybrid sequencing data">IDBA-HYBRID</a>
 <a href="https://usegalaxy.org/root?tool_id=idba_tran" target="_top" title="Iterative de Bruijn Graph Assembler for transcriptome data">IDBA-TRAN</a>
 <a href="https://usegalaxy.org/root?tool_id=idba_ud" target="_top" title="Iterative de Bruijn Graph Assembler for data with highly uneven depth">IDBA-UD</a>
@@ -632,6 +647,7 @@ description: "2399 tools and counting"
 <a href="https://usegalaxy.org/root?tool_id=quast" target="_top" title="Genome assembly Quality">Quast</a>
 <a href="https://usegalaxy.org/root?tool_id=racon" target="_top" title="Consensus module for raw de novo DNA assembly of long uncorrected reads">Racon</a>
 <a href="https://usegalaxy.org/root?tool_id=ragtag" target="_top" title="reference-guided scaffolding of draft genomes">RagTag</a>
+<a href="https://usegalaxy.org/root?tool_id=raven" target="_top" title="De novo assembly of Oxford Nanopore Technologies data">Raven</a>
 <a href="https://usegalaxy.org/root?tool_id=refseq_masher_contains" target="_top" title="Find NCBI RefSeq Genomes contained in your sequences">RefSeq Masher Contains</a>
 <a href="https://usegalaxy.org/root?tool_id=refseq_masher_matches" target="_top" title="Find closest matching NCBI RefSeq Genomes to your sequences">RefSeq Masher Matches</a>
 <a href="https://usegalaxy.org/root?tool_id=salsa" target="_top" title="scaffold long read assemblies with Hi-C">SALSA</a>
@@ -834,17 +850,38 @@ description: "2399 tools and counting"
 <a href="https://usegalaxy.org/root?tool_id=arriba_draw_fusions" target="_top" title="">Arriba Draw Fusions</a>
 <a href="https://usegalaxy.org/root?tool_id=arriba_get_filters" target="_top" title="to history">Arriba Get Filters</a>
 <a href="https://usegalaxy.org/root?tool_id=bamleftalign" target="_top" title="indels in BAM datasets">BamLeftAlign</a>
+<a href="https://usegalaxy.org/root?tool_id=cnvkit_antitarget" target="_top" title="Lists the chromosomal coordinates for targeted resequencing">CNVkit Antitarget</a>
+<a href="https://usegalaxy.org/root?tool_id=cnvkit_autobin" target="_top" title="Estimates read counts or depths in a BAM file">CNVkit Autobin</a>
+<a href="https://usegalaxy.org/root?tool_id=cnvkit_batch" target="_top" title="Run the CNVkit pipeline on one or more BAM files">CNVkit Batch</a>
+<a href="https://usegalaxy.org/root?tool_id=cnvkit_breaks" target="_top" title="List the targeted genes with segmentaion breakpoint">CNVkit Breaks</a>
+<a href="https://usegalaxy.org/root?tool_id=cnvkit_call" target="_top" title="Call copy number variants from segmented log2 ratios">CNVkit Call</a>
+<a href="https://usegalaxy.org/root?tool_id=cnvkit_coverage" target="_top" title="Calculate coverage in the given regions from BAM read depths">CNVkit Coverage</a>
+<a href="https://usegalaxy.org/root?tool_id=cnvkit_diagram" target="_top" title="Draw copy number on chromosomes as a diagram">CNVkit Diagram</a>
+<a href="https://usegalaxy.org/root?tool_id=cnvkit_fix" target="_top" title="Adjust raw coverage data">CNVkit Fix</a>
+<a href="https://usegalaxy.org/root?tool_id=cnvkit_genemetrics" target="_top" title="Identify targeted genes with copy number gain or loss">CNVkit Genemetrics</a>
+<a href="https://usegalaxy.org/root?tool_id=cnvkit_heatmap" target="_top" title="Plot copy number for multiple samples as a heatmap">CNVkit Heatmap</a>
+<a href="https://usegalaxy.org/root?tool_id=cnvkit_reference" target="_top" title="Compile a copy-number reference from the given files or directory containing normal samples">CNVkit Reference</a>
+<a href="https://usegalaxy.org/root?tool_id=cnvkit_scatter" target="_top" title="Plot bin-level log2 coverages and segmentation calls together">CNVkit Scatter</a>
+<a href="https://usegalaxy.org/root?tool_id=cnvkit_segment" target="_top" title="Infer copy number segments from the given coverage table">CNVkit Segment</a>
+<a href="https://usegalaxy.org/root?tool_id=cnvkit_segmetrics" target="_top" title="calculate summary statistics">CNVkit Segmetrics</a>
+<a href="https://usegalaxy.org/root?tool_id=cnvkit_sex" target="_top" title="Guess samples’ chromosomal sex from the relative coverage of chromosomes X and Y">CNVkit Sex</a>
+<a href="https://usegalaxy.org/root?tool_id=cnvkit_target" target="_top" title="Prepare a BED file of baited regions for use with CNVkit">CNVkit Target</a>
 <a href="https://usegalaxy.org/root?tool_id=lofreq_call" target="_top" title="with LoFreq">Call variants</a>
 <a href="https://usegalaxy.org/root?tool_id=deepvariant" target="_top" title="deep learning-based variant caller">DeepVariant</a>
 <a href="https://usegalaxy.org/root?tool_id=exomedepth" target="_top" title="Calls copy number variants (CNVs) from targeted sequence data">ExomeDepth</a>
 <a href="https://usegalaxy.org/root?tool_id=getalleleseq" target="_top" title="Generate major and minor allele sequences from alleles table">FASTA from allele counts</a>
 <a href="https://usegalaxy.org/root?tool_id=snp_sites" target="_top" title="from a multi-FASTA alignment file">Finds SNP sites</a>
 <a href="https://usegalaxy.org/root?tool_id=freebayes" target="_top" title="bayesian genetic variant detector">FreeBayes</a>
+<a href="https://usegalaxy.org/root?tool_id=gatk4_applybqsr" target="_top" title="Apply Base Quality Score Recalibration (BQSR) to a BAM file">GATK4 ApplyBQSR</a>
+<a href="https://usegalaxy.org/root?tool_id=gatk4_base_recalibrator" target="_top" title="Generates recalibration table for Base Quality Score Recalibration (BQSR)">GATK4 BaseRecalibrator</a>
+<a href="https://usegalaxy.org/root?tool_id=gatk4_haplotype_caller" target="_top" title="Call germline SNPs and indels via local re-assembly of haplotypes">GATK4 HaplotypeCaller</a>
 <a href="https://usegalaxy.org/root?tool_id=gatk4_mutect2" target="_top" title="- Call somatic SNVs and indels via local assembly of haplotypes">GATK4 Mutect2</a>
+<a href="https://usegalaxy.org/root?tool_id=gatk4_split_n_cigar_reads" target="_top" title="Splits reads that contain Ns in their CIGAR string (RNA-seq)">GATK4 SplitNCigarReads</a>
 <a href="https://usegalaxy.org/root?tool_id=lofreq_indelqual" target="_top" title="into a BAM file">Insert indel qualities</a>
 <a href="https://usegalaxy.org/root?tool_id=jasminesv" target="_top" title="Merge structural variants across samples">JasmineSV</a>
 <a href="https://usegalaxy.org/root?tool_id=lofreq_filter" target="_top" title="called variants posteriorly">Lofreq filter</a>
 <a href="https://usegalaxy.org/root?tool_id=hetbox" target="_top" title="Minor Allele Frequency Boxplot">MAF boxplot</a>
+<a href="https://usegalaxy.org/root?tool_id=manta" target="_top" title="Manta calls structural variants (SVs) and indels from mapped paired-end sequencing reads.">Manta</a>
 <a href="https://usegalaxy.org/root?tool_id=mutate_snp_codon_1" target="_top" title="with SNPs">Mutate Codons</a>
 <a href="https://usegalaxy.org/root?tool_id=naive_variant_caller" target="_top" title="- tabulate variable sites from BAM datasets">Naive Variant Caller (NVC)</a>
 <a href="https://usegalaxy.org/root?tool_id=phylorelatives" target="_top" title="Relatedness of minor alelle sequences in NJ tree">Phylorelatives</a>
@@ -1235,6 +1272,9 @@ description: "2399 tools and counting"
 <a href="https://usegalaxy.org/root?tool_id=Heatmap" target="_top" title="Heatmap of the dataMatrix">Heatmap</a>
 <a href="https://usegalaxy.org/root?tool_id=kcca1" target="_top" title="">Kernel Canonical Correlation Analysis</a>
 <a href="https://usegalaxy.org/root?tool_id=kpca1" target="_top" title="">Kernel Principal Component Analysis</a>
+<a href="https://usegalaxy.org/root?tool_id=mic_50_90_verify_report" target="_top" title="without the laboratory&#x27;s complete counts">MIC-50-90 check a received report</a>
+<a href="https://usegalaxy.org/root?tool_id=mic_50_90_distribution" target="_top" title="from incomplete MIC reports">MIC-50-90 distribution bounds</a>
+<a href="https://usegalaxy.org/root?tool_id=mic_50_90_reporting" target="_top" title="choose the counts that let readers check stated answers">MIC-50-90 laboratory report</a>
 <a href="https://usegalaxy.org/root?tool_id=maximal_information_based_nonparametric_exploration" target="_top" title="- Maximal Information-based Nonparametric Exploration">MINE</a>
 <a href="https://usegalaxy.org/root?tool_id=Multivariate" target="_top" title="PCA, PLS and OPLS">Multivariate</a>
 <a href="https://usegalaxy.org/root?tool_id=nonparametric_rank_tests" target="_top" title="run rank-based tests on tabular data">Nonparametric rank tests</a>
@@ -1438,7 +1478,7 @@ description: "2399 tools and counting"
 <a href="https://usegalaxy.org/root?tool_id=mothur_cluster" target="_top" title="Assign sequences to OTUs (Operational Taxonomic Unit)">Cluster</a>
 <a href="https://usegalaxy.org/root?tool_id=mothur_cluster_classic" target="_top" title="Assign sequences to OTUs (Dotur implementation)">Cluster.classic</a>
 <a href="https://usegalaxy.org/root?tool_id=mothur_cluster_fragments" target="_top" title="Group sequences that are part of a larger sequence">Cluster.fragments</a>
-<a href="https://usegalaxy.org/root?tool_id=mothur_cluster_split" target="_top" title="Assign sequences to OTUs and split large matrices">Cluster.split</a>
+<a href="https://usegalaxy.org/root?tool_id=mothur_cluster_split" target="_top" title="Assign sequences to OTUs based on taxonomy and cluster them">Cluster.split</a>
 <a href="https://usegalaxy.org/root?tool_id=mothur_collect_shared" target="_top" title="Generate collector&#x27;s curves for calculators on OTUs">Collect.shared</a>
 <a href="https://usegalaxy.org/root?tool_id=mothur_collect_single" target="_top" title="Generate collector&#x27;s curves for OTUs">Collect.single</a>
 <a href="https://usegalaxy.org/root?tool_id=mothur_consensus_seqs" target="_top" title="Find a consensus sequence for each OTU or phylotype">Consensus.seqs</a>
@@ -2301,6 +2341,7 @@ description: "2399 tools and counting"
 <a href="https://usegalaxy.org/root?tool_id=gtdbtk_classify_wf" target="_top" title="by placement in GTDB reference tree">GTDB-Tk Classify genomes</a>
 <a href="https://usegalaxy.org/root?tool_id=humann" target="_top" title="to profile presence/absence and abundance of microbial pathways and gene families">HUMAnN</a>
 <a href="https://usegalaxy.org/root?tool_id=itsx" target="_top" title="identifies ITS sequences and extracts the ITS region">ITSx</a>
+<a href="https://usegalaxy.org/root?tool_id=kmerfinder" target="_top" title="Species identification using kmer">Kmerfinder</a>
 <a href="https://usegalaxy.org/root?tool_id=kneaddata" target="_top" title="Quality control and contaminant removal for metagenomic data">KneadData</a>
 <a href="https://usegalaxy.org/root?tool_id=kraken" target="_top" title="assign taxonomic labels to sequencing reads">Kraken</a>
 <a href="https://usegalaxy.org/root?tool_id=kraken_taxonomy_report" target="_top" title="view report of classification for multiple samples">Kraken taxonomic report</a>
@@ -2561,7 +2602,7 @@ description: "2399 tools and counting"
 <a href="https://usegalaxy.org/root?tool_id=squidpy_scatter" target="_top" title="with Squidpy">Create spatial scatterplot</a>
 <a href="https://usegalaxy.org/root?tool_id=ip_crop_image" target="_top" title="with giatools">Crop image</a>
 <a href="https://usegalaxy.org/root?tool_id=cp_display_data_on_image" target="_top" title="with CellProfiler">DisplayDataOnImage</a>
-<a href="https://usegalaxy.org/root?tool_id=idr_download_by_ids" target="_top" title="">Download IDR/OMERO</a>
+<a href="https://usegalaxy.org/root?tool_id=idr_download_by_ids" target="_top" title="with requests and omero-py">Download IDR/OMERO</a>
 <a href="https://usegalaxy.org/root?tool_id=imagej2_enhance_contrast" target="_top" title="with ImageJ2">Enhance contrast</a>
 <a href="https://usegalaxy.org/root?tool_id=cp_enhance_or_suppress_features" target="_top" title="with CellProfiler">EnhanceOrSuppressFeatures</a>
 <a href="https://usegalaxy.org/root?tool_id=ip_visceral_evaluatesegmentation" target="_top" title="with EvaluateSegmentation">Evaluate segmentation</a>
