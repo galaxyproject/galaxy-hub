@@ -9,13 +9,10 @@ contributions:
   authorship:
     - Sch-Da
     - ksuderman
-    - bgruening
-    - mschatz
   funding:
     - deKCD
     - deNBI
     - mwk
-
 ---
 
 ## Outline
@@ -40,8 +37,7 @@ We added 2 kinds of NLP tools: complete NLP engines and specialised analysis too
 
 #### NLP Engines
 
-    [Stanford CoreNLP](): A robust toolkit featuring sentiment analysis and coreference resolution (supporting 8 languages).
-    [spaCy](): High-speed, production-ready NLP with support for over 25 languages.
+    [spaCy](https://usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/spacy_nlp/spacy_nlp/3.8.16+galaxy0): High-speed, production-ready NLP with support for over 25 languages.
     [Stanford Stanza](https://usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fstanza_nlp%2Fstanza_nlp%2F1.14.0%2Bgalaxy0&version=latest): A neural NLP pipeline that expands our reach to over 80 languages with CPU-optimised models.
 
 #### Specialised Analysis Tools
@@ -50,4 +46,5 @@ We added 2 kinds of NLP tools: complete NLP engines and specialised analysis too
     [Entity Geocoding](https://usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fnlp_geocode_entities%2Fnlp_geocode_entities%2Fversion%3Dlatest): Converts named entities into GeoJSON, allowing researchers to visualise their data on interactive maps.
     [VADER Sentiment](https://usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fvader_sentiment%2Fvader_sentiment%2Fversion%3Dlatest): A social-media-optimised sentiment analysis tool that works right out of the box.
 
-Our talk and [poster]() exemplified how they could be used for named entity recognition in former presidential speeches or for mapping the coordinates of locations mentioned in a text.
+Our talk and poster exemplified how they could be used for named entity recognition in former presidential speeches or for mapping the coordinates of locations mentioned in a text.
+Give them a try now for your research project!
