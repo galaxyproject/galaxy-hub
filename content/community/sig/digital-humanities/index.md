@@ -78,6 +78,7 @@ You can upload your files in various ways in the upload section on the left side
 
 #### **Natural Language Processing (NLP) Tools**
 - Stanford Stanza: A neural NLP pipeline that expands our reach to over 80 languages with CPU-optimised models.
+- SpaCy: provides industrial-strength NLP with support for 75+ languages.
 - Vader: Performs sentiment analysis using VADER (Valence Aware Dictionary and sEntiment Reasoner) in text.
 - Co-occurrence Analysis: Computes term co-occurrence from NLP-annotated JSON output produced by the spaCy or Stanza Galaxy tools.
 - NLP Geocode Named Entities: Extracts location-type named entities from NLP-annotated JSON (spaCy or Stanza) to map them.
@@ -135,6 +136,7 @@ You can upload your files in various ways in the upload section on the left side
 - Word cloud
 - OpenLayers map: Visualise locations on a map with GeoJSON
 - Webdata Warc explorer: A tiny application for client-side exploration of WARC files and records in a browser.
+- Embedding Atlas: Interactive embedding with clustering and search.
     
 ### 🔍 **Research tools**
 -  OpenAlex explorer: Research and fetch papers from OpenAlex using DOI or title
@@ -164,8 +166,6 @@ to repositories](https://usegalaxy.eu/root?tool_id=export_remote) allows you to 
 ### 🏗️ **Work in progress**
 - E-Scriptorium: Handwritten text recognition (HTR)
 - Kraken (HTR) 
-- Stanford Core NLP: Natural language processing tool
-- SpaCy
 
 If tools are missing or the list is outdated, please let us know. We are available via this [Matrix Channel](https://matrix.to/#/#galaxyproject-digital-humanities:matrix.org)
 
