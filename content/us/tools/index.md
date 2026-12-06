@@ -2,7 +2,7 @@
 # THIS FILE IS AUTO-GENERATED. DO NOT EDIT MANUALLY.
 # To update, run: python3 scripts/update-tools.py --server https://usegalaxy.org --name "Galaxy US" --output content/us/tools/index.md
 title: Galaxy US Tools
-description: "2433 tools and counting"
+description: "2439 tools and counting"
 ---
 
 
@@ -588,10 +588,14 @@ description: "2433 tools and counting"
 
 <div class="tool-list">
 
-<a href="https://usegalaxy.org/root?tool_id=focaloop_expressionloop" target="_top" title="stream RNA-seq reads for adaptive differential gene and isoform expression">Focaloop ExpressionLoop</a>
+<a href="https://usegalaxy.org/root?tool_id=focaloop_assemblyloop" target="_top" title="assemble chromosome-scale haploid or phased diploid genomes from HiFi or ONT R10.4, wave Hi-C, Logan Trio, and UL-ONT gap closing">Focaloop AssemblyLoop</a>
+<a href="https://usegalaxy.org/root?tool_id=focaloop_chrom_align" target="_top" title="evaluate chromosome-to-chromosome reference alignability, reference alignment identity (QV-scale), NGA50, synteny collinearity, and Oxford dotplot">Focaloop ChromAlign</a>
+<a href="https://usegalaxy.org/root?tool_id=focaloop_chromatinloop" target="_top" title="stream ATAC-seq, ChIP-seq, CUT and RUN, or Hi-C reads for zero-BAM peaks, BigWigs, differential accessibility, and balanced Cooler maps">Focaloop ChromatinLoop</a>
+<a href="https://usegalaxy.org/root?tool_id=focaloop_expressionloop" target="_top" title="stream RNA-seq reads for adaptive differential gene expression and isoform abundance">Focaloop ExpressionLoop</a>
 <a href="https://usegalaxy.org/root?tool_id=focaloop_geneloop" target="_top" title="annotate eukaryotic genes using protein homology and adaptive RNA-seq streaming">Focaloop GeneLoop</a>
-<a href="https://usegalaxy.org/root?tool_id=focaloop_query" target="_top" title="run instant follow-up comparisons on saved Focaloop results without re-downloading reads">Focaloop Query</a>
-<a href="https://usegalaxy.org/root?tool_id=focaloop_variationloop" target="_top" title="call genomic variants (SNVs and indels) across cohorts or single samples from paired FASTQ collections, BAM, indexed CRAM, or Logan unitigs">Focaloop VariationLoop</a>
+<a href="https://usegalaxy.org/root?tool_id=focaloop_metaloop" target="_top" title="unified streaming amplicon denoising, shotgun taxonomic and marker-gene functional profiling, and genome-resolved metagenomics">Focaloop MetaLoop</a>
+<a href="https://usegalaxy.org/root?tool_id=focaloop_query" target="_top" title="run instant follow-up comparisons or assembly curation on saved Focaloop state bundles without re-downloading reads">Focaloop Query</a>
+<a href="https://usegalaxy.org/root?tool_id=focaloop_variationloop" target="_top" title="call genomic variants (SNVs and indels) across cohorts or single samples from FASTQ collections, BAM, indexed CRAM, or Logan unitigs">Focaloop VariationLoop</a>
 
 </div>
 
@@ -832,6 +836,7 @@ description: "2433 tools and counting"
 <a href="https://usegalaxy.org/root?tool_id=ucsc_chainnet" target="_top" title="make alignment nets out of alignment chains">chainNet</a>
 <a href="https://usegalaxy.org/root?tool_id=ucsc_chainprenet" target="_top" title="Remove chains that don&#x27;t have a chance of being netted">chainPreNet</a>
 <a href="https://usegalaxy.org/root?tool_id=ucsc_chainsort" target="_top" title="Sort chains">chainSort</a>
+<a href="https://usegalaxy.org/root?tool_id=ucsc_chainstitchid" target="_top" title="join chain fragments that share a chain ID">chainStitchId</a>
 <a href="https://usegalaxy.org/root?tool_id=ucsc_chainswap" target="_top" title="Swap target and query in a chain.">chainSwap</a>
 <a href="https://usegalaxy.org/root?tool_id=chromap" target="_top" title="Fast alignment and preprocessing of chromatin profiles">chromap</a>
 <a href="https://usegalaxy.org/root?tool_id=metilene" target="_top" title="calling differentially methylated regions from bisulfite sequencing data">metilene</a>
@@ -2415,7 +2420,7 @@ description: "2433 tools and counting"
 <a href="https://usegalaxy.org/root?tool_id=checkm2" target="_top" title="Rapid assessment of genome bin quality using machine learning">checkm2</a>
 <a href="https://usegalaxy.org/root?tool_id=drep_compare" target="_top" title="compare a list of genomes">dRep compare</a>
 <a href="https://usegalaxy.org/root?tool_id=drep_dereplicate" target="_top" title="De-replicate a list of genomes">dRep dereplicate</a>
-<a href="https://usegalaxy.org/root?tool_id=dada2_assignTaxonomyAddspecies" target="_top" title="Learn Error rates">dada2: assignTaxonomy and addSpecies</a>
+<a href="https://usegalaxy.org/root?tool_id=dada2_assignTaxonomyAddspecies" target="_top" title="classify sequences and optionally add exact species matches">dada2: assignTaxonomy and addSpecies</a>
 <a href="https://usegalaxy.org/root?tool_id=dada2_dada" target="_top" title="Remove sequencing errors">dada2: dada</a>
 <a href="https://usegalaxy.org/root?tool_id=dada2_filterAndTrim" target="_top" title="Filter and trim short read data">dada2: filterAndTrim</a>
 <a href="https://usegalaxy.org/root?tool_id=dada2_learnErrors" target="_top" title="Learn Error rates">dada2: learnErrors</a>
@@ -2691,7 +2696,7 @@ description: "2433 tools and counting"
 <a href="https://usegalaxy.org/root?tool_id=colabfold_alphafold" target="_top" title="Predict protein structures with Colabfold">Colabfold Alphafold</a>
 <a href="https://usegalaxy.org/root?tool_id=colabfold_msa" target="_top" title="Generate MSAs for the Alphafold step of Colabfold">Colabfold MSA</a>
 <a href="https://usegalaxy.org/root?tool_id=custom_pro_db" target="_top" title="Generate protein FASTAs from exosome or transcriptome data">CustomProDB</a>
-<a href="https://usegalaxy.org/root?tool_id=DecoyDatabase" target="_top" title="Create decoy sequence database from forward sequence database">DecoyDatabase</a>
+<a href="https://usegalaxy.org/root?tool_id=DecoyDatabase" target="_top" title="Creates combined target+decoy sequence database from forward sequence database">DecoyDatabase</a>
 <a href="https://usegalaxy.org/root?tool_id=encyclopedia_quantify" target="_top" title="samples from Data-Independent Acquisition (DIA) MS/MS Data">EncyclopeDIA Quantify</a>
 <a href="https://usegalaxy.org/root?tool_id=FalseDiscoveryRate" target="_top" title="Estimates the false discovery rate on peptide and protein level using decoy searches">FalseDiscoveryRate</a>
 <a href="https://usegalaxy.org/root?tool_id=fasta_cli" target="_top" title="Appends decoy sequences to FASTA files">FastaCLI</a>
@@ -2820,6 +2825,7 @@ description: "2433 tools and counting"
 <a href="https://usegalaxy.org/root?tool_id=gromacs_extract_topology" target="_top" title="from a GROMACS topology file">Extracting Topology Information</a>
 <a href="https://usegalaxy.org/root?tool_id=openbabel_filter" target="_top" title="a set of molecules from a file">Filter</a>
 <a href="https://usegalaxy.org/root?tool_id=ctb_filter" target="_top" title="a set of molecules from a file">Filter</a>
+<a href="https://usegalaxy.org/root?tool_id=flipbook" target="_top" title="time-sliced residue fluctuation analysis">Flipbook trajectory analysis</a>
 <a href="https://usegalaxy.org/root?tool_id=gmx_rmsd" target="_top" title="of molecular structures">GROMACS RMSD calculation</a>
 <a href="https://usegalaxy.org/root?tool_id=gmx_rmsf" target="_top" title="of molecular structures">GROMACS RMSF calculation</a>
 <a href="https://usegalaxy.org/root?tool_id=gmx_rg" target="_top" title="of a molecular structure">GROMACS Radius of Gyration</a>
@@ -2855,7 +2861,7 @@ description: "2433 tools and counting"
 <a href="https://usegalaxy.org/root?tool_id=ctb_im_o3dalign" target="_top" title="with RDKit">Open 3D Align</a>
 <a href="https://usegalaxy.org/root?tool_id=ctb_openmg" target="_top" title="- exhaustive generation of chemical structures">Open Molecule Generator</a>
 <a href="https://usegalaxy.org/root?tool_id=openduck_chunk" target="_top" title="for dynamic undocking">OpenDUck chunk</a>
-<a href="https://usegalaxy.org/root?tool_id=OpenPepXL" target="_top" title="Tool for protein-protein cross-linking identification using labeled linkers">OpenPepXL</a>
+<a href="https://usegalaxy.org/root?tool_id=OpenPepXL" target="_top" title="Protein-protein cross-linking identification using labeled linkers">OpenPepXL</a>
 <a href="https://usegalaxy.org/root?tool_id=packmol" target="_top" title="- initial configurations for molecular dynamics simulations by packing optimization">PACKMOL</a>
 <a href="https://usegalaxy.org/root?tool_id=bio3d_pca" target="_top" title="- principal component analysis using Bio3D">PCA</a>
 <a href="https://usegalaxy.org/root?tool_id=bio3d_pca_visualize" target="_top" title="- generate trajectories of principal components of atomic motion">PCA visualization</a>
