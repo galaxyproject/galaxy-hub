@@ -2,7 +2,7 @@
 # THIS FILE IS AUTO-GENERATED. DO NOT EDIT MANUALLY.
 # To update, run: python3 scripts/update-tools.py --server https://usegalaxy.eu --name "European Galaxy" --output content/eu/tools/index.md
 title: European Galaxy Tools
-description: "4577 tools and counting"
+description: "4673 tools and counting"
 ---
 
 
@@ -238,6 +238,7 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=fixed2tab" target="_top" title="convert fixed-width text to tabular">fixed2tab</a>
 <a href="https://usegalaxy.eu/root?tool_id=jq" target="_top" title="query and transform JSON documents">jq</a>
 <a href="https://usegalaxy.eu/root?tool_id=melt" target="_top" title="collapse combinations of variables:values to single lines">melt</a>
+<a href="https://usegalaxy.eu/root?tool_id=spacy_nlp" target="_top" title="">spaCy NLP Annotators</a>
 <a href="https://usegalaxy.eu/root?tool_id=tp_tac" target="_top" title="reverse a file (reverse cat)">tac</a>
 <a href="https://usegalaxy.eu/root?tool_id=yq" target="_top" title="Process YAML, JSON, XML, CSV, TSV, TOML and properties files">yq</a>
 
@@ -338,6 +339,7 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=crossmap_vcf" target="_top" title="Convert genome coordinates or annotation files between genome assemblies">CrossMap VCF</a>
 <a href="https://usegalaxy.eu/root?tool_id=crossmap_wig" target="_top" title="Convert genome coordinates or annotation files between genome assemblies">CrossMap Wig</a>
 <a href="https://usegalaxy.eu/root?tool_id=crossmap_region" target="_top" title="Convert genome coordinates or annotation files between genome assemblies">CrossMap region</a>
+<a href="https://usegalaxy.eu/root?tool_id=pynxtools_spm_eln_files" target="_top" title="of pynxtools-spm: ELN rules and instructions">ELN files</a>
 <a href="https://usegalaxy.eu/root?tool_id=Interval2Maf1" target="_top" title="given a set of genomic intervals">Extract MAF blocks</a>
 <a href="https://usegalaxy.eu/root?tool_id=fasta2tab" target="_top" title="converter">FASTA-to-Tabular</a>
 <a href="https://usegalaxy.eu/root?tool_id=ffmpeg_converter" target="_top" title="Convert between video and audio formats">FFmpeg Format Converter</a>
@@ -359,6 +361,8 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=bam2fastx" target="_top" title="PacBio BAM to Fastx">PacBio bam2fastx</a>
 <a href="https://usegalaxy.eu/root?tool_id=resize_coordinate_window" target="_top" title="of GFF data">Resize coordinate window</a>
 <a href="https://usegalaxy.eu/root?tool_id=Sff_extractor" target="_top" title="">SFF converter</a>
+<a href="https://usegalaxy.eu/root?tool_id=spm_raw_header" target="_top" title="as JSON, with gwyddionpy">SPM raw file header</a>
+<a href="https://usegalaxy.eu/root?tool_id=pynxtools_spm_converter" target="_top" title="with pynxtools-spm">SPM to NeXus converter</a>
 <a href="https://usegalaxy.eu/root?tool_id=edu.tamu.cpt2.gff3.splitGff" target="_top" title="">Split GFF3+Fasta into separate parts</a>
 <a href="https://usegalaxy.eu/root?tool_id=GeneBed_Maf_Fasta2" target="_top" title="given a set of coding exon intervals">Stitch Gene blocks</a>
 <a href="https://usegalaxy.eu/root?tool_id=biom_subset_table" target="_top" title="a BIOM table">Subset</a>
@@ -858,6 +862,7 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=haplotype_window_sheet" target="_top" title="collect window haplotype calls into a PyEuk sheet, keeping read frequency">Build haplotype sheet</a>
 <a href="https://usegalaxy.eu/root?tool_id=busco" target="_top" title="Assess genome assembly and annotation completeness">Busco</a>
 <a href="https://usegalaxy.eu/root?tool_id=cpat" target="_top" title="coding potential assessment">CPAT</a>
+<a href="https://usegalaxy.eu/root?tool_id=cctyper" target="_top" title="detect, annotate and subtype CRISPR-Cas loci">CRISPRCasTyper</a>
 <a href="https://usegalaxy.eu/root?tool_id=haplotype_window_caller" target="_top" title="read whole haplotypes off spanning reads and name them by their own content">Call window haplotypes</a>
 <a href="https://usegalaxy.eu/root?tool_id=picrust_categorize" target="_top" title="by collapsing hierarchical data to a specified functional level">Categorize</a>
 <a href="https://usegalaxy.eu/root?tool_id=chipseeker" target="_top" title="for ChIP peak annotation and visualization">ChIPseeker</a>
@@ -884,6 +889,7 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=discosnp_pp" target="_top" title="is an efficient tool for detecting SNPs without a reference genome.">DiscoSnp++</a>
 <a href="https://usegalaxy.eu/root?tool_id=discosnp_rad" target="_top" title="discovering polymorphism from raw unassembled RADSeq NGS reads.">DiscoSnpRAD</a>
 <a href="https://usegalaxy.eu/root?tool_id=dotknot" target="_top" title="pseudoknot prediction in a given RNA sequence">DotKnot</a>
+<a href="https://usegalaxy.eu/root?tool_id=dotmatch_crispr_count" target="_top" title="assign CRISPR guide reads to a known guide library">DotMatch CRISPR count</a>
 <a href="https://usegalaxy.eu/root?tool_id=evidencemodeler" target="_top" title="combines ab intio gene predictions, protein and transcript alignments into gene structures">EVidenceModeler</a>
 <a href="https://usegalaxy.eu/root?tool_id=eggsplorer" target="_top" title="interactive HTML report of eggNOG-mapper functional annotations">Eggsplorer</a>
 <a href="https://usegalaxy.eu/root?tool_id=logan_protein_embed_query" target="_top" title="Convert protein sequences into embeddings using gLM2">Embed Proteins with gLM2</a>
@@ -898,6 +904,7 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=fair_bioheaders_metadata" target="_top" title="write FHR metadata for a genome assembly">FAIR-bioHeaders metadata</a>
 <a href="https://usegalaxy.eu/root?tool_id=fair_bioheaders_strip" target="_top" title="remove the metadata header from FASTA, GFA or GFF3">FAIR-bioHeaders strip</a>
 <a href="https://usegalaxy.eu/root?tool_id=fair_bioheaders_verify" target="_top" title="check a metadata header and its checksum">FAIR-bioHeaders verify</a>
+<a href="https://usegalaxy.eu/root?tool_id=fastan" target="_top" title="find tandem-repeat arrays and report them as BED6">FasTAN</a>
 <a href="https://usegalaxy.eu/root?tool_id=fastani" target="_top" title="fast alignment-free computation of whole-genome Average Nucleotide Identity">FastANI</a>
 <a href="https://usegalaxy.eu/root?tool_id=fastoma" target="_top" title="Infer orthology relationships">FastOMA</a>
 <a href="https://usegalaxy.eu/root?tool_id=edu.tamu.cpt.fasta.seq_trans" target="_top" title="Translate fasta file">Fasta Translate</a>
@@ -905,6 +912,8 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=bg_sortmerna" target="_top" title="of ribosomal RNAs in metatranscriptomic data">Filter with SortMeRNA</a>
 <a href="https://usegalaxy.eu/root?tool_id=find_nested_alt_orfs" target="_top" title="from BED and 2bit/FASTA">Find Nested Alternate ORFs (nAlt-ORFs)</a>
 <a href="https://usegalaxy.eu/root?tool_id=flavotyper" target="_top" title="in silico serotyping of Flavobacterium psychrophilum">FlavoTyper</a>
+<a href="https://usegalaxy.eu/root?tool_id=foldmason_easy_msa" target="_top" title="align protein structures or sequences using structural information">FoldMason</a>
+<a href="https://usegalaxy.eu/root?tool_id=foldmason_msa2lddt" target="_top" title="score a protein alignment using its structures">FoldMason LDDT</a>
 <a href="https://usegalaxy.eu/root?tool_id=picrust_format_tree_and_trait_table" target="_top" title="tree and trait tables">Format</a>
 <a href="https://usegalaxy.eu/root?tool_id=funannotate_clean" target="_top" title="">Funannotate assembly clean</a>
 <a href="https://usegalaxy.eu/root?tool_id=funannotate_compare" target="_top" title="annotations">Funannotate compare</a>
@@ -1008,11 +1017,13 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=pling_cluster_align" target="_top" title="cluster plasmid sequences using alignment-based integerisation">Pling align</a>
 <a href="https://usegalaxy.eu/root?tool_id=picrust_predict_metagenomes" target="_top" title="based on the abundance of OTUs and a functional database">Predict Metagenome</a>
 <a href="https://usegalaxy.eu/root?tool_id=edu.tamu.cpt.gff3.prepForApollo" target="_top" title="by ensuring that CDS features have a wrapping exon feature">Prep GFF3 Input for Apollo</a>
+<a href="https://usegalaxy.eu/root?tool_id=pretext_to_asm" target="_top" title="build an assembly from curation">Pretext-to-asm</a>
 <a href="https://usegalaxy.eu/root?tool_id=Probmetab" target="_top" title="Wrapper function for ProbMetab R package.">ProbMetab Tool</a>
 <a href="https://usegalaxy.eu/root?tool_id=prodigal" target="_top" title="A tool for gene prediction in microbial genomes">Prodigal Gene Predictor</a>
 <a href="https://usegalaxy.eu/root?tool_id=prokka" target="_top" title="Prokaryotic genome annotation">Prokka</a>
 <a href="https://usegalaxy.eu/root?tool_id=promoter2" target="_top" title="Find eukaryotic PolII promoters in DNA sequences">Promoter 2.0</a>
 <a href="https://usegalaxy.eu/root?tool_id=edu.tamu.cpt.blast.protein_grouping" target="_top" title="Based on a BLASTp result">Protein Blast Grouping</a>
+<a href="https://usegalaxy.eu/root?tool_id=proteinortho" target="_top" title="detects (co-)orthologous genes across species">ProteinOrtho</a>
 <a href="https://usegalaxy.eu/root?tool_id=psauron" target="_top" title="Machine learning model for rapid assessment of protein coding gene annotation">Psauron</a>
 <a href="https://usegalaxy.eu/root?tool_id=haplotype_pyeuk" target="_top" title="wIBS distance, cluster sweep, and graphical HTML report">PyEuk cluster (current)</a>
 <a href="https://usegalaxy.eu/root?tool_id=pyeuk_eukaryotyping" target="_top" title="compute a pairwise genetic-distance matrix from a haplotype sheet">PyEuk distance</a>
@@ -1077,8 +1088,11 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=homer_annotatePeaks" target="_top" title="">annotatePeaks</a>
 <a href="https://usegalaxy.eu/root?tool_id=argnorm" target="_top" title="a tool to normalize antibiotic resistance genes (ARGs) by mapping them to the antibiotic resistance ontology (ARO)">argNorm</a>
 <a href="https://usegalaxy.eu/root?tool_id=autobigs-cli" target="_top" title="Automated MLST typing">autoBIGS.cli</a>
+<a href="https://usegalaxy.eu/root?tool_id=ucsc_axtsort" target="_top" title="sort AXT alignments">axtSort</a>
 <a href="https://usegalaxy.eu/root?tool_id=ucsc_bigwigaverageoverbed" target="_top" title="Compute average score of a bigWig over each BED region">bigWigAverageOverBed</a>
 <a href="https://usegalaxy.eu/root?tool_id=cgmlst_filtering_and_clustering" target="_top" title="filter ChewBBACA cgMLST allele profiles and generate clustering trees">cgMLST filtering and clustering</a>
+<a href="https://usegalaxy.eu/root?tool_id=ucsc_chainmergesort" target="_top" title="combine sorted chain files into one sorted chain file">chainMergeSort</a>
+<a href="https://usegalaxy.eu/root?tool_id=ucsc_chainstitchid" target="_top" title="join chain fragments that share a chain ID">chainStitchId</a>
 <a href="https://usegalaxy.eu/root?tool_id=chewbbaca_allelecallevaluator" target="_top" title="Build an interactive report for allele calling results evaluation">chewBBACA AlleleCallEvaluator</a>
 <a href="https://usegalaxy.eu/root?tool_id=chewbbaca_createschema" target="_top" title="Create a gene-by-gene schema">chewBBACA CreateSchema</a>
 <a href="https://usegalaxy.eu/root?tool_id=chewbbaca_downloadschema" target="_top" title="Download a schema from Chewie-NS">chewBBACA DownloadSchema</a>
@@ -1129,6 +1143,7 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=impg_stats" target="_top" title="summarize pairwise alignments">impg stats</a>
 <a href="https://usegalaxy.eu/root?tool_id=hmmer_jackhmmer" target="_top" title="iteratively search a protein sequence against a protein database (PSIBLAST-like)">jackhmmer</a>
 <a href="https://usegalaxy.eu/root?tool_id=krocus" target="_top" title="Multi-locus sequence typing (MLST) from uncorrected long reads">krocus</a>
+<a href="https://usegalaxy.eu/root?tool_id=ucsc_lavtopsl" target="_top" title="convert LASTZ LAV alignments to PSL or BED">lavToPsl</a>
 <a href="https://usegalaxy.eu/root?tool_id=legsta" target="_top" title="Legionella pneumophila sequence based typing">legsta</a>
 <a href="https://usegalaxy.eu/root?tool_id=longdust" target="_top" title="Detect low-complexity regions in long sequences">longdust</a>
 <a href="https://usegalaxy.eu/root?tool_id=lorikeet_spoligotype" target="_top" title="M. tuberculosis DNA fingerprinting">lorikeet spoligotyping</a>
@@ -1458,6 +1473,7 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=fgbio_findswitchbackreads" target="_top" title="identifies reads derived from a template switch during library construction">fgbio FindSwitchbackReads</a>
 <a href="https://usegalaxy.eu/root?tool_id=minibwa" target="_top" title="- map short and accurate long reads against a reference genome">minibwa</a>
 <a href="https://usegalaxy.eu/root?tool_id=pbmm2" target="_top" title="map PacBio reads to a reference genome.">pbmm2</a>
+<a href="https://usegalaxy.eu/root?tool_id=samblaster" target="_top" title="for marking duplicates in read-id grouped paired-end SAM files">samblaster</a>
 <a href="https://usegalaxy.eu/root?tool_id=samtools_cram_to_bam" target="_top" title="convert CRAM alignments to BAM format">samtools CRAM to BAM</a>
 <a href="https://usegalaxy.eu/root?tool_id=segemehl" target="_top" title="short read mapping with gaps">segemehl</a>
 <a href="https://usegalaxy.eu/root?tool_id=wfmash" target="_top" title="pangenome-scale aligner">wfmash</a>
@@ -1728,6 +1744,8 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=cemitool" target="_top" title="gene co-expression network analyses">CEMiTool</a>
 <a href="https://usegalaxy.eu/root?tool_id=circexplorer" target="_top" title="">CIRCexplorer</a>
 <a href="https://usegalaxy.eu/root?tool_id=circexplorer2" target="_top" title="circular RNA analysis">CIRCexplorer2</a>
+<a href="https://usegalaxy.eu/root?tool_id=ciriquant_ciri_de" target="_top" title="pairwise circRNA differential expression analysis without replicates">CIRI_DE</a>
+<a href="https://usegalaxy.eu/root?tool_id=ciriquant_ciriquant" target="_top" title="circRNA detection and quantification from paired-end RNA-Seq data">CIRIquant</a>
 <a href="https://usegalaxy.eu/root?tool_id=cmcv" target="_top" title="visualization of comparisons between RNA family models (CM)">CMCV</a>
 <a href="https://usegalaxy.eu/root?tool_id=cmsearch_deoverlap" target="_top" title="removes lower scoring overlaps from cmsearch results">CMsearch deoverlap</a>
 <a href="https://usegalaxy.eu/root?tool_id=heinz_scoring" target="_top" title="for each node">Calculate a Heinz score</a>
@@ -1937,6 +1955,7 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=prestor_abseq3" target="_top" title="Create HTML QC report from pRESTO outputs">pRESTOr AbSeq3 Report</a>
 <a href="https://usegalaxy.eu/root?tool_id=pizzly" target="_top" title="- fast fusion detection using kallisto">pizzly</a>
 <a href="https://usegalaxy.eu/root?tool_id=plotdexseq" target="_top" title="Visualization of the per gene DEXSeq results">plotDEXSeq</a>
+<a href="https://usegalaxy.eu/root?tool_id=ciriquant_prep_ciriquant" target="_top" title="count matrices from replicate CIRIquant GTFs">prep_CIRIquant</a>
 <a href="https://usegalaxy.eu/root?tool_id=remurna" target="_top" title="Measurement of Single Nucleotide Polymorphism induced Changes of RNA Conformation">remuRNA</a>
 <a href="https://usegalaxy.eu/root?tool_id=ribowaltz_process" target="_top" title="calculation of optimal P-site offsets and diagnostic analysis">riboWaltz</a>
 <a href="https://usegalaxy.eu/root?tool_id=ribowaltz_plot" target="_top" title="visual inspection of ribosome profiling data">riboWaltz-plot</a>
@@ -2669,7 +2688,6 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=mfa_validate_dictionary" target="_top" title="check a pronunciation dictionary for formatting errors">MFA Validate Dictionary</a>
 <a href="https://usegalaxy.eu/root?tool_id=stanford_corenlp" target="_top" title="">Stanford CoreNLP Annotators (Multi-language)</a>
 <a href="https://usegalaxy.eu/root?tool_id=new_fave_extract" target="_top" title="with new-fave">Vowel formant extraction</a>
-<a href="https://usegalaxy.eu/root?tool_id=spacy_nlp" target="_top" title="">spaCy NLP Annotators</a>
 
 </div>
 
@@ -2913,6 +2931,10 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=samestr_merge" target="_top" title="nucleotide variant profiles obtained from metagenomic samples for filtering and pairwise comparisons">SameStr Merge</a>
 <a href="https://usegalaxy.eu/root?tool_id=samestr_stats" target="_top" title="generates statistics for SameStr variant profiles including coverage and diversity metrics">SameStr Stats</a>
 <a href="https://usegalaxy.eu/root?tool_id=samestr_summarize" target="_top" title="identfies and reports shared bacterial strains across samples using variant profile similarity">SameStr Summarize</a>
+<a href="https://usegalaxy.eu/root?tool_id=savont_asv" target="_top" title="Generate amplicon sequence variants (ASVs)">Savont ASV</a>
+<a href="https://usegalaxy.eu/root?tool_id=savont_sintax" target="_top" title="Genus-level classification of ASVs with k-mer bootstrapping (SINTAX algorithm)">Savont SINTAX</a>
+<a href="https://usegalaxy.eu/root?tool_id=savont_classify" target="_top" title="Classify ASVs against a reference database and build species/genus abundance tables">Savont classify</a>
+<a href="https://usegalaxy.eu/root?tool_id=savont_export" target="_top" title="Merge Savont results from several samples into QIIME2-compatible files">Savont export</a>
 <a href="https://usegalaxy.eu/root?tool_id=scoary" target="_top" title="calculates the assocations between all genes in the accessory genome and the traits">Scoary</a>
 <a href="https://usegalaxy.eu/root?tool_id=semibin" target="_top" title="for Semi-supervised Metagenomic Binning">SemiBin</a>
 <a href="https://usegalaxy.eu/root?tool_id=semibin_concatenate_fasta" target="_top" title="for multi-sample binning">SemiBin: Concatenate fasta files</a>
@@ -2965,7 +2987,7 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=checkm2" target="_top" title="Rapid assessment of genome bin quality using machine learning">checkm2</a>
 <a href="https://usegalaxy.eu/root?tool_id=drep_compare" target="_top" title="compare a list of genomes">dRep compare</a>
 <a href="https://usegalaxy.eu/root?tool_id=drep_dereplicate" target="_top" title="De-replicate a list of genomes">dRep dereplicate</a>
-<a href="https://usegalaxy.eu/root?tool_id=dada2_assignTaxonomyAddspecies" target="_top" title="Learn Error rates">dada2: assignTaxonomy and addSpecies</a>
+<a href="https://usegalaxy.eu/root?tool_id=dada2_assignTaxonomyAddspecies" target="_top" title="classify sequences and optionally add exact species matches">dada2: assignTaxonomy and addSpecies</a>
 <a href="https://usegalaxy.eu/root?tool_id=dada2_dada" target="_top" title="Remove sequencing errors">dada2: dada</a>
 <a href="https://usegalaxy.eu/root?tool_id=dada2_filterAndTrim" target="_top" title="Filter and trim short read data">dada2: filterAndTrim</a>
 <a href="https://usegalaxy.eu/root?tool_id=dada2_learnErrors" target="_top" title="Learn Error rates">dada2: learnErrors</a>
@@ -2978,7 +3000,7 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=dada2_removeBimeraDenovo" target="_top" title="Remove bimeras from collections of unique sequences">dada2: removeBimeraDenovo</a>
 <a href="https://usegalaxy.eu/root?tool_id=dada2_seqCounts" target="_top" title="">dada2: sequence counts</a>
 <a href="https://usegalaxy.eu/root?tool_id=genomad_end_to_end" target="_top" title="identify virus and plasmid genomes from nucleotide sequences">geNomad</a>
-<a href="https://usegalaxy.eu/root?tool_id=hgt_site_call" target="_top" title="call candidate horizontal gene transfer sites from host alignments and per-read taxonomic calls">hgt-site</a>
+<a href="https://usegalaxy.eu/root?tool_id=hgt_site_call" target="_top" title="call candidate horizontal gene transfer sites from host alignments, with a classifier or a known sequence">hgt-site</a>
 <a href="https://usegalaxy.eu/root?tool_id=iphop_predict" target="_top" title="host of input bacteriophage/archaeal virus genomes">iPHoP predict</a>
 <a href="https://usegalaxy.eu/root?tool_id=metasbt_index" target="_top" title="genomes with Sequence Bloom Trees or update an existing database">index</a>
 <a href="https://usegalaxy.eu/root?tool_id=jellyfish" target="_top" title="">jellyfish</a>
@@ -3011,9 +3033,17 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=mmuphin" target="_top" title="Performing meta-analyses of microbiome studies">mmuphin</a>
 <a href="https://usegalaxy.eu/root?tool_id=multi-omics-classification" target="_top" title="Feature selection, sampling strategies, repeated nested cross-validation, and grid search for robust classification of small, high-dimensional, imbalanced biological datasets.">multi-omics-classification</a>
 <a href="https://usegalaxy.eu/root?tool_id=mumu" target="_top" title="post-clustering curation of OTU or ASV tables (LULU algorithm)">mumu</a>
+<a href="https://usegalaxy.eu/root?tool_id=myloasm" target="_top" title="high-resolution metagenome assembly with long reads">myloasm</a>
 <a href="https://usegalaxy.eu/root?tool_id=metasbt_profile" target="_top" title="genomes with MetaSBT to infer their taxonomic">profile</a>
 <a href="https://usegalaxy.eu/root?tool_id=qiime2__dada2__denoise_ccs" target="_top" title="Denoise and dereplicate single-end Pacbio CCS">qiime2 dada2 denoise-ccs</a>
 <a href="https://usegalaxy.eu/root?tool_id=qiime2_dbotu_q2" target="_top" title="QIIME 2 plugin for distribution-based clustering">qiime2 dbOTU</a>
+<a href="https://usegalaxy.eu/root?tool_id=qiime2_sidle_align_regional_kmers" target="_top" title="Aligns ASV representative sequences to a regional kmer database.">qiime2 sidle align-regional-kmers</a>
+<a href="https://usegalaxy.eu/root?tool_id=qiime2_sidle_prepare_extracted_region" target="_top" title="Prepares an already extracted region to be a kmer database.">qiime2 sidle prepare-extracted-region</a>
+<a href="https://usegalaxy.eu/root?tool_id=qiime2_sidle_reconstruct_counts" target="_top" title="Reconstructs multiple aligned regions into a count table.">qiime2 sidle reconstruct-counts</a>
+<a href="https://usegalaxy.eu/root?tool_id=qiime2_sidle_reconstruct_database" target="_top" title="Reconstructs regional kmers into full database names">qiime2 sidle reconstruct-database</a>
+<a href="https://usegalaxy.eu/root?tool_id=qiime2_sidle_reconstruct_fragment_rep_seqs" target="_top" title="Reconstract representative sequences for shared fragments.">qiime2 sidle reconstruct-fragment-rep-seqs</a>
+<a href="https://usegalaxy.eu/root?tool_id=qiime2_sidle_reconstruct_taxonomy" target="_top" title="Reconstructs taxonomic strings for a reconstructed sidle table.">qiime2 sidle reconstruct-taxonomy</a>
+<a href="https://usegalaxy.eu/root?tool_id=qiime2_sidle_trim_dada2_posthoc" target="_top" title="Trim a dada2 ASV table and rep set to a consistent length.">qiime2 sidle trim-dada2-posthoc</a>
 <a href="https://usegalaxy.eu/root?tool_id=sixgill_build" target="_top" title="a metapeptide database from metagenome fastq files">sixgill build</a>
 <a href="https://usegalaxy.eu/root?tool_id=sixgill_filter" target="_top" title="a metapeptide database">sixgill filter</a>
 <a href="https://usegalaxy.eu/root?tool_id=sixgill_makefasta" target="_top" title="from a metapeptide database">sixgill makefasta</a>
@@ -3296,8 +3326,9 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=AccurateMassSearch" target="_top" title="Match MS signals to molecules from a database by mass">AccurateMassSearch</a>
 <a href="https://usegalaxy.eu/root?tool_id=AdditiveSeries" target="_top" title="Computes an additive series to quantify a peptide in a set of samples.">AdditiveSeries</a>
 <a href="https://usegalaxy.eu/root?tool_id=AssayGeneratorMetabo" target="_top" title="Assay library generation from DDA data (Metabolomics)">AssayGeneratorMetabo</a>
+<a href="https://usegalaxy.eu/root?tool_id=AssayGeneratorMetaboSirius" target="_top" title="Assay library generation from a SIRIUS project directory (Metabolomics)">AssayGeneratorMetaboSirius</a>
 <a href="https://usegalaxy.eu/root?tool_id=BaselineFilter" target="_top" title="Removes the baseline from profile spectra using a top-hat filter">BaselineFilter</a>
-<a href="https://usegalaxy.eu/root?tool_id=CVInspector" target="_top" title="A tool for visualization and validation of PSI mapping and CV files">CVInspector</a>
+<a href="https://usegalaxy.eu/root?tool_id=CVInspector" target="_top" title="Visualize and validate PSI mapping and CV files">CVInspector</a>
 <a href="https://usegalaxy.eu/root?tool_id=bg_protein_properties" target="_top" title="">Calculate protein properties</a>
 <a href="https://usegalaxy.eu/root?tool_id=ClusterMassTraces" target="_top" title="Creates pseudo spectra">ClusterMassTraces</a>
 <a href="https://usegalaxy.eu/root?tool_id=ClusterMassTracesByPrecursor" target="_top" title="Correlate precursor masstraces with fragment ion masstraces in SWATH maps based on their elution profile">ClusterMassTracesByPrecursor</a>
@@ -3319,14 +3350,16 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=diann" target="_top" title="is a software for DIA/SWATH data processing">DIA-NN</a>
 <a href="https://usegalaxy.eu/root?tool_id=dia_umpire_se" target="_top" title="DIA signal extraction">DIA_Umpire_SE</a>
 <a href="https://usegalaxy.eu/root?tool_id=dialignr" target="_top" title="for retention time alignment of targeted mass spectrometric data">DIAlignR</a>
+<a href="https://usegalaxy.eu/root?tool_id=DIAuditor" target="_top" title="Computes quality metrics of data-independent acquisition (DIA) runs, per run and per isolation window">DIAuditor</a>
 <a href="https://usegalaxy.eu/root?tool_id=DTAExtractor" target="_top" title="Extracts spectra of an MS run file to several files in DTA format">DTAExtractor</a>
 <a href="https://usegalaxy.eu/root?tool_id=DatabaseFilter" target="_top" title="Filters a protein database (FASTA format) based on identified proteins">DatabaseFilter</a>
+<a href="https://usegalaxy.eu/root?tool_id=DatabaseSuitability" target="_top" title="Computes a suitability score for a database which was used for a peptide identification search. Also reports the quality of LC-MS spectra">DatabaseSuitability</a>
 <a href="https://usegalaxy.eu/root?tool_id=DeMeanderize" target="_top" title="Orders the spectra of MALDI spotting plates correctly">DeMeanderize</a>
-<a href="https://usegalaxy.eu/root?tool_id=Decharger" target="_top" title="Decharges and merges different feature charge variants of the same peptide.">Decharger</a>
-<a href="https://usegalaxy.eu/root?tool_id=DecoyDatabase" target="_top" title="Create decoy sequence database from forward sequence database">DecoyDatabase</a>
+<a href="https://usegalaxy.eu/root?tool_id=Decharger" target="_top" title="Decharges and merges different feature charge variants of the same peptide">Decharger</a>
+<a href="https://usegalaxy.eu/root?tool_id=DecoyDatabase" target="_top" title="Creates combined target+decoy sequence database from forward sequence database">DecoyDatabase</a>
 <a href="https://usegalaxy.eu/root?tool_id=diffacto" target="_top" title="Comparative Protein Abundance from Covariation of Peptide Abundances">Diffacto</a>
 <a href="https://usegalaxy.eu/root?tool_id=Digestor" target="_top" title="Digests a protein database in-silico">Digestor</a>
-<a href="https://usegalaxy.eu/root?tool_id=DigestorMotif" target="_top" title="digests a protein database in-silico">DigestorMotif</a>
+<a href="https://usegalaxy.eu/root?tool_id=DigestorMotif" target="_top" title="Digests a protein database in-silico">DigestorMotif</a>
 <a href="https://usegalaxy.eu/root?tool_id=EICExtractor" target="_top" title="Extracts intensities from dedicates positions in a LC/MS map">EICExtractor</a>
 <a href="https://usegalaxy.eu/root?tool_id=ERPairFinder" target="_top" title="Util which can be used to evaluate pair ratios on enhanced resolution (zoom) scans">ERPairFinder</a>
 <a href="https://usegalaxy.eu/root?tool_id=encyclopedia_encyclopedia" target="_top" title="Library Searching Directly from Data-Independent Acquisition (DIA) MS/MS Data">EncyclopeDIA</a>
@@ -3336,11 +3369,13 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=fastg2protlib-peptides" target="_top" title="Generate FASTA from FASTG">FASTG2Protlib-Peptides</a>
 <a href="https://usegalaxy.eu/root?tool_id=fastg2protlib-validate" target="_top" title="Validate a candidate protein library">FASTG2Protlib-Validate</a>
 <a href="https://usegalaxy.eu/root?tool_id=FFEval" target="_top" title="Evaluation tool for feature detection algorithms.">FFEval</a>
+<a href="https://usegalaxy.eu/root?tool_id=FLASHDeconv" target="_top" title="Ultra-fast high-quality deconvolution enables online processing of top-down MS data">FLASHDeconv</a>
 <a href="https://usegalaxy.eu/root?tool_id=FalseDiscoveryRate" target="_top" title="Estimates the false discovery rate on peptide and protein level using decoy searches">FalseDiscoveryRate</a>
 <a href="https://usegalaxy.eu/root?tool_id=fasta_cli" target="_top" title="Appends decoy sequences to FASTA files">FastaCLI</a>
 <a href="https://usegalaxy.eu/root?tool_id=FeatureFinderCentroided" target="_top" title="Detects two-dimensional features in LC-MS data">FeatureFinderCentroided</a>
 <a href="https://usegalaxy.eu/root?tool_id=FeatureFinderIdentification" target="_top" title="Detects features in MS1 data based on peptide identifications">FeatureFinderIdentification</a>
 <a href="https://usegalaxy.eu/root?tool_id=FeatureFinderIsotopeWavelet" target="_top" title="Detects two-dimensional features in LC-MS data">FeatureFinderIsotopeWavelet</a>
+<a href="https://usegalaxy.eu/root?tool_id=FeatureFinderLFQ" target="_top" title="Feature detection for LC-MS1 data (EXPERIMENTAL)">FeatureFinderLFQ</a>
 <a href="https://usegalaxy.eu/root?tool_id=FeatureFinderMRM" target="_top" title="Detects two-dimensional features in LC-MS data">FeatureFinderMRM</a>
 <a href="https://usegalaxy.eu/root?tool_id=FeatureFinderMetabo" target="_top" title="Assembles metabolite features from centroided (LC-)MS data using the mass trace approach">FeatureFinderMetabo</a>
 <a href="https://usegalaxy.eu/root?tool_id=FeatureFinderMetaboIdent" target="_top" title="Detects features in MS1 data based on metabolite identifications">FeatureFinderMetaboIdent</a>
@@ -3359,7 +3394,7 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=fragpipe" target="_top" title="Data analysis for mass spectrometry-based proteomics">FragPipe -  Academic Research and Education User License (Non-Commercial)</a>
 <a href="https://usegalaxy.eu/root?tool_id=fragpipe_manifest_generator" target="_top" title="Generate a FragPipe Manifest File (Experimental Design File)">FragPipe Manifest Generator</a>
 <a href="https://usegalaxy.eu/root?tool_id=FuzzyDiff" target="_top" title="Compares two files, tolerating numeric differences">FuzzyDiff</a>
-<a href="https://usegalaxy.eu/root?tool_id=GNPSExport" target="_top" title="Tool to export representative consensus MS/MS scan per consensusElement into a .MGF file format">GNPSExport</a>
+<a href="https://usegalaxy.eu/root?tool_id=GNPSExport" target="_top" title="Export representative consensus MS/MS scan per consensusElement into a .MGF file format">GNPSExport</a>
 <a href="https://usegalaxy.eu/root?tool_id=glycombo" target="_top" title="Identify glycan and polysaccharide compositions from mass spectrometry files">GlyCombo</a>
 <a href="https://usegalaxy.eu/root?tool_id=hardklor" target="_top" title="identification of features from mass spectra">Hardklor</a>
 <a href="https://usegalaxy.eu/root?tool_id=HighResPrecursorMassCorrector" target="_top" title="Corrects the precursor mass and charge determined by the instrument software">HighResPrecursorMassCorrector</a>
@@ -3372,15 +3407,18 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=IDMassAccuracy" target="_top" title="Calculates a distribution of the mass error from given mass spectra and IDs">IDMassAccuracy</a>
 <a href="https://usegalaxy.eu/root?tool_id=IDMerger" target="_top" title="Merges several protein/peptide identification files into one file">IDMerger</a>
 <a href="https://usegalaxy.eu/root?tool_id=IDPosteriorErrorProbability" target="_top" title="Estimates probabilities for incorrectly assigned peptide sequences and a set of search engine scores using a mixture model">IDPosteriorErrorProbability</a>
-<a href="https://usegalaxy.eu/root?tool_id=IDRTCalibration" target="_top" title="Can be used to calibrate RTs of peptide hits linearly to standards">IDRTCalibration</a>
+<a href="https://usegalaxy.eu/root?tool_id=IDRTCalibration" target="_top" title="Calibrate RTs of peptide hits linearly to standards">IDRTCalibration</a>
 <a href="https://usegalaxy.eu/root?tool_id=IDRipper" target="_top" title="Split protein/peptide identification file into several files according to identification run and annotated file origin">IDRipper</a>
 <a href="https://usegalaxy.eu/root?tool_id=IDScoreSwitcher" target="_top" title="Switches between different scores of peptide or protein hits in identification data">IDScoreSwitcher</a>
 <a href="https://usegalaxy.eu/root?tool_id=IDSplitter" target="_top" title="Splits protein/peptide identifications off of annotated data files">IDSplitter</a>
+<a href="https://usegalaxy.eu/root?tool_id=INIUpdater" target="_top" title="Update INI and TOPPAS files to new OpenMS version">INIUpdater</a>
 <a href="https://usegalaxy.eu/root?tool_id=ident_params" target="_top" title="Sets the identification parameters to be used in SearchGUI and PeptideShaker apps">Identification Parameters</a>
 <a href="https://usegalaxy.eu/root?tool_id=InclusionExclusionListCreator" target="_top" title="Creates inclusion and/or exclusion lists.">InclusionExclusionListCreator</a>
 <a href="https://usegalaxy.eu/root?tool_id=InspectAdapter" target="_top" title="Annotates MS/MS spectra using Inspect.">InspectAdapter</a>
 <a href="https://usegalaxy.eu/root?tool_id=InternalCalibration" target="_top" title="Applies an internal mass recalibration">InternalCalibration</a>
+<a href="https://usegalaxy.eu/root?tool_id=IonMobilityBinning" target="_top" title="Splits an mzML file with IonMobility frames into multiple mzML files by binning(merging) spectra by their IM values">IonMobilityBinning</a>
 <a href="https://usegalaxy.eu/root?tool_id=IsobaricAnalyzer" target="_top" title="Calculates isobaric quantitative values for peptides">IsobaricAnalyzer</a>
+<a href="https://usegalaxy.eu/root?tool_id=IsobaricWorkflow" target="_top" title="Calculates isobaric quantitative values for peptides">IsobaricWorkflow</a>
 <a href="https://usegalaxy.eu/root?tool_id=JSONExporter" target="_top" title="Exports .oms (SQLite) files in JSON format">JSONExporter</a>
 <a href="https://usegalaxy.eu/root?tool_id=kronik" target="_top" title="processes Hardklor features to find peptides by chromatographic profiling">Kronik</a>
 <a href="https://usegalaxy.eu/root?tool_id=lfq_protein_quant" target="_top" title="summarisation and quantitation">Label free protein</a>
@@ -3395,6 +3433,8 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=MRMPairFinder" target="_top" title="Util which can be used to evaluate labeled pair ratios on MRM features">MRMPairFinder</a>
 <a href="https://usegalaxy.eu/root?tool_id=MRMTransitionGroupPicker" target="_top" title="Picks peaks in SRM/MRM chromatograms">MRMTransitionGroupPicker</a>
 <a href="https://usegalaxy.eu/root?tool_id=msgfplus" target="_top" title="Identifies peptides in tandem mass spectra using the MS-GF+ search engine.">MS-GF+</a>
+<a href="https://usegalaxy.eu/root?tool_id=MS1LabeledWorkflow" target="_top" title="Quantification workflow for MS1-labeled (SILAC, Dimethyl, ...) LC-MS/MS experiments">MS1LabeledWorkflow</a>
+<a href="https://usegalaxy.eu/root?tool_id=ms2rescore" target="_top" title="rescore peptide-spectrum matches using predicted features">MS2Rescore</a>
 <a href="https://usegalaxy.eu/root?tool_id=MSFraggerAdapter" target="_top" title="Peptide Identification with MSFragger">MSFraggerAdapter</a>
 <a href="https://usegalaxy.eu/root?tool_id=MSGFPlusAdapter" target="_top" title="MS/MS database search using MS-GF+">MSGFPlusAdapter</a>
 <a href="https://usegalaxy.eu/root?tool_id=cardinal_quality_report" target="_top" title="mass spectrometry imaging QC">MSI Qualitycontrol</a>
@@ -3433,42 +3473,51 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=metanovo" target="_top" title="Produce targeted databases for mass spectrometry analysis.">MetaNovo</a>
 <a href="https://usegalaxy.eu/root?tool_id=MetaProSIP" target="_top" title="Performs proteinSIP on peptide features for elemental flux analysis">MetaProSIP</a>
 <a href="https://usegalaxy.eu/root?tool_id=meta_proteome_analyzer" target="_top" title="functional and taxonomic characterization of proteins">MetaProteomeAnalyzer</a>
-<a href="https://usegalaxy.eu/root?tool_id=MetaboliteAdductDecharger" target="_top" title="Decharges and merges different feature charge variants of the same metabolite.">MetaboliteAdductDecharger</a>
+<a href="https://usegalaxy.eu/root?tool_id=MetaboliteAdductDecharger" target="_top" title="Decharges and merges different feature charge variants of the same metabolite; optionally detects multimers">MetaboliteAdductDecharger</a>
 <a href="https://usegalaxy.eu/root?tool_id=MetaboliteSpectralMatcher" target="_top" title="Perform a spectral library search">MetaboliteSpectralMatcher</a>
 <a href="https://usegalaxy.eu/root?tool_id=morpheus" target="_top" title="database search algorithm for high-resolution tandem mass spectra">Morpheus</a>
 <a href="https://usegalaxy.eu/root?tool_id=MultiplexResolver" target="_top" title="Completes peptide multiplets and resolves conflicts within them">MultiplexResolver</a>
 <a href="https://usegalaxy.eu/root?tool_id=myrimatch" target="_top" title="Identify peptides in tandem mass spectra.">MyriMatch</a>
 <a href="https://usegalaxy.eu/root?tool_id=MyriMatchAdapter" target="_top" title="Annotates MS/MS spectra using MyriMatch.">MyriMatchAdapter</a>
 <a href="https://usegalaxy.eu/root?tool_id=MzMLSplitter" target="_top" title="Splits an mzML file into multiple parts">MzMLSplitter</a>
-<a href="https://usegalaxy.eu/root?tool_id=MzTabExporter" target="_top" title="Exports various XML formats to an mzTab file">MzTabExporter</a>
+<a href="https://usegalaxy.eu/root?tool_id=MzTabExporter" target="_top" title="Exports various OpenMS XML and parquet formats to an mzTab file">MzTabExporter</a>
 <a href="https://usegalaxy.eu/root?tool_id=iedb_netmhcpan" target="_top" title="MHC Binding prediction">NetMHCPan</a>
 <a href="https://usegalaxy.eu/root?tool_id=iedb_netmhciipan" target="_top" title="MHCii Binding prediction">NetMHCiiPan</a>
 <a href="https://usegalaxy.eu/root?tool_id=NoiseFilterGaussian" target="_top" title="Removes noise from profile spectra by using Gaussian filter (on uniform as well as non-uniform data)">NoiseFilterGaussian</a>
-<a href="https://usegalaxy.eu/root?tool_id=NoiseFilterSGolay" target="_top" title="Removes noise from profile spectra by using a Savitzky Golay filter. Requires uniform (equidistant) data">NoiseFilterSGolay</a>
+<a href="https://usegalaxy.eu/root?tool_id=NoiseFilterSGolay" target="_top" title="Removes noise from profile spectra by using a Savitzky Golay filter (on uniform (equidistant) data)">NoiseFilterSGolay</a>
 <a href="https://usegalaxy.eu/root?tool_id=NovorAdapter" target="_top" title="Performs de novo sequencing of peptides from MS/MS data with Novor">NovorAdapter</a>
 <a href="https://usegalaxy.eu/root?tool_id=NucleicAcidSearchEngine" target="_top" title="Annotate nucleic acid identifications to MS/MS spectra">NucleicAcidSearchEngine</a>
 <a href="https://usegalaxy.eu/root?tool_id=OMSSAAdapter" target="_top" title="Annotates MS/MS spectra using OMSSA.">OMSSAAdapter</a>
+<a href="https://usegalaxy.eu/root?tool_id=OpenMSDatabasesInfo" target="_top" title="Prints the content of OpenMS&#x27; enzyme and modification databases to TSV">OpenMSDatabasesInfo</a>
 <a href="https://usegalaxy.eu/root?tool_id=OpenMSInfo" target="_top" title="Prints configurations details of OpenMS">OpenMSInfo</a>
-<a href="https://usegalaxy.eu/root?tool_id=OpenPepXL" target="_top" title="Tool for protein-protein cross-linking identification using labeled linkers">OpenPepXL</a>
+<a href="https://usegalaxy.eu/root?tool_id=OpenNuXL" target="_top" title="Annotate RNA/DNA-peptide cross-links in MS/MS spectra">OpenNuXL</a>
+<a href="https://usegalaxy.eu/root?tool_id=OpenPepXL" target="_top" title="Protein-protein cross-linking identification using labeled linkers">OpenPepXL</a>
 <a href="https://usegalaxy.eu/root?tool_id=OpenPepXLLF" target="_top" title="Tool for protein-protein cross linking with label-free linkers">OpenPepXLLF</a>
 <a href="https://usegalaxy.eu/root?tool_id=OpenSwathAnalyzer" target="_top" title="Picks peaks and finds features in an SWATH-MS or SRM experiment">OpenSwathAnalyzer</a>
 <a href="https://usegalaxy.eu/root?tool_id=OpenSwathAssayGenerator" target="_top" title="Generates assays according to different models for a specific TraML">OpenSwathAssayGenerator</a>
 <a href="https://usegalaxy.eu/root?tool_id=OpenSwathChromatogramExtractor" target="_top" title="Extract chromatograms (XIC) from a MS2 map file">OpenSwathChromatogramExtractor</a>
 <a href="https://usegalaxy.eu/root?tool_id=OpenSwathConfidenceScoring" target="_top" title="Compute confidence scores for OpenSwath results">OpenSwathConfidenceScoring</a>
-<a href="https://usegalaxy.eu/root?tool_id=OpenSwathDIAPreScoring" target="_top" title="Scoring spectra using the DIA scores.">OpenSwathDIAPreScoring</a>
+<a href="https://usegalaxy.eu/root?tool_id=OpenSwathDIAPreScoring" target="_top" title="Scoring spectra using the DIA scores">OpenSwathDIAPreScoring</a>
 <a href="https://usegalaxy.eu/root?tool_id=OpenSwathDecoyGenerator" target="_top" title="Generates decoys according to different models for a specific TraML">OpenSwathDecoyGenerator</a>
+<a href="https://usegalaxy.eu/root?tool_id=OpenSwathExport" target="_top" title="Export scored OpenSWATH results to TSV or Parquet tables">OpenSwathExport</a>
 <a href="https://usegalaxy.eu/root?tool_id=OpenSwathFeatureXMLToTSV" target="_top" title="Converts a featureXML to a mProphet tsv">OpenSwathFeatureXMLToTSV</a>
 <a href="https://usegalaxy.eu/root?tool_id=OpenSwathFileSplitter" target="_top" title="Splits SWATH files into n files, each containing one window">OpenSwathFileSplitter</a>
-<a href="https://usegalaxy.eu/root?tool_id=OpenSwathMzMLFileCacher" target="_top" title="This tool caches the spectra and chromatogram data of an mzML to disk">OpenSwathMzMLFileCacher</a>
-<a href="https://usegalaxy.eu/root?tool_id=OpenSwathRTNormalizer" target="_top" title="This tool will take a description of RT peptides and their normalized retention time to write out a transformation file on how to transform the RT space into the normalized space">OpenSwathRTNormalizer</a>
+<a href="https://usegalaxy.eu/root?tool_id=OpenSwathInfer" target="_top" title="Runs inference on OpenSWATH results">OpenSwathInfer</a>
+<a href="https://usegalaxy.eu/root?tool_id=OpenSwathMzMLFileCacher" target="_top" title="Caches the spectra and chromatogram data of an mzML to disk">OpenSwathMzMLFileCacher</a>
+<a href="https://usegalaxy.eu/root?tool_id=OpenSwathPeakMapExtractor" target="_top" title="Extract targeted mz/RT/IM peak maps from DIA or diaPASEF data">OpenSwathPeakMapExtractor</a>
+<a href="https://usegalaxy.eu/root?tool_id=OpenSwathPercolatorScoring" target="_top" title="Rescore OpenSWATH OSW / OSWPQ results with in-process Percolator">OpenSwathPercolatorScoring</a>
+<a href="https://usegalaxy.eu/root?tool_id=OpenSwathRTNormalizer" target="_top" title="Generate a transformation file on how to transform the RT space into the normalized space given a description of RT peptides and their normalized retention time">OpenSwathRTNormalizer</a>
 <a href="https://usegalaxy.eu/root?tool_id=OpenSwathRewriteToFeatureXML" target="_top" title="Combines featureXML and mProphet tsv to FDR filtered featureXML">OpenSwathRewriteToFeatureXML</a>
 <a href="https://usegalaxy.eu/root?tool_id=OpenSwathWorkflow" target="_top" title="Complete workflow to run OpenSWATH">OpenSwathWorkflow</a>
 <a href="https://usegalaxy.eu/root?tool_id=psmvalidator" target="_top" title="Validate PSMs against Ion Fragmentation">PSM-Fragment Validator</a>
 <a href="https://usegalaxy.eu/root?tool_id=PSMFeatureExtractor" target="_top" title="Computes extra features for each input PSM">PSMFeatureExtractor</a>
 <a href="https://usegalaxy.eu/root?tool_id=PTModel" target="_top" title="Trains a model for the prediction of proteotypic peptides from a training set.">PTModel</a>
 <a href="https://usegalaxy.eu/root?tool_id=PTPredict" target="_top" title="predicts the likelihood of peptides to be proteotypic via svm_model which is trained by PTModel">PTPredict</a>
+<a href="https://usegalaxy.eu/root?tool_id=ParquetConverter" target="_top" title="Converts between XML and Parquet formats for feature and consensus maps">ParquetConverter</a>
+<a href="https://usegalaxy.eu/root?tool_id=ParquetDiff" target="_top" title="Compares two Parquet tables by primary key, tolerating numeric differences">ParquetDiff</a>
 <a href="https://usegalaxy.eu/root?tool_id=reactome_pathwaymatcher" target="_top" title="PathwayMatcher is a software tool to search for pathways related to a list of proteins in Reactome.">Pathway Matcher</a>
 <a href="https://usegalaxy.eu/root?tool_id=PeakPickerHiRes" target="_top" title="Finds mass spectrometric peaks in profile mass spectra">PeakPickerHiRes</a>
+<a href="https://usegalaxy.eu/root?tool_id=PeakPickerIM" target="_top" title="Applies PeakPickerIM to an mzML or Bruker .d file">PeakPickerIM</a>
 <a href="https://usegalaxy.eu/root?tool_id=PeakPickerIterative" target="_top" title="Finds mass spectrometric peaks in profile mass spectra">PeakPickerIterative</a>
 <a href="https://usegalaxy.eu/root?tool_id=PeakPickerWavelet" target="_top" title="Finds mass spectrometric peaks in profile mass spectra">PeakPickerWavelet</a>
 <a href="https://usegalaxy.eu/root?tool_id=PepNovoAdapter" target="_top" title="Adapter to PepNovo supporting all PepNovo command line parameters. The results are converted from the PepNovo text outfile format into the idXML format.">PepNovoAdapter</a>
@@ -3486,6 +3535,7 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=pout2mzid" target="_top" title="add Percolator scoring to mzIdentML">Pout2mzid</a>
 <a href="https://usegalaxy.eu/root?tool_id=PrecursorIonSelector" target="_top" title="PrecursorIonSelector">PrecursorIonSelector</a>
 <a href="https://usegalaxy.eu/root?tool_id=PrecursorMassCorrector" target="_top" title="Corrects the precursor entries of MS/MS spectra, by using MS1 information">PrecursorMassCorrector</a>
+<a href="https://usegalaxy.eu/root?tool_id=ProSE" target="_top" title="Annotates bottom-up MS/MS spectra using ProSE">ProSE</a>
 <a href="https://usegalaxy.eu/root?tool_id=eden_protease_prediction" target="_top" title="based on cleavage sites">Protease prediction</a>
 <a href="https://usegalaxy.eu/root?tool_id=eden_protease_prediction" target="_top" title="based on cleavage sites">Protease prediction</a>
 <a href="https://usegalaxy.eu/root?tool_id=ProteinInference" target="_top" title="Protein inference based on an aggregation of the scores of the identified peptides">ProteinInference</a>
@@ -3501,6 +3551,7 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=proteomiqon_peptidedb" target="_top" title="creates a peptide database in the SQLite format.">ProteomIQon PeptideDB</a>
 <a href="https://usegalaxy.eu/root?tool_id=proteomiqon_peptidespectrummatching" target="_top" title="iterates across all MS/MS scans in an MS run, determines precursor charge states and possible peptide spectrum matches.">ProteomIQon PeptideSpectrumMatching</a>
 <a href="https://usegalaxy.eu/root?tool_id=proteomiqon_proteininference" target="_top" title="uses identified peptides to infere proteins explaining their presence in the sample.">ProteomIQon ProteinInference</a>
+<a href="https://usegalaxy.eu/root?tool_id=ProteomicsLFQ" target="_top" title="A standard proteomics LFQ pipeline">ProteomicsLFQ</a>
 <a href="https://usegalaxy.eu/root?tool_id=proteomiqon_joinquantpepionswithproteins" target="_top" title="combines the results from ProteinInference and PSMBasedQuantification.">Proteomiqon JoinQuantPepIonsWithProteins</a>
 <a href="https://usegalaxy.eu/root?tool_id=proteomiqon_labelfreeproteinquantification" target="_top" title="estimates protein abundances using quantified peptide ions.">Proteomiqon LabelFreeProteinQuantification</a>
 <a href="https://usegalaxy.eu/root?tool_id=proteomiqon_labeledproteinquantification" target="_top" title="estimates protein abundances using quantified peptide ions.">Proteomiqon LabeledProteinQuantification</a>
@@ -3519,9 +3570,9 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=QCExtractor" target="_top" title="Extracts a table attachment to a given qc parameter">QCExtractor</a>
 <a href="https://usegalaxy.eu/root?tool_id=QCImporter" target="_top" title="Imports tables with quality control parameters into qcml files">QCImporter</a>
 <a href="https://usegalaxy.eu/root?tool_id=QCMerger" target="_top" title="Merges two qcml files together">QCMerger</a>
-<a href="https://usegalaxy.eu/root?tool_id=QCShrinker" target="_top" title="This application is used to remove the verbose table attachments from a qcml file that are not needed anymore, e.g. for a final report">QCShrinker</a>
+<a href="https://usegalaxy.eu/root?tool_id=QCShrinker" target="_top" title="Remove unneeded or verbose table attachments from a qcml file">QCShrinker</a>
 <a href="https://usegalaxy.eu/root?tool_id=qupath_roi_splitter" target="_top" title="Split ROI coordinates of QuPath TMA annotation by cell type (classification)">QuPath ROI Splitter</a>
-<a href="https://usegalaxy.eu/root?tool_id=QualityControl" target="_top" title="Computes various QC metrics from many possible input files (only the consensusXML is required). The more optional files you provide, the more metrics you get">QualityControl</a>
+<a href="https://usegalaxy.eu/root?tool_id=QualityControl" target="_top" title="Computes various QC metrics">QualityControl</a>
 <a href="https://usegalaxy.eu/root?tool_id=quantp" target="_top" title="Correlation between protein and transcript abundances">QuanTP</a>
 <a href="https://usegalaxy.eu/root?tool_id=quantwiz_iq" target="_top" title="Isobaric Quantitation using QuantWiz-IQ">QuantWiz-IQ</a>
 <a href="https://usegalaxy.eu/root?tool_id=RNADigestor" target="_top" title="Digests an RNA sequence database in-silico">RNADigestor</a>
@@ -3534,6 +3585,7 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=RTPredict" target="_top" title="Predicts retention times for peptides using a model trained by RTModel.">RTPredict</a>
 <a href="https://usegalaxy.eu/root?tool_id=rawtools" target="_top" title="Perform scan data parsing, quantification and quality control analysis of Thermo Orbitrap raw mass spectrometer files.">Raw Tools</a>
 <a href="https://usegalaxy.eu/root?tool_id=openbabel_remove_protonation_state" target="_top" title="of every atom">Remove protonation state</a>
+<a href="https://usegalaxy.eu/root?tool_id=Resampler" target="_top" title="Transforms an LC/MS map into a resampled map or a PNG image">Resampler</a>
 <a href="https://usegalaxy.eu/root?tool_id=swissmodel_modelling_api" target="_top" title="Fully automated protein structure homology-modelling">SWISS-MODEL Modelling API</a>
 <a href="https://usegalaxy.eu/root?tool_id=SageAdapter" target="_top" title="Annotates MS/MS spectra using Sage">SageAdapter</a>
 <a href="https://usegalaxy.eu/root?tool_id=scop3p" target="_top" title="fetches post-translational modifications (phospho-sites) from Scop3P database">Scop3P</a>
@@ -3542,15 +3594,16 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=encyclopedia_searchtolib" target="_top" title="Build a Chromatogram Library from Data-Independent Acquisition (DIA) MS/MS Data">SearchToLib</a>
 <a href="https://usegalaxy.eu/root?tool_id=SeedListGenerator" target="_top" title="Generates seed lists for feature detection">SeedListGenerator</a>
 <a href="https://usegalaxy.eu/root?tool_id=SemanticValidator" target="_top" title="SemanticValidator for semantically validating certain XML files">SemanticValidator</a>
-<a href="https://usegalaxy.eu/root?tool_id=SequenceCoverageCalculator" target="_top" title="Prints information about idXML files">SequenceCoverageCalculator</a>
+<a href="https://usegalaxy.eu/root?tool_id=SequenceCoverageCalculator" target="_top" title="Annotates coverage information to idXML files">SequenceCoverageCalculator</a>
 <a href="https://usegalaxy.eu/root?tool_id=SimpleSearchEngine" target="_top" title="Annotates MS/MS spectra using SimpleSearchEngine">SimpleSearchEngine</a>
 <a href="https://usegalaxy.eu/root?tool_id=SiriusAdapter" target="_top" title="Tool for metabolite identification using single and tandem mass spectrometry">SiriusAdapter</a>
+<a href="https://usegalaxy.eu/root?tool_id=SiriusExport" target="_top" title="Metabolite identification using single and tandem mass spectrometry">SiriusExport</a>
 <a href="https://usegalaxy.eu/root?tool_id=SpecLibCreator" target="_top" title="Creates an MSP formatted spectral library">SpecLibCreator</a>
 <a href="https://usegalaxy.eu/root?tool_id=SpecLibSearcher" target="_top" title="Identifies peptide MS/MS spectra by spectral matching with a searchable spectral library">SpecLibSearcher</a>
 <a href="https://usegalaxy.eu/root?tool_id=SpectraFilterBernNorm" target="_top" title="Applies thresholdfilter to peak spectra">SpectraFilterBernNorm</a>
 <a href="https://usegalaxy.eu/root?tool_id=SpectraFilterMarkerMower" target="_top" title="Applies thresholdfilter to peak spectra">SpectraFilterMarkerMower</a>
-<a href="https://usegalaxy.eu/root?tool_id=SpectraFilterNLargest" target="_top" title="Applies thresholdfilter to peak spectra">SpectraFilterNLargest</a>
-<a href="https://usegalaxy.eu/root?tool_id=SpectraFilterNormalizer" target="_top" title="Normalizes intensity of peak spectra">SpectraFilterNormalizer</a>
+<a href="https://usegalaxy.eu/root?tool_id=SpectraFilterNLargest" target="_top" title="Keeps only the n largest peaks per spectrum">SpectraFilterNLargest</a>
+<a href="https://usegalaxy.eu/root?tool_id=SpectraFilterNormalizer" target="_top" title="Scale intensities per spectrum to either sum to 1 or have a maximum of 1">SpectraFilterNormalizer</a>
 <a href="https://usegalaxy.eu/root?tool_id=SpectraFilterParentPeakMower" target="_top" title="Applies thresholdfilter to peak spectra">SpectraFilterParentPeakMower</a>
 <a href="https://usegalaxy.eu/root?tool_id=SpectraFilterScaler" target="_top" title="Applies thresholdfilter to peak spectra">SpectraFilterScaler</a>
 <a href="https://usegalaxy.eu/root?tool_id=SpectraFilterSqrtMower" target="_top" title="Applies thresholdfilter to peak spectra">SpectraFilterSqrtMower</a>
@@ -3558,14 +3611,18 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=SpectraFilterWindowMower" target="_top" title="Applies thresholdfilter to peak spectra">SpectraFilterWindowMower</a>
 <a href="https://usegalaxy.eu/root?tool_id=SpectraMerger" target="_top" title="Merges spectra (each MS level separately), increasing S/N ratios">SpectraMerger</a>
 <a href="https://usegalaxy.eu/root?tool_id=SpectraSTSearchAdapter" target="_top" title="Interface to the SEARCH Mode of the SpectraST executable">SpectraSTSearchAdapter</a>
+<a href="https://usegalaxy.eu/root?tool_id=StaticModification" target="_top" title="Applies a set of modifications to all PeptideIDs in an idXML file">StaticModification</a>
 <a href="https://usegalaxy.eu/root?tool_id=SvmTheoreticalSpectrumGeneratorTrainer" target="_top" title="Trainer for SVM models as input for SvmTheoreticalSpectrumGenerator">SvmTheoreticalSpectrumGeneratorTrainer</a>
 <a href="https://usegalaxy.eu/root?tool_id=TICCalculator" target="_top" title="Calculates the TIC from a mass spectrometric raw file (useful for benchmarking)">TICCalculator</a>
 <a href="https://usegalaxy.eu/root?tool_id=TOFCalibration" target="_top" title="Applies time of flight calibration">TOFCalibration</a>
 <a href="https://usegalaxy.eu/root?tool_id=feature_alignment" target="_top" title="integrates information from all available runs via a graph-based alignment strategy">TRIC</a>
 <a href="https://usegalaxy.eu/root?tool_id=TargetedFileConverter" target="_top" title="Converts different transition files for targeted proteomics / metabolomics analysis">TargetedFileConverter</a>
-<a href="https://usegalaxy.eu/root?tool_id=TextExporter" target="_top" title="Exports various XML formats to a text file">TextExporter</a>
+<a href="https://usegalaxy.eu/root?tool_id=TextExporter" target="_top" title="Exports various OpenMS XML and parquet formats to a text file">TextExporter</a>
+<a href="https://usegalaxy.eu/root?tool_id=thyra" target="_top" title="converts imaging mass spectrometry data to the open SpatialData format">Thyra</a>
 <a href="https://usegalaxy.eu/root?tool_id=TopPerc" target="_top" title="Facilitate input to Percolator and reintegrate.">TopPerc</a>
 <a href="https://usegalaxy.eu/root?tool_id=TransformationEvaluation" target="_top" title="Applies a transformation to a range of values">TransformationEvaluation</a>
+<a href="https://usegalaxy.eu/root?tool_id=TransitionListEvidenceFilter" target="_top" title="Filter transition-list precursors by quick raw-data evidence">TransitionListEvidenceFilter</a>
+<a href="https://usegalaxy.eu/root?tool_id=UniPEFF" target="_top" title="Convert a UniProtKB XML protein database to PEFF 1.0 with rich annotations">UniPEFF</a>
 <a href="https://usegalaxy.eu/root?tool_id=unipept" target="_top" title="retrieve taxonomy for peptides">Unipept</a>
 <a href="https://usegalaxy.eu/root?tool_id=validate_fasta_database" target="_top" title="">Validate FASTA Database</a>
 <a href="https://usegalaxy.eu/root?tool_id=encyclopedia_walnut" target="_top" title="PeCAn-based Peptide Detection Directly from Data-Independent Acquisition (DIA) MS/MS Data">Walnut</a>
@@ -3593,6 +3650,7 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=metaquantome_filter" target="_top" title="for quality, redundancy, and sample coverage">metaQuantome: filter</a>
 <a href="https://usegalaxy.eu/root?tool_id=metaquantome_stat" target="_top" title="differential analysis of functional expression and taxonomic abundance">metaQuantome: stat</a>
 <a href="https://usegalaxy.eu/root?tool_id=metaquantome_viz" target="_top" title="taxonomic analysis, functional analysis, and function-taxonomy analysis results">metaQuantome: visualize</a>
+<a href="https://usegalaxy.eu/root?tool_id=mhcquant_ionannotator" target="_top" title="Annotate MS2 spectra with theoretical fragment ions of FDR-filtered peptides">mhcquant IonAnnotator</a>
 <a href="https://usegalaxy.eu/root?tool_id=proteomics_moff" target="_top" title="extracts MS1 intensities from spectrum files">moFF</a>
 <a href="https://usegalaxy.eu/root?tool_id=mzspeclib_convert" target="_top" title="Convert mass spectra files to mzspeclib format using mzspeclib.">mzspeclib convert</a>
 <a href="https://usegalaxy.eu/root?tool_id=mzspeclib_describe" target="_top" title="Summarize and describe mzspeclib files using mzspeclib.">mzspeclib describe</a>
@@ -3600,6 +3658,31 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=pvacbind" target="_top" title="The pVACbind tool of the pVACtools suite.">pVACbind</a>
 <a href="https://usegalaxy.eu/root?tool_id=prot_scriber" target="_top" title="Protein annotation of short human readable descriptions">prot-scriber</a>
 <a href="https://usegalaxy.eu/root?tool_id=mztab2tsv" target="_top" title="convert mztab to tabular">pyteomics</a>
+<a href="https://usegalaxy.eu/root?tool_id=qpx_convert_diann" target="_top" title="convert a DIA-NN report into a QPX dataset">qpx convert diann</a>
+<a href="https://usegalaxy.eu/root?tool_id=qpx_convert_maxquant" target="_top" title="convert MaxQuant result tables into a QPX dataset">qpx convert maxquant</a>
+<a href="https://usegalaxy.eu/root?tool_id=qpx_convert_mzidentml" target="_top" title="convert an mzIdentML file into a QPX dataset">qpx convert mzidentml</a>
+<a href="https://usegalaxy.eu/root?tool_id=qpx_convert_openms_consensus" target="_top" title="convert OpenMS consensusXML files into a QPX dataset">qpx convert openms-consensus</a>
+<a href="https://usegalaxy.eu/root?tool_id=qpx_convert_quantms_msstats" target="_top" title="convert quantms MSstats input into a QPX dataset">qpx convert quantms-msstats</a>
+<a href="https://usegalaxy.eu/root?tool_id=qpx_convert_sdrf" target="_top" title="convert an SDRF file into the sample and run structures of a QPX dataset">qpx convert sdrf</a>
+<a href="https://usegalaxy.eu/root?tool_id=qpx_info" target="_top" title="show information about a QPX dataset">qpx info</a>
+<a href="https://usegalaxy.eu/root?tool_id=qpx_query_sql" target="_top" title="run an SQL query against a QPX dataset">qpx query sql</a>
+<a href="https://usegalaxy.eu/root?tool_id=qpx_transform_gene_map" target="_top" title="map gene names from a FASTA file onto a QPX dataset">qpx transform gene-map</a>
+<a href="https://usegalaxy.eu/root?tool_id=qpx_transform_normalize_accessions" target="_top" title="normalize protein accessions of a QPX dataset">qpx transform normalize-accessions</a>
+<a href="https://usegalaxy.eu/root?tool_id=qpx_validate" target="_top" title="validate a QPX dataset against the canonical schema">qpx validate</a>
+<a href="https://usegalaxy.eu/root?tool_id=quantmsutils_checksamplesheet" target="_top" title="validate an SDRF sample sheet for the quantms pipelines">quantms-utils checksamplesheet</a>
+<a href="https://usegalaxy.eu/root?tool_id=quantmsutils_diann2msstats" target="_top" title="convert a DIA-NN report to an MSstats input table">quantms-utils diann2msstats</a>
+<a href="https://usegalaxy.eu/root?tool_id=quantmsutils_dianncfg" target="_top" title="create a DIA-NN configuration file from enzyme and modifications">quantms-utils dianncfg</a>
+<a href="https://usegalaxy.eu/root?tool_id=quantmsutils_mzmlstats" target="_top" title="extract MS1/MS2 statistics from an mzML file">quantms-utils mzmlstats</a>
+<a href="https://usegalaxy.eu/root?tool_id=quantmsutils_openms2sample" target="_top" title="extract the sample table of an OpenMS experimental design">quantms-utils openms2sample</a>
+<a href="https://usegalaxy.eu/root?tool_id=quantmsutils_psmconvert" target="_top" title="convert an OpenMS idXML file to a Parquet PSM table">quantms-utils psmconvert</a>
+<a href="https://usegalaxy.eu/root?tool_id=quantmsutils_splitlfqgroups" target="_top" title="split an SDRF and its experimental design into label-free quantification groups">quantms-utils splitlfqgroups</a>
+<a href="https://usegalaxy.eu/root?tool_id=sdrfpipelines_convert_diann" target="_top" title="convert an SDRF file to DIA-NN parameters and a DIA-NN design file">sdrf-pipelines convert-diann</a>
+<a href="https://usegalaxy.eu/root?tool_id=sdrfpipelines_convert_maxquant" target="_top" title="convert an SDRF file to MaxQuant parameters and an experimental design">sdrf-pipelines convert-maxquant</a>
+<a href="https://usegalaxy.eu/root?tool_id=sdrfpipelines_convert_mhcquant" target="_top" title="convert an SDRF file to an MHCquant sample sheet and search presets">sdrf-pipelines convert-mhcquant</a>
+<a href="https://usegalaxy.eu/root?tool_id=sdrfpipelines_convert_msstats" target="_top" title="convert an SDRF file to an MSstats annotation file">sdrf-pipelines convert-msstats</a>
+<a href="https://usegalaxy.eu/root?tool_id=sdrfpipelines_convert_openms" target="_top" title="convert an SDRF file to an OpenMS configuration and experimental design">sdrf-pipelines convert-openms</a>
+<a href="https://usegalaxy.eu/root?tool_id=sdrfpipelines_split_sdrf" target="_top" title="split an SDRF file into one SDRF file per group">sdrf-pipelines split-sdrf</a>
+<a href="https://usegalaxy.eu/root?tool_id=sdrfpipelines_validate_sdrf" target="_top" title="validate an SDRF file against the SDRF templates">sdrf-pipelines validate-sdrf</a>
 <a href="https://usegalaxy.eu/root?tool_id=syndiva" target="_top" title="diversity analysis of synthetic libraries of a Fibronectin domain">syndiva</a>
 
 </div>
@@ -3842,6 +3925,7 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=sdf_to_tab" target="_top" title="into a tabular file using RDKit">Extract values from an SD-file</a>
 <a href="https://usegalaxy.eu/root?tool_id=gromacs_extract_topology" target="_top" title="from a GROMACS topology file">Extracting Topology Information</a>
 <a href="https://usegalaxy.eu/root?tool_id=openbabel_filter" target="_top" title="a set of molecules from a file">Filter</a>
+<a href="https://usegalaxy.eu/root?tool_id=flipbook" target="_top" title="time-sliced residue fluctuation analysis">Flipbook trajectory analysis</a>
 <a href="https://usegalaxy.eu/root?tool_id=fragmenter" target="_top" title="splits a molecule in fragments">Fragmenter</a>
 <a href="https://usegalaxy.eu/root?tool_id=gmx_rmsd" target="_top" title="of molecular structures">GROMACS RMSD calculation</a>
 <a href="https://usegalaxy.eu/root?tool_id=gmx_rmsf" target="_top" title="of molecular structures">GROMACS RMSF calculation</a>
@@ -3975,6 +4059,9 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=iwtomics_testandplot" target="_top" title="and Plot">IWTomics Test</a>
 <a href="https://usegalaxy.eu/root?tool_id=kcca1" target="_top" title="">Kernel Canonical Correlation Analysis</a>
 <a href="https://usegalaxy.eu/root?tool_id=kpca1" target="_top" title="">Kernel Principal Component Analysis</a>
+<a href="https://usegalaxy.eu/root?tool_id=mic_50_90_verify_report" target="_top" title="without the laboratory&#x27;s complete counts">MIC-50-90 check a received report</a>
+<a href="https://usegalaxy.eu/root?tool_id=mic_50_90_distribution" target="_top" title="from incomplete MIC reports">MIC-50-90 distribution bounds</a>
+<a href="https://usegalaxy.eu/root?tool_id=mic_50_90_reporting" target="_top" title="choose the counts that let readers check stated answers">MIC-50-90 laboratory report</a>
 <a href="https://usegalaxy.eu/root?tool_id=maximal_information_based_nonparametric_exploration" target="_top" title="- Maximal Information-based Nonparametric Exploration">MINE</a>
 <a href="https://usegalaxy.eu/root?tool_id=general_matrix_tool" target="_top" title="generation tool">Matrix</a>
 <a href="https://usegalaxy.eu/root?tool_id=nn_classifier" target="_top" title="">Nearest Neighbors Classification</a>
@@ -4127,6 +4214,7 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=gwastools_manhattan_plot" target="_top" title="Generate plots for use with GWAS pipelines">Manhattan plot</a>
 <a href="https://usegalaxy.eu/root?tool_id=newick_display" target="_top" title="visualize a phylogenetic tree">Newick Display</a>
 <a href="https://usegalaxy.eu/root?tool_id=ggplot2_pca" target="_top" title="">PCA plot w ggplot2</a>
+<a href="https://usegalaxy.eu/root?tool_id=pmultiqc" target="_top" title="aggregate proteomics QC results into a single interactive report">PMultiQC</a>
 <a href="https://usegalaxy.eu/root?tool_id=pe_histogram" target="_top" title="of insert size frequency">Paired-end histogram</a>
 <a href="https://usegalaxy.eu/root?tool_id=intervene_pairwise" target="_top" title="and heatmap for genomic intervals">Pairwise intersection</a>
 <a href="https://usegalaxy.eu/root?tool_id=plotly_parallel_coordinates_plot" target="_top" title="of tabular data">Parallel Coordinates Plot</a>
@@ -4357,6 +4445,7 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=tool_odv_history" target="_top" title="reports user action performed with ODV">ODV history manager</a>
 <a href="https://usegalaxy.eu/root?tool_id=pyproj_coordinate_transform" target="_top" title="Projection and coordinate transformation">Pyproj coordinate transform</a>
 <a href="https://usegalaxy.eu/root?tool_id=harmonize_insitu_to_netcdf" target="_top" title="and aggregator of in-situ marine physical and biogeochemical data">QCV harmonizer</a>
+<a href="https://usegalaxy.eu/root?tool_id=rameau" target="_top" title="Analysis and processing of hydrogeological data">Rameau</a>
 <a href="https://usegalaxy.eu/root?tool_id=climate_stripes" target="_top" title="from timeseries">climate stripes</a>
 <a href="https://usegalaxy.eu/root?tool_id=psy_maps" target="_top" title="gridded (lat/lon) netCDF data">map plot</a>
 <a href="https://usegalaxy.eu/root?tool_id=shyft_longitudes" target="_top" title="from netCDF data">shift longitudes</a>
@@ -4865,6 +4954,7 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=3dtrees_metadata" target="_top" title="Extract administrative and ecoregion metadata for a point-cloud collection">3Dtrees: Metadata</a>
 <a href="https://usegalaxy.eu/root?tool_id=3dtrees_raster" target="_top" title="forest-structure metrics, DTM, CHM and voxel counts">3Dtrees: Raster</a>
 <a href="https://usegalaxy.eu/root?tool_id=3dtrees_sidecar" target="_top" title="Store method results as sidecars and assemble point clouds">3Dtrees: Sidecar</a>
+<a href="https://usegalaxy.eu/root?tool_id=3dtrees_trajectory" target="_top" title="estimate a lidar sensor path and map occlusion">3Dtrees: Trajectory and Occlusion</a>
 <a href="https://usegalaxy.eu/root?tool_id=rpbasicdesign" target="_top" title="Build DNA-BOT input files from rpSBML">BasicDesign</a>
 <a href="https://usegalaxy.eu/root?tool_id=carveme" target="_top" title="reconstruct genome-scale metabolic models">CarveMe</a>
 <a href="https://usegalaxy.eu/root?tool_id=ffindex_dbkit_create" target="_top" title="database">DBKit Create</a>
@@ -4879,6 +4969,7 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=data_source_iris_tcga" target="_top" title="server">IRIS-TCGA</a>
 <a href="https://usegalaxy.eu/root?tool_id=lcrgenie" target="_top" title="Web-based tool for supporting the design of bridging oligos">Ligase Chain Reaction Genie</a>
 <a href="https://usegalaxy.eu/root?tool_id=packaged_annotation_loader" target="_top" title="as a collection">Load packaged annotation data</a>
+<a href="https://usegalaxy.eu/root?tool_id=molsig" target="_top" title="">Molecule signature</a>
 <a href="https://usegalaxy.eu/root?tool_id=ncbi_eutils_ecitmatch" target="_top" title="search NCBI for citations in PubMed">NCBI ECitMatch</a>
 <a href="https://usegalaxy.eu/root?tool_id=ncbi_entrez_direct_efetch" target="_top" title="fetch records from NCBI">NCBI EFetch</a>
 <a href="https://usegalaxy.eu/root?tool_id=ncbi_eutils_efetch" target="_top" title="fetch records from NCBI">NCBI EFetch</a>
@@ -4889,6 +4980,10 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=ncbi_eutils_esearch" target="_top" title="search NCBI Databases by text query">NCBI ESearch</a>
 <a href="https://usegalaxy.eu/root?tool_id=ncbi_entrez_direct_esearch" target="_top" title="search NCBI Databases by text query">NCBI ESearch</a>
 <a href="https://usegalaxy.eu/root?tool_id=ncbi_eutils_esummary" target="_top" title="fetch summary of history/ids">NCBI ESummary</a>
+<a href="https://usegalaxy.eu/root?tool_id=nexus_eln_llm_merge" target="_top" title="keep only LLM values with evidence, merged into the rule ELN">NeXus ELN LLM check and merge</a>
+<a href="https://usegalaxy.eu/root?tool_id=nexus_llm_input" target="_top" title="for one raw file: instructions, header, record and context texts">NeXus ELN LLM input</a>
+<a href="https://usegalaxy.eu/root?tool_id=nexus_eln_builder" target="_top" title="from Zenodo metadata and context files">NeXus ELN builder</a>
+<a href="https://usegalaxy.eu/root?tool_id=nexus_report_builder" target="_top" title="results, NOMAD project zips and logs of a harvest run">NeXus report builder</a>
 <a href="https://usegalaxy.eu/root?tool_id=optdoe" target="_top" title="Combine selected genetic parts and enzyme variants for the desired pathways">Optimal Design of Experiment</a>
 <a href="https://usegalaxy.eu/root?tool_id=pmids_to_pubtator_matrix" target="_top" title="binary matrix">PMIDs to PubTator</a>
 <a href="https://usegalaxy.eu/root?tool_id=pubmed_by_queries" target="_top" title="download a defined number of abstracts or PMIDs from PubMed">PubMed query</a>
@@ -4907,6 +5002,7 @@ description: "4577 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=straindesign_simulate_deletion" target="_top" title="Search genes to delete in a biological model">StrainDesign simulate-deletion</a>
 <a href="https://usegalaxy.eu/root?tool_id=td" target="_top" title="Tag distance analysis of duplex tags">TD:</a>
 <a href="https://usegalaxy.eu/root?tool_id=text_to_wordmatrix" target="_top" title="by extracting most frequent words">Text to wordmatrix</a>
+<a href="https://usegalaxy.eu/root?tool_id=zenodo_nomad_download" target="_top" title="from a NOMAD harvest work list, with a manifest of every file">Zenodo download for NOMAD</a>
 <a href="https://usegalaxy.eu/root?tool_id=pcdl_get_anndata" target="_top" title="">pcdl_get_anndata</a>
 <a href="https://usegalaxy.eu/root?tool_id=pcdl_get_cell_attribute" target="_top" title="">pcdl_get_cell_attribute</a>
 <a href="https://usegalaxy.eu/root?tool_id=pcdl_get_cell_attribute_list" target="_top" title="">pcdl_get_cell_attribute_list</a>

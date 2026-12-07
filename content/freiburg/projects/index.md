@@ -20,7 +20,7 @@ The [Freiburg Galaxy Team](/freiburg/people/) is highly involved in many project
 
 ## ESG4Stars
 
-Building on work from the [EuroScienceGateway](/projects/esg/) (ESG) project,  ESG4Stars, Sustainable Scientific Workflows for Research Infrastructures, is a three-year project funded by the EU through HORIZON-INFRA-2025-01-TECH-01. The aim of the project is to reduce the environmental footprint of the entire scientific computing and data analysis lifecycle on European research infrastructures.
+Building on work from the [EuroScienceGateway](/projects/esg/) (ESG) project, [ESG4Stars](https://gxy.io/esg4stars), Sustainable Scientific Workflows for Research Infrastructures, is a three-year project funded by the EU through HORIZON-INFRA-2025-01-TECH-01. The aim of the project is to reduce the environmental footprint of the entire scientific computing and data analysis lifecycle on European research infrastructures.
 From data transfer through compute requirements to data storage, the project will achieve quantifiable reductions for each component of that footprint - first on the fleet of European Galaxy servers as a pillar of EOSC, the European Open Science Cloud.
 Beyond the Galaxy ecosystem, the project will actively promote and facilitate the uptake of all insights and advancements by the wider scientific computing community and by other research infrastructure providers.
 
