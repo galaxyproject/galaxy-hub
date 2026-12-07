@@ -20,7 +20,7 @@ contributions:
     - helmholtz-ufz
 ---
 
-A year ago, a small group of tool wrappers meeting every other week in Freiburg decided to open their doors. The idea, first raised at the [European Galaxy Days 2025](https://galaxyproject.org/news/2025-10-15-egd2025/), was simple: tool development in Galaxy should not depend on a handful of people in one place. So we formed the [**Galaxy Tool Developers Special Interest Group (SIG)**](https://galaxyproject.org/community/sig/tool-developers/), set up a [GitHub project board](https://github.com/orgs/galaxyproject/projects/81), and invited anyone who builds, maintains or reviews Galaxy tools to join us.
+A year ago, a small group of tool wrappers meeting every other week in Freiburg decided to open their doors. The idea, first raised at the [European Galaxy Days 2025](https://galaxyproject.org/news/2025-10-15-egd2025/), was simple: tool development in Galaxy should not depend on a handful of IUC members. So we formed the [**Galaxy Tool Developers Special Interest Group (SIG)**](https://galaxyproject.org/community/sig/tool-developers/), set up a [GitHub project board](https://github.com/orgs/galaxyproject/projects/81), and invited anyone who builds, maintains or reviews Galaxy tools to join us.
 
 2026 was our first full year. Here is what we did together.
 
