@@ -108,7 +108,7 @@ SIG members took part in the [microGalaxy hackathon](https://galaxyproject.org/n
 
 The SIG started with a handful of regulars and grew steadily through the year. We welcomed contributors from the **single-cell community**, the **Earth system community** (who brought their first tools towards the IUC), and the **digital humanities**. 
 
-A big thank you to everyone who attended, reviewed, wrapped or simply asked a good question this year, including [@SaimMomin12](https://github.com/SaimMomin12), [@bernt-matthias](https://github.com/bernt-matthias), [@nilchia](https://github.com/nilchia), [@RZ9082](https://github.com/RZ9082), [@pavanvidem](https://github.com/pavanvidem), [@paulzierep](https://github.com/paulzierep), Michaela, [@wm74](https://github.com/wm74), [@bgruening](https://github.com/bgruening), [@arash77](https://github.com/arash77), Boris, Kevin, [@mvdbeek](https://github.com/mvdbeek), [@kostrykin](https://github.com/kostrykin) and many more.
+A big thank you to everyone who attended, reviewed, wrapped or simply asked a good question this year, including [@SaimMomin12](https://github.com/SaimMomin12), [@bernt-matthias](https://github.com/bernt-matthias), [@nilchia](https://github.com/nilchia), [@RZ9082](https://github.com/RZ9082), [@pavanvidem](https://github.com/pavanvidem), [@paulzierep](https://github.com/paulzierep), Michaela, [@wm75](https://github.com/wm75), [@bgruening](https://github.com/bgruening), [@arash77](https://github.com/arash77), Boris, Kevin, [@mvdbeek](https://github.com/mvdbeek), [@kostrykin](https://github.com/kostrykin) and many more.
 
 ## Looking ahead to 2027
 
