@@ -18,6 +18,7 @@ contributions:
     - deNBI
     - mwk
     - helmholtz-ufz
+    - elixir-europe
 ---
 
 A year ago, a small group of tool wrappers meeting every other week in Freiburg decided to open their doors. The idea, first raised at the [European Galaxy Days 2025](https://galaxyproject.org/news/2025-10-15-egd2025/), was simple: tool development in Galaxy should not depend on a handful of IUC members. So we formed the [**Galaxy Tool Developers Special Interest Group (SIG)**](https://galaxyproject.org/community/sig/tool-developers/), set up a [GitHub project board](https://github.com/orgs/galaxyproject/projects/81), and invited anyone who builds, maintains or reviews Galaxy tools to join us.
@@ -108,7 +109,7 @@ SIG members took part in the [microGalaxy hackathon](https://galaxyproject.org/n
 
 The SIG started with a handful of regulars and grew steadily through the year. We welcomed contributors from the **single-cell community**, the **Earth system community** (who brought their first tools towards the IUC), and the **digital humanities**. 
 
-A big thank you to everyone who attended, reviewed, wrapped or simply asked a good question this year, including [@SaimMomin12](https://github.com/SaimMomin12), [@bernt-matthias](https://github.com/bernt-matthias), [@nilchia](https://github.com/nilchia), [@RZ9082](https://github.com/RZ9082), [@pavanvidem](https://github.com/pavanvidem), [@paulzierep](https://github.com/paulzierep), Michaela, [@wm75](https://github.com/wm75), [@bgruening](https://github.com/bgruening), [@arash77](https://github.com/arash77), Boris, Kevin, [@mvdbeek](https://github.com/mvdbeek), [@kostrykin](https://github.com/kostrykin) and many more.
+A big thank you to everyone who attended, reviewed, wrapped or simply asked a good question this year, including [@SaimMomin12](https://github.com/SaimMomin12), [@bernt-matthias](https://github.com/bernt-matthias), [@nilchia](https://github.com/nilchia), [@RZ9082](https://github.com/RZ9082), [@pavanvidem](https://github.com/pavanvidem), [@paulzierep](https://github.com/paulzierep), Michaela, [@wm75](https://github.com/wm75), [@bgruening](https://github.com/bgruening), [@arash77](https://github.com/arash77), [@B0r1sD](https://github.com/B0r1sD), [@kevinrue](https://github.com/kevinrue), [@mvdbeek](https://github.com/mvdbeek), [@kostrykin](https://github.com/kostrykin) and many more.
 
 ## Looking ahead to 2027
 
