@@ -78,7 +78,7 @@ Well-used tools such as SPAdes, IQ-TREE, MultiQC, BUSCO, GATK4, Freyja, NCBI Dat
 ## Learning and sharing
 
 Our meetings are also a place to learn from each other. Highlights included:
-- **A dedicated GTN tutorial on Data Managers.** Reference data was a recurring topic in our meetings, and a short talk by [@wm74](https://github.com/wm74) on data managers and data tables was among the SIG's first sessions. In October, [@wm74](https://github.com/wm74) published [Understanding Galaxy Data Managers](https://training.galaxyproject.org/training-material/topics/dev/tutorials/data-manager-architecture/tutorial.html), reviewed by [@bernt-matthias](https://github.com/bernt-matthias) and [@paulzierep](https://github.com/paulzierep). It explains how data managers automate the preparation of reference data, how their components talk to Galaxy, and how to test them.
+- **A dedicated GTN tutorial on Data Managers.** Reference data was a recurring topic in our meetings, and a short talk by [@wm75](https://github.com/wm75) on data managers and data tables was among the SIG's first sessions. In October, [@wm75](https://github.com/wm75) published [Understanding Galaxy Data Managers](https://training.galaxyproject.org/training-material/topics/dev/tutorials/data-manager-architecture/tutorial.html), reviewed by [@bernt-matthias](https://github.com/bernt-matthias) and [@paulzierep](https://github.com/paulzierep). It explains how data managers automate the preparation of reference data, how their components talk to Galaxy, and how to test them.
 
 - **Using LLMs for Galaxy tool development**, a talk by [@dannon](https://github.com/dannon) in April.
 
