@@ -93,7 +93,7 @@ As AI tools become part of everyday development, we also started a community dis
 
 ### The 2nd Galaxy Tool Development Workshop
 
-The biggest event of our year was the **2nd Galaxy Tool Development Workshop**, held from 7 to 9 October 2026 at the Department of Computer Science, University of Freiburg, right after the ESG4Stars Kickoff meeting. Organised by the [IUC](/iuc/) and the Tool Developers SIG, it was announced via the Galaxy Hub, [de.NBI](https://www.denbi.de/training-courses-2026/2133-galaxy-tool-development-workshop), the [GTN events page](https://training.galaxyproject.org/training-material/events/2026-10-07-tool-development-training.html) and ELIXIR channels.
+The biggest event of our year was the **2nd Galaxy Tool Development Workshop**, held from 7 to 9 October 2026 at the Department of Computer Science, University of Freiburg, right after the [ESG4Stars](https://gxy.io/esg4stars) Kickoff meeting. Organised by the [IUC](/iuc/) and the Tool Developers SIG, it was announced via the Galaxy Hub, [de.NBI](https://www.denbi.de/training-courses-2026/2133-galaxy-tool-development-workshop), the [GTN events page](https://training.galaxyproject.org/training-material/events/2026-10-07-tool-development-training.html) and ELIXIR channels.
 
 The idea was born in the SIG in July. Over the summer we agreed on the agenda, recruited trainers from the group, and prepared a prerequisites guide. For the first time, participants could also **join remotely**.
 
