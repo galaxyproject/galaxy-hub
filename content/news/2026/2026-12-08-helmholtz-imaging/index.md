@@ -8,9 +8,8 @@ hide_tease: false
 tags: 
     - imaging
     - nfdi
-    - dissemination
+    - conference
     - training
-    - helmholtz
 contributions:
   authorship:
     - rmassei
