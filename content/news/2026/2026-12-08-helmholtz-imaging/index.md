@@ -2,7 +2,7 @@
 subsites:
 - all-eu
 title: "Galaxy Imaging at Helmholtz Imaging Week 2026"
-date: "2026-09-16"
+date: "2026-11-12"
 tease: "Galaxy for bioimage analysis was presented at the Helmholtz Imaging Week 2026"
 hide_tease: false
 tags: 
