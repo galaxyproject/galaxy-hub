@@ -67,7 +67,7 @@ What should we wrap next? Users can now tell us directly. With a new [**Tool Req
 
 The heart of the SIG is the tools themselves. Every meeting ended with a round-up of new tools and updates merged into the IUC. A few highlights from 2026:
 
-- **Single-cell and spatial omics:** the SpatialData tool suite, Squidpy, SOPA, CellTypist, LIANA+, DoubletFinder, scDblFinder, the SingleCellExperiment / scuttle / scater family, plus major updates to Scanpy and the AnnData suite.
+- **Single-cell and spatial omics:** the SpatialData tool suite, Squidpy, SOPA, CellTypist, LIANA+, DoubletFinder, scDblFinder, the SingleCellExperiment /scater family, plus major updates to Scanpy and the AnnData suite.
 - **Microbiome and metagenomics:** the Sourmash suite (with MultiQC plugins), the MGnify pipelines toolkit, the SameStr suite, MetaCoAG, QIIME SIDLE, and decontamination tools such as KneadData and Deacon.
 - **Pangenomics and comparative genomics:** PGGB, smoothxg, GFAffix, the IMPG suite, HAL tools, UCSC chain tools and PIRATE.
 - **Phylogenetics and protein structure:** EPA-ng, GAPPA, ClipKIT, Mashtree, Foldtree and FoldMason.
