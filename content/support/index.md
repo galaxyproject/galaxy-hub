@@ -43,7 +43,7 @@ title: Galaxy Support
 ### Help Guides
 
 * [Why develop tools for Galaxy?](https://galaxyproject.github.io/why-galaxy)
-* [Galaxy Tricks](https://github.com/bgruening/galaxy-tricks/blob/master/README.md)
+* [Galaxy Tricks](https://github.com/bgruening/galaxy-tricks)
 * [Commercial Galaxy Support](/support/commercial/)
 
 ## Troubleshooting
