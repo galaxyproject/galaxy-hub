@@ -25,5 +25,8 @@ From November 10 to 12, the [Helmholtz Imaging Week (HIW)](https://helmholtz-ima
 In the parallel session "Validation & Dissemination," I had the pleasure of presenting Galaxy Imaging to an engaged audience of scientists. In my talk, I explained how Galaxy, a free and open-source platform, can support reproducibility in bio-image analysis. After a brief introduction to the platform, I showed how Galaxy gives users access to up to 120 image analysis tools, connects to established image management systems and data repositories such as OMERO, Zenodo, and the Hugging Face Hub, and captures the full provenance of their analyses. Workflows were in the spotlight, and the audience was especially interested in how they are annotated and made FAIR. I also briefly highlighted the opportunity for self-paced learning through the Galaxy Training Network (GTN), which offers more than [20 imaging tutorials](https://training.galaxyproject.org/training-material/topics/imaging/).
 
 ![presentation](hi-presentation.png)
+*Photographer: Elena Nicolay (UFZ Leipzig) under Attribution License CC BY*
 
 Overall, it was a pleasure to speak on behalf of the [Galaxy Imaging Community](https://galaxyproject.org/community/sig/image-analysis/) and to share this platform with such an interested audience. I hope to be back at the HIW next year!!
+
+*Image source: https://helmholtz-imaging.de/news-news/news/helmholtz-imaging-week-2026/
