@@ -12,6 +12,7 @@ contributions:
     - eurosciencegateway
     - uni-freiburg
     - elixir-europe
+    - by-covid
 ---
 
 **Update:** the official ELIXIR meeting report can be found on F1000Research:
