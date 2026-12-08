@@ -1,14 +1,16 @@
 ---
 subsites:
 - all-eu
-title: "Galaxy Imaging Training at the Boosting Biodata Bootcamp 2026"
+title: "Galaxy Imaging at Helmholtz Imaging Week 2026"
 date: "2026-09-16"
-tease: "A Galaxy Imaging Training took place at the Boosting Biodata Bootcamp 2026 in Aachen"
+tease: "Galaxy for bioimage analysis was presented at the Helmholtz Imaging Week 2026"
 hide_tease: false
 tags: 
     - imaging
-    - training
     - nfdi
+    - dissemination
+    - training
+    - helmholtz
 contributions:
   authorship:
     - rmassei
@@ -16,16 +18,12 @@ contributions:
     - nfdi4bioimage
 ---
 
-The NFDI4Microbiota's annual conference [Boosting Biodata Bootcamp (B3-Conference)](https://events.hifis.net/event/3702/overview) took place on  September 15–17, 2026, at RWTH Aachen University. The B3-Conference has been organized together with other consortia from the BioData Interest Group: FAIRagro, DataPLANT, NFDI4Biodiversity, and NFDI4BIOIMAGE. 
+From November 10 to 12, the [Helmholtz Imaging Week (HIW)](https://helmholtz-imaging.de/news-news/news/helmholtz-imaging-week-2026/) took place in Leipzig at the Kunstkraftwerk, an amazing venue in the western part of the city. The HIW is a central Helmholtz event and a key meeting point for researchers and imaging experts from across disciplines who develop or apply imaging methods. The conference welcomes international speakers in the field of imaging and gives experts the opportunity to discuss new applications and foster future collaborations. The event includes workshops, poster sessions, numerous presentations, prizes for the best scientific images, and formats such as BYOIC (Bring Your Own Imaging Challenge!), a unique format that encourages the community to bring forward real-world challenges and develop solutions together.
 
-![B3-logo](b3-banner.png)
+![HI-logo](helmholtz-imaging-week-logo.png)
 
-Main goal of the conference was to bring together the biological research community's skills in research data management and data analysis while providing inspiring insights into how these contribute to high-quality scientific research.
+In the parallel session "Validation & Dissemination," I had the pleasure of presenting Galaxy Imaging to an engaged audience of scientists. In my talk, I explained how Galaxy, a free and open-source platform, can support reproducibility in bio-image analysis. After a brief introduction to the platform, I showed how Galaxy gives users access to up to 120 image analysis tools, connects to established image management systems and data repositories such as OMERO, Zenodo, and the Hugging Face Hub, and captures the full provenance of their analyses. Workflows were in the spotlight, and the audience was especially interested in how they are annotated and made FAIR. I also briefly highlighted the opportunity for self-paced learning through the Galaxy Training Network (GTN), which offers more than [20 imaging tutorials](https://training.galaxyproject.org/training-material/topics/imaging/).
 
-Beside presentations and poster sections, the B3-Conference hosted different tool workshops to learn how to process and manage research data. Riccardo Massei offered the workshop "Galaxy: as a web-accessible, reproducible, and transparent platform for image analysis". 
+![presentation](hi-presentation.png)
 
-The workshop introduced the Galaxy platform for image analysis and it included a short hands-on-session where participants learned to upload or fetch image data and run a simple segmentation workflows. Participants learned to navigate the Galaxy environment, search specific image analysis tools and build their own bioimaging workflow.
-
-Furthermore, the workshop included a short demo on available AI tools (i.e. Cellpose, Jupyter Notebooks AI Agents) and an overview on the WorkflowHub. By the end of the workshop, participants were to navigate the Galaxy environment and create their own bioimage analysis workflow.
-
-*Image source: https://events.hifis.net/event/3702/overview*
+Overall, it was a pleasure to speak on behalf of the [Galaxy Imaging Community](https://galaxyproject.org/community/sig/image-analysis/) and to share this platform with such an interested audience. I hope to be back at the HIW next year!!
