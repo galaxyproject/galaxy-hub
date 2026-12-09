@@ -42,7 +42,7 @@ Now, let’s examine the new features of the Download IDR/OMERO tool.
 ![Galaxy-OMERO-credentials](credentials_omero_galaxy.png)
 
 This system allows users to enter multiple credentials and, consequently, connect to several OMERO instances within a single run. 
-Moreover, the tool also supports U[UID session keys](https://omero.readthedocs.io/en/stable/users/cli/sessions.html#multiple-sessions), which can be obtained via the OMERO Python API or directly through OMERO.web. The tool also offers the option to terminate the session once the job has been executed successfully, increasing security.
+Moreover, the tool also supports [UUID session keys](https://omero.readthedocs.io/en/stable/users/cli/sessions.html#multiple-sessions), which can be obtained via the OMERO Python API or directly through OMERO.web. The tool also offers the option to terminate the session once the job has been executed successfully, increasing security.
 
 **Import more data from IDR with OME-Zarr support**
 
@@ -52,7 +52,7 @@ It is possible now to download from IDR:
 - **Key-Value pairs annotation:** Choose the object type (Image, Project, Screen or Well) and enter its ID. All key-value pairs (map annotations) attached to that object are saved as a TSV file with the columns namespace, key and value.
 - **Tables:** Enter a Screen ID. The bulk_annotations table (OMERO.table) attached to that screen is saved as a TSV file.
 
-[OME-Zarr](https://ngff.openmicroscopy.org/index.html) is a a cloud-friendly, FAIR, AI-ready, community-driven open format for bioimaging data. Several dataset in IDR (and as well BioImage Archive) are currently been converted to Zarr. For Zarr images stored in IDR, the tool provides links to their S3/HTTPS storage locations, together with an interactive link for NGFF validation in Galaxy. In this way, OME-Zarr can be directly visualize from Galaxy in Vizz tools like Neuroglancer, Vizarr or Vol-E.
+[OME-Zarr](https://ngff.openmicroscopy.org/index.html) is a a cloud-friendly, FAIR, AI-ready, community-driven open format for bioimaging data. Several dataset in IDR (and as well BioImage Archive) are currently been converted to Zarr. For Zarr images stored in IDR, the tool provides links to their S3/HTTPS storage locations, together with an interactive link for NGFF validation in Galaxy. In this way, OME-Zarr can be directly visualize in Galaxy in DataViz tools like Neuroglancer, Vizarr or Vol-E.
 
 ![Galaxy-omezarr](galaxy-omero-zarr.gif)
 
@@ -64,7 +64,7 @@ Then choose what to download:
 - **Plane:** Downloads a single plane defined by the channel index, z-plane, and time point (all indices start at 0). The output is a 2D image (YX).
 - **Stack:** Downloads all z-planes for a single channel and time point as a TIFF file. The output is a 3D image (ZYX). The download can be limited to a tile specified as x,y,width,height in pixels, where x,y is the upper-left corner.
 - **Hypercube:** Downloads all dimensions as a TIFF file. The output is a 5D image (ZCTYX).
-- **Original:** Downloads the files exactly as originally uploaded to OMERO, rather than exporting them. 
+- **Original:** Downloads the files exactly as originally uploaded to OMERO, rather than converting them. 
 
 **Whats next?**
 
