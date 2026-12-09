@@ -26,7 +26,7 @@ A Galaxy suite of tools and features allows users to fetch images and data from 
 
 In recent months, we have updated the [*Download IDR/OMERO tool*](https://usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/idr_download_by_ids/idr_download_by_ids/0.50) to v0.5, which introduces new capabilities and features. The tool has evolved in line with recent developments in bioimaging as well as new security features in Galaxy. This update aligns the *Download IDR/OMERO tool* with all other OMERO tools, enabling interaction with OMERO through Galaxy tools. The OMERO suite includes:
 
-- Import data into OMERO
+- Import data from Galaxy into OMERO
 - Get Object IDs
 - Get Table and key-value pairs
 - Import ROIs and create Datasets in OMERO
