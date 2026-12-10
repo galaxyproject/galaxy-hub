@@ -32,9 +32,6 @@ The OMERO suite includes:
 - **Get object IDs:** [OMERO IDs](https://usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/ufz/omero_filter/omero_filter) and [OMERO get IDs](https://usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/ufz/omero_get_id/omero_get_id)
 - **Get tables and key-value pairs:** [OMERO get Object](https://usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/ufz/omero_get_value/omero_get_value)
 - **Import ROIs and convert Datasets to Plates:** [OMERO ROI Import](https://usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/ufz/omero_roi_import/omero_roi_import) and [OMERO Dataset to Plate](https://usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/ufz/omero_dataset_to_plate/omero_dataset_to_plate)
-- Get Object IDs
-- Get Table and key-value pairs
-- Import ROIs and create Datasets in OMERO
 
 A hands-on tutorial for the suite is available on the [Galaxy Training Network](https://training.galaxyproject.org/training-material/topics/imaging/tutorials/omero-suite/tutorial.html).
 
