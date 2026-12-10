@@ -1,7 +1,7 @@
 ---
 subsites:
 - all
-title: "OMERO/Galaxy data import – Latest Updates"
+title: "OMERO/Galaxy data import – Latest updates"
 date: "2026-12-09"
 tease: "Latest updates on importing data from OMERO into Galaxy"
 hide_tease: false
@@ -19,25 +19,25 @@ contributions:
     - helmholtz-ufz
 ---
 
-[OMERO](https://www.openmicroscopy.org/omero/) is a widely used image data management platform that enables efficient storage of microscopy images alongside metadata and additional user-defined information. It is widely adopted by the scientific community due to its broad support for imaging formats (165, as of 09 December 2026), and user-friendly interface. 
-A Galaxy suite of tools and features allows users to fetch images and data from OMERO and transfer them directly to Galaxy for further image processing. Once analyzed, results can be sent back to OMERO, a process that enables users to process all data on Galaxy and to analyze data stored in OMERO using FAIR analysis pipelines.
+[OMERO](https://www.openmicroscopy.org/omero/) is a widely used image data management platform that enables efficient storage of microscopy images alongside metadata and additional user-defined information. It is broadly adopted by the scientific community due to its support for imaging formats (165, as of 09 December 2026), and user-friendly interface. 
+A suite of Galaxy tools and features allows users to fetch images and data from OMERO and transfer them directly to Galaxy for further image processing. Once analyzed, results can be sent back to OMERO. This round trip enables users to carry out their entire analysis in Galaxy and to analyze data stored in OMERO using FAIR pipelines.
 
 **Update to the Download IDR/OMERO Tool**
 
-In recent months, we have updated the [*Download IDR/OMERO tool*](https://usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/idr_download_by_ids/idr_download_by_ids/0.50) to v0.5, which introduces new capabilities and features. The tool has evolved in line with recent developments in bioimaging as well as new security features in Galaxy. This update aligns the *Download IDR/OMERO tool* with all other OMERO tools, enabling interaction with OMERO through Galaxy tools. The OMERO suite includes:
+In recent months, we have updated the [Download IDR/OMERO tool](https://usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/idr_download_by_ids/idr_download_by_ids/0.50) to v0.5, which introduces several new features. The update reflects recent developments in bioimaging as well as new security features in Galaxy, and brings the Download IDR/OMERO tool in line with the rest of the OMERO suite, a set of Galaxy tools for interacting with OMERO. The suite includes:
 
 - Import data from Galaxy into OMERO
 - Get Object IDs
 - Get Table and key-value pairs
 - Import ROIs and create Datasets in OMERO
 
-A training for the suite is available on the [Galaxy Training Network](https://training.galaxyproject.org/training-material/topics/imaging/tutorials/omero-suite/tutorial.html).
+A hands-on tutorial for the suite is available on the [Galaxy Training Network](https://training.galaxyproject.org/training-material/topics/imaging/tutorials/omero-suite/tutorial.html).
 
 Now, let’s examine the new features of the Download IDR/OMERO tool.
 
 **Credential Input, Vault System, and UUID Session Key**
 
-[A brand-new feature](https://archive.galaxyproject.org/news/2026-01-12-tool-credentials-system/) is the possiblity to input credentials using the powerful credential management system implemented in Galaxy 25.1, which enables tools to securely access external APIs and services through encrypted secret storage.
+[A brand-new feature](https://archive.galaxyproject.org/news/2026-01-12-tool-credentials-system/) that gives the possibility to input user credentials using the powerful credential management system implemented in Galaxy 25.1, which enables tools to securely access external APIs and services through encrypted secret storage.
 
 ![Galaxy-OMERO-credentials](credentials_omero_galaxy.png)
 
@@ -66,13 +66,13 @@ Then choose what to download:
 - **Hypercube:** Downloads all dimensions as a TIFF file. The output is a 5D image (ZCTYX).
 - **Original:** Downloads the files exactly as originally uploaded to OMERO, rather than converting them. 
 
-**Whats next?**
+**What's next?**
 
-At the present, the tool do not support import from Screen/Plate, an important feature for High Content Screening experiments. As next step, it would be great to implement import from these OMERO Object and further cover user needs.
+At present, the tool does not support import from Screen/Plate, an important feature for High Content Screening experiments. As next step, it would be great to implement import from these OMERO Object and further cover user needs.
 
 **Not enough?**
 There are still some option to bring data from OMERO to Galaxy:
 
 - Connect OMERO directly as a file source to fetch images from a target OMERO instance! 
-- Get image to Galaxy from OMERO using the OMERO plugin [OMERO.openlink](https://github.com/sukunis/OMERO.openlink)!
+Upload images from OMERO to Galaxy using the OMERO plugin [OMERO.openlink](https://github.com/sukunis/OMERO.openlink)! The plugin generates download links for selected images, which can be pasted directly into the Galaxy Upload tool.
 
