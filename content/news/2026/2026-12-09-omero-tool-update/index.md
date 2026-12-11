@@ -14,6 +14,8 @@ contributions:
   authorship:
     - rmassei
     - davelopez
+    - beatrizserrano
+    - dianichj
   funding:
     - nfdi4bioimage
     - helmholtz-ufz
