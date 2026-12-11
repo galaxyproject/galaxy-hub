@@ -1,0 +1,73 @@
+---
+/**
+ * Bare Pasteur Events Page
+ * Shows Pasteur-filtered events in a table layout
+ * Embedded in Galaxy@Pasteur interface
+ */
+import { getListedCollection } from '../../../utils/content';
+import BareArticleLayout from '../../../layouts/BareArticleLayout.astro';
+import EventsTable from '../../../components/bare/EventsTable.astro';
+import { contentMatchesSubsite } from '../../../utils/subsites';
+import { isUpcomingEvent, isPastEvent } from '../../../utils/dateUtils';
+
+const now = new Date();
+const twelveMonthsAgo = new Date(now);
+twelveMonthsAgo.setFullYear(twelveMonthsAgo.getFullYear() - 1);
+
+const allEvents = await getListedCollection('events', (entry) => {
+  return contentMatchesSubsite(entry.data.subsites, 'pasteur');
+});
+
+const upcomingEvents = allEvents
+  .filter((e) => isUpcomingEvent(e.data.date, e.data.end, now))
+  .sort((a, b) => {
+    const dateA = a.data.date ? new Date(a.data.date) : new Date(0);
+    const dateB = b.data.date ? new Date(b.data.date) : new Date(0);
+    return dateA.getTime() - dateB.getTime();
+  });
+
+const pastEvents = allEvents
+  .filter((e) => {
+    const endDate = e.data.end ? new Date(e.data.end) : e.data.date ? new Date(e.data.date) : null;
+    return endDate && isPastEvent(e.data.date, e.data.end, now) && endDate >= twelveMonthsAgo;
+  })
+  .sort((a, b) => {
+    const dateA = a.data.date ? new Date(a.data.date) : new Date(0);
+    const dateB = b.data.date ? new Date(b.data.date) : new Date(0);
+    return dateB.getTime() - dateA.getTime();
+  });
+---
+
+<BareArticleLayout title="Galaxy@Pasteur Events">
+  <div class="events-subsite">
+    <h2>Galaxy@Pasteur Events</h2>
+
+    {upcomingEvents.length > 0 && <section>
+      <h3>Upcoming Events</h3>
+      <EventsTable events={upcomingEvents} />
+    </section>}
+
+    {pastEvents.length > 0 && <section>
+      <h3>Recent Events (past 12 months)</h3>
+      <EventsTable events={pastEvents} />
+    </section>}
+  </div>
+</BareArticleLayout>
+
+<style>
+  .events-subsite {
+    h2 {
+      border: 0;
+    }
+
+    h3 {
+      color: #2c3143;
+      border-bottom: 0;
+      padding-bottom: 0.5rem;
+    }
+
+    section {
+      margin-bottom: 2rem;
+    }
+  }
+</style>
