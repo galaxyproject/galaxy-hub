@@ -78,7 +78,7 @@ The **[Galaxy Training Network (GTN)](https://training.galaxyproject.org)** offe
 
 ---
 
-## Community Maintained, Curated and Ready-to-Use Resources
+## Community-Maintained, Curated and Ready-to-Use Resources
 
 ### Tools and Workflows
 
@@ -100,15 +100,15 @@ Explore the **300+ tool suites** (880+ individual tools) for microbiological dat
 *This list is powered by the [Galaxy Codex Project](https://github.com/galaxyproject/galaxy_codex/) and regularly updated and curated by the microGalaxy community to provide state-of-the-art tools. You can explore the [raw metadata](https://github.com/galaxyproject/galaxy_codex/blob/main/communities/microgalaxy/resources/curated_tools.tsv).*
 
 **Highlights:**
-- Integration of complete frameworks (e.g.**QIIME 2**, **MetaPhlAn**, and soon Anvi'o) for intuitive access to extensive resources.
-- **170+ reference genomes** and **11TB of reference data** for taxonomic classification and functional annotation.
+- Integration of complete frameworks (e.g. **QIIME 2**, **MetaPhlAn**, and soon Anvi'o) for intuitive access to extensive resources.
+- **170+ reference genomes** and **11 TB of reference data** for taxonomic classification and functional annotation.
 - Interactive tools like **Pavian**, **Phinch**, **Shiny Phyloseq**, **Apollo**, **Jupyter Notebooks**, and **RStudio**.
 
-*Are we missing a tool, or should some tools be removed? [Reach out to us](https://matrix.to/#/#galaxyproject_microGalaxy:gitter.im) or  contribute by modifying the `To keep` and/or `Deprecated` column in the [curation file](https://github.com/galaxyproject/galaxy_codex/blob/main/communities/microgalaxy/metadata/tool_status.tsv) to help us keep this list comprehensive.*
+*Are we missing a tool, or should some tools be removed? [Reach out to us](https://matrix.to/#/#galaxyproject_microGalaxy:gitter.im) or contribute by modifying the `To keep` and/or `Deprecated` columns in the [curation file](https://github.com/galaxyproject/galaxy_codex/blob/main/communities/microgalaxy/metadata/tool_status.tsv) to help us keep this list comprehensive.*
 
 #### Workflows
 
-Access to **115+ ready-to-use workflows**, e.g. the integration of the MGnify amplicon pipeline:
+Access **115+ ready-to-use workflows**, e.g. the integration of the MGnify amplicon pipeline:
 
 <div style="text-align:center; margin: 20px 0 30px 0;">
   <a class="btn btn-primary btn-lg" href="https://galaxyproject.github.io/galaxy_codex/communities/microgalaxy/resources/workflows.html">🔀 Browse all microGalaxy workflows</a>
@@ -116,7 +116,7 @@ Access to **115+ ready-to-use workflows**, e.g. the integration of the MGnify am
 
 *This list is powered by the [Galaxy Codex Project](https://github.com/galaxyproject/galaxy_codex/) and regularly updated and curated by the microGalaxy community to provide state-of-the-art workflows. You can explore the [raw metadata](https://github.com/galaxyproject/galaxy_codex/blob/main/communities/microgalaxy/resources/curated_workflows.tsv).*
 
-*Are we missing a public workflow, or should some be removed? [Reach out to us](https://matrix.to/#/#galaxyproject_microGalaxy:gitter.im) or  contribute by modifying the `To keep` and/or `Deprecated` column in the [curation file](https://github.com/galaxyproject/galaxy_codex/blob/main/communities/microgalaxy/metadata/workflows_status.tsv) to help us keep this list comprehensive.*
+*Are we missing a public workflow, or should some be removed? [Reach out to us](https://matrix.to/#/#galaxyproject_microGalaxy:gitter.im) or contribute by modifying the `To keep` and/or `Deprecated` columns in the [curation file](https://github.com/galaxyproject/galaxy_codex/blob/main/communities/microgalaxy/metadata/workflows_status.tsv) to help us keep this list comprehensive.*
 
 ### Training Events
 
@@ -139,7 +139,7 @@ Specialized trainings, such as **[Mycobacterium tuberculosis genomic analysis](h
 
 <img class="img-fluid float-left" src="/community/sig/microbial/citations.png" style="max-width:275px; margin-right: 50px; margin-bottom: 20px;" alt="Galaxy citations"/>
 
-Galaxy is a trusted platform for microbial data analysis, with **10,459+ publications** using Galaxy (until Decembre 2025), including **2,908 microbiology-focused studies**:
+Galaxy is a trusted platform for microbial data analysis, with **10,459+ publications** using Galaxy (until December 2025), including **2,908 microbiology-focused studies**:
 - **836 studies** (28.75%) on health and disease.
 - **593 studies** (20.39%) on ecosystems and biodiversity.
 - **1,116 studies** (38.38%) bridging both domains.
@@ -148,21 +148,21 @@ Galaxy is a trusted platform for microbial data analysis, with **10,459+ publica
 
 ## Applications in Health, Disease, and Ecosystem Research
 
-The **microGalaxy community** and the **Microbiology Galaxy Lab (MGL)** resources have been used for diverse research applications in **health, disease, and ecosystem studies**
+The **microGalaxy community** and the **Microbiology Galaxy Lab (MGL)** resources have been used for diverse research applications in **health, disease, and ecosystem studies**.
 
 ### Health and Disease
 
-- **Pathogen Analysis:**, e.g. microbial pathogenesis, host-microbe interactions, and antibiotic resistance mechanisms.
+- **Pathogen Analysis:** e.g. microbial pathogenesis, host-microbe interactions, and antibiotic resistance mechanisms.
 - **AMR Research:** via platforms like **[ABRomics](https://www.abromics.fr/)** and **[BenchAMRking](https://erasmusmc-bioinformatics.github.io/benchAMRking/)**, which provide workflows for AMR gene identification and clinical reporting.
-- **Pathogen Detection:**, e.g. **[PathoGFAIR](https://doi.org/10.1093/gigascience/giaf017)** supports outbreak tracking and food safety.
+- **Pathogen Detection:** e.g. **[PathoGFAIR](https://doi.org/10.1093/gigascience/giaf017)** supports outbreak tracking and food safety.
 - **Clinical Metaproteomics:** to analyze microbial proteins in diseases like **COVID-19**, cystic fibrosis, and ovarian cancer.
 - **AI and Machine Learning:** to discover microbial biomarkers and novel viruses with tools like **[MetaSBT](https://doi.org/10.1101/2025.08.25.672238)**.
 
 ### Ecosystem Dynamics and Biodiversity
 
-- **Community Dynamic** using **metabarcoding**, **metagenomics**, and whole-genome sequencing for accurate classification, and explore root microbiomes, beer microorganisms ([BeerDEcoded](https://streetsciencecommunity.github.io/projects/beerdecoded/)), soil community ([BioDIGS](https://biodigs.org/#home)), and global mycorrhizal fungi ([SPUN](https://www.spun.earth/)).
+- **Community Dynamics** using **metabarcoding**, **metagenomics**, and whole-genome sequencing for accurate classification and to explore root microbiomes, beer microorganisms ([BeerDEcoded](https://streetsciencecommunity.github.io/projects/beerdecoded/)), soil communities ([BioDIGS](https://biodigs.org/#home)), and global mycorrhizal fungi ([SPUN](https://www.spun.earth/)).
 - **Functional Annotation** with gene prediction and functional profiling.
-- **Multi-Omics Integration** to link genetic potential with real-time activity, e.g. in studies to study microbe communities in atmospher ([Péguilhan *et al.*, 2025](https://doi.org/10.5194/bg-22-1257-2025)) and biogas reactor ([Schiml *et al.*, 2023](https://doi.org/10.1186/s40793-023-00514-9)).
+- **Multi-Omics Integration** to link genetic potential with real-time activity, e.g. in studies of microbial communities in the atmosphere ([Péguilhan *et al.*, 2025](https://doi.org/10.5194/bg-22-1257-2025)) and biogas reactors ([Schiml *et al.*, 2023](https://doi.org/10.1186/s40793-023-00514-9)).
 
 ---
 
@@ -179,7 +179,7 @@ The microGalaxy community is open to all! **No formal membership required.**
 
 - **Online Meetings:** 4 times/year (alternating times for global participation).
 - **In-Person Events:** Annual Galaxy Community Conference and European Galaxy Days.
-- **Hackathons and Workshops:** Collaborative events to develop workflows, tools and other functionalities, as a community, with other Galaxy communities and working (e.g. with the [Intergalactic Workflow Commission (IWC)](https://github.com/galaxyproject/iwc) in 2025), or during external events like the [ELIXIR BioHackathon](https://biohackathon-europe.org/) or 
+- **Hackathons and Workshops:** Collaborative events to develop workflows, tools and other functionalities, as a community, with other Galaxy communities and working groups (e.g. with the [Intergalactic Workflow Commission (IWC)](https://github.com/galaxyproject/iwc) in 2025), or during external events like the [ELIXIR BioHackathon](https://biohackathon-europe.org/).
 
 ### Community Calendar
 
@@ -215,10 +215,10 @@ The microGalaxy community is open to all! **No formal membership required.**
 **Goal:** Broaden MGL's scope to include **viruses, archaea, eukaryotes**, and **multi-omics integration**, while ensuring workflows meet the needs of specialized platforms and emerging research areas and integrating **One Health principles** to support cross-domain analyses (human/animal/environmental microbiomes).
 
 **Actions:**
-* Develop flagship workflows that showcase state-of-the-art capabilities in key domains, such as MAG generation, AMR detection and tracking pathogen spillover, advancing scientific capacity in these areas and supporting cross-domain analyses
+* Develop flagship workflows that showcase state-of-the-art capabilities in key domains, such as MAG generation, AMR detection and tracking pathogen spillover, advancing scientific capacity in these areas and supporting cross-domain analyses.
 * Develop workflows for emerging research areas (e.g., host-microbe interactions, environmental microbiome monitoring).
 * Support multi-omics integration (e.g., metagenomics + metatranscriptomics + metaproteomics + metabolomics).
-* Develop tailored workflows to support Galaxy-based platforms like BRC-analytics and ABRomics
+* Develop tailored workflows to support Galaxy-based platforms like BRC-analytics and ABRomics.
 * Integrate pipelines from [MGnify](https://www.ebi.ac.uk/metagenomics), [KBase](https://www.kbase.us/), and [BV-BRC](https://www.bv-brc.org/) to expand capabilities for viral, fungal, and eukaryotic analysis.
 
 ### 3. Reference Data Management
@@ -228,7 +228,7 @@ The microGalaxy community is open to all! **No formal membership required.**
 **Actions:**
 * Collaborate with the Galaxy community to automate the addition of reference data to Galaxy CernVM-FS via [Galaxy IDC](https://github.com/galaxyproject/idc).
 * Develop Ansible roles for managing reference data installation via Git repositories.
-* Integrate reference datasets from [AllTheBacteria](https://allthebacteria.org/), [Logan](https://registry.opendata.aws/pasteur-logan/), [MGnify](https://www.ebi.ac.uk/metagenomics), and other MAGs databases.
+* Integrate reference datasets from [AllTheBacteria](https://allthebacteria.org/), [Logan](https://registry.opendata.aws/pasteur-logan/), [MGnify](https://www.ebi.ac.uk/metagenomics), and other MAG databases.
 * Work with pipelines from [MGnify](https://www.ebi.ac.uk/metagenomics), [KBase](https://www.kbase.us/), [BV-BRC](https://www.bv-brc.org/), and others to ensure their reference data is accessible and up-to-date in MGL.
 * Curate "reference data packs" for common use cases (e.g., AMR genes, 16S rRNA, viral genomes).
 
@@ -268,9 +268,9 @@ We thank the **microGalaxy community** and the global **Galaxy community** of us
 ## Partner Projects
 | Partners | Description | People Involved |
 |----------|-------------|-----------------|
-| [Seq4AMR](https://www.jpiamr.eu/projects/seq4amr/) | Network for Integrating Microbial Sequencing and AMR Platforms | Saskia Hilteman |
+| [Seq4AMR](https://www.jpiamr.eu/projects/seq4amr/) | Network for Integrating Microbial Sequencing and AMR Platforms | Saskia Hiltemann |
 | [ELIXIR Microbiome Community](https://elixir-europe.org/communities/microbiome) |  | Bérénice Batut, Paul Zierep |
 | [Galaxy-P](https://galaxyp.org/) |  | Pratik Jagtap |
 | [IRIDA](https://irida.ca/) | Integrated Rapid Infectious Disease Analysis | Aaron Petkau |
 | [ABRomics](https://www.abromics.fr/) | French National Multi-Omics Platform for AMR Research | Bérénice Batut, Cléa Siguret |
-| [FAIRyMAGs](https://elixir-europe.org/how-we-work/scientific-programme/science/bfsp/fairymags) | FAIRyMAGs: Optimising Metagenomics Assembled Genomes building | Paul Zierep, Mina Hojat Ansari, Patrick Bühler, Santino Faack, Giuseppe Defazio, Bruno Fosso, Martin Beracochea, Santiago Sanchez, Alexandra Hottmann, Bérénice Batut |
+| [FAIRyMAGs](https://elixir-europe.org/how-we-work/scientific-programme/science/bfsp/fairymags) | FAIRyMAGs: Optimising Metagenome-Assembled Genome building | Paul Zierep, Mina Hojat Ansari, Patrick Bühler, Santino Faack, Giuseppe Defazio, Bruno Fosso, Martin Beracochea, Santiago Sanchez, Alexandra Hottmann, Bérénice Batut |
