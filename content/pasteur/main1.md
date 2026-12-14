@@ -10,12 +10,12 @@
 <span class="gx-tile__more">Request a genome →</span>
 </a>
 <a class="gx-tile gx-tile--link" href="https://training.galaxyproject.org/training-material/topics/introduction/tutorials/introduction/slides.html" target="_blank">
-<div class="gx-tile__title">Introduction to Galaxy</div>
+<div class="gx-tile__title">Introduction to Galaxy <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></div>
 <p class="gx-tile__teaser">New to Galaxy? Start with the introduction slides of the Galaxy Training Network.</p>
 <span class="gx-tile__more">Open the slides →</span>
 </a>
 <a class="gx-tile gx-tile--link" href="https://training.galaxyproject.org/" target="_blank">
-<div class="gx-tile__title">Galaxy Training Network</div>
+<div class="gx-tile__title">Galaxy Training Network <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></div>
 <p class="gx-tile__teaser">Hundreds of step-by-step tutorials written and maintained by the worldwide Galaxy community.</p>
 <span class="gx-tile__more">Visit GTN →</span>
 </a>
