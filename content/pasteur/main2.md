@@ -1,5 +1,5 @@
-<h2 id="galaxy-pasteur-engine" class="mt-8 text-xl font-bold text-galaxy-dark">A central execution engine for web services</h2>
-<p class="text-chicago-700">Several bioinformatics web services don't look like Galaxy but run their analyses on Galaxy@Pasteur. They submit jobs and fetch results through the Galaxy API (with BioBlend, <a href="https://pypi.org/project/django-to-galaxy/" target="_blank">django-to-galaxy</a> or Galaxy-as-a-Service), and Galaxy runs them on the cluster.</p>
+<h2 id="galaxy-pasteur-engine" class="mt-8 text-h2 font-bold text-fg-strong">A central execution engine for web services</h2>
+<p class="text-fg">Several bioinformatics web services don't look like Galaxy but run their analyses on Galaxy@Pasteur. They submit jobs and fetch results through the Galaxy API (with BioBlend, <a href="https://pypi.org/project/django-to-galaxy/" target="_blank">django-to-galaxy</a> or Galaxy-as-a-Service), and Galaxy runs them on the cluster.</p>
 
 <div class="gx-tile-grid">
 <a class="gx-tile gx-tile--link" href="https://ariaweb.pasteur.fr" target="_blank">

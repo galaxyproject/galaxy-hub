@@ -1,4 +1,4 @@
-<h2 id="galaxy-pasteur-help" class="mt-8 text-xl font-bold text-galaxy-dark">Getting help</h2>
+<h2 id="galaxy-pasteur-help" class="mt-8 text-h2 font-bold text-fg-strong">Getting help</h2>
 
 <div class="gx-tile-grid">
 <a class="gx-tile gx-tile--link" href="https://galaxy.pasteur.fr/tours/core.galaxy_ui" target="_top">

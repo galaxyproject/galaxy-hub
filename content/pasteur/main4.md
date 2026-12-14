@@ -1,4 +1,4 @@
-<h2 id="galaxy-pasteur-data" class="mt-8 text-xl font-bold text-galaxy-dark">Your data</h2>
+<h2 id="galaxy-pasteur-data" class="mt-8 text-h2 font-bold text-fg-strong">Your data</h2>
 
 <div class="gx-tile-grid">
 <div class="gx-tile">
@@ -15,4 +15,4 @@
 </div>
 </div>
 
-<p class="text-chicago-700">Galaxy shows how much of your quota you use. Permanently delete the datasets you no longer need to free space. If a project needs more, <a href="mailto:galaxy@pasteur.fr?subject=Galaxy%40Pasteur%20quota">write to us</a>.</p>
+<p class="text-fg">Galaxy shows how much of your quota you use. Permanently delete the datasets you no longer need to free space. If a project needs more, <a href="mailto:galaxy@pasteur.fr?subject=Galaxy%40Pasteur%20quota">write to us</a>.</p>
