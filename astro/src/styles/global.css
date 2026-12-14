@@ -10,6 +10,10 @@
 /* DESIGN.md names tokens in running text; do not scan it for class candidates. */
 @source not "../../DESIGN.md";
 
+/* Inserts under content/ are not scanned either, so build the DESIGN.md button recipe
+   classes they use: the gold CTA hover and the 2px outline of the secondary CTA. */
+@source inline("hover:bg-galaxy-gold-dark border-2");
+
 @custom-variant dark (&:is(.dark *));
 
 /* Base styles. Clip, not hidden: hidden makes html and body scroll containers, which
