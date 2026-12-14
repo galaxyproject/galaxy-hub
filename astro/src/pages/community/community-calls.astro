@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getListedCollection } from '../../utils/content';
 import EventDate from '@/components/events/EventDate.astro';
+import Insert from '@/components/Insert.astro';
 import { isUpcomingEvent, isPastEvent } from '../../utils/dateUtils';
 
 const tag = 'community-call';
@@ -43,10 +44,10 @@ const pastEvents = taggedEvents
     <div class="mb-8">
       <h1 class="text-3xl font-bold text-galaxy-dark mb-2">{pageTitle}</h1>
       <p class="text-chicago-600">{pageDescription}</p>
-      <p class="text-chicago-600 mt-2">
-        Community calls are open to everyone interested in Galaxy. Join us to hear updates, share your work, and connect
-        with other community members.
-      </p>
+    </div>
+
+    <div class="prose prose-galaxy max-w-none mb-12">
+      <Insert name="community/community-calls/main" />
     </div>
 
     <!-- Upcoming -->
