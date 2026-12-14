@@ -44,6 +44,10 @@ We are a diverse group of **users, developers, trainers, and bioinformaticians**
 
 ### The Microbiology Galaxy Lab (MGL)
 
+<a href="https://doi.org/10.1038/s42003-026-10750-7"><img class="img-fluid" src="./mgl-graphical-abstract.jpg" style="display:block; max-width:364px; margin: 0 auto 20px auto;" alt="Graphical abstract of the Microbiology Galaxy Lab publication: Galaxy tool suites, workflows and tutorials for DNA, RNA, protein and metabolite data, supporting ecosystem dynamics and biodiversity as well as health and disease research under a One Health approach linking environment, animals and humans."/></a>
+
+> 📘 **Publication:** [*Microbiology Galaxy Lab: a community-driven gateway for reproducible and FAIR analysis of microbiological data*](https://doi.org/10.1038/s42003-026-10750-7), **Communications Biology** (2026). Please cite this paper when using the MGL or any of its resources (tools, workflows, training materials, or reference data) on any of the MGL servers.
+
 The **MGL** is a specialized Galaxy extension designed for microbiology research. It features:
 - A **curated tool panel** with community-approved tools organized by analysis type.
 - A **central resource hub** with direct links to tools, workflows, and training materials for **microbial isolates** and **microbiome** data.
@@ -52,10 +56,13 @@ The **MGL** is a specialized Galaxy extension designed for microbiology research
 
 **Ready to explore?**
 Log in with your Galaxy account on the server closest to you:
-- **United States:** [microbiology.usegalaxy.org](https://microbiology.usegalaxy.org)
-- **Europe:** [microbiology.usegalaxy.eu](https://microbiology.usegalaxy.eu)
-- **Australia:** [microbiology.usegalaxy.org.au](https://microbiology.usegalaxy.org.au)
-- **France:** [microbiology.usegalaxy.fr](https://microbiology.usegalaxy.fr)
+
+<div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:30px; margin: 20px 0; text-align:center;">
+  <a href="https://microbiology.usegalaxy.org"><img src="./mgl-server-us.png" style="height:40px;" alt="UseGalaxy.org logo"/><br/><strong>United States</strong><br/><small>microbiology.usegalaxy.org</small></a>
+  <a href="https://microbiology.usegalaxy.eu"><img src="./mgl-server-eu.png" style="height:40px;" alt="UseGalaxy.eu logo"/><br/><strong>Europe</strong><br/><small>microbiology.usegalaxy.eu</small></a>
+  <a href="https://microbiology.usegalaxy.org.au"><img src="./mgl-server-au.png" style="height:40px;" alt="Galaxy Australia logo"/><br/><strong>Australia</strong><br/><small>microbiology.usegalaxy.org.au</small></a>
+  <a href="https://microbiology.usegalaxy.fr"><img src="./mgl-server-fr.png" style="height:40px;" alt="Galaxy France logo"/><br/><strong>France</strong><br/><small>microbiology.usegalaxy.fr</small></a>
+</div>
 
 ### Training
 
@@ -84,13 +91,11 @@ MGL provides **315+ tool suites** and **115+ curated workflows** for comprehensi
 
 Explore the **300+ tool suites** (880+ individual tools) for microbiological data analysis available in the [ToolShed](https://toolshed.g2.bx.psu.edu/) and curated by the community:
 
-<iframe
-  title="Microbial Tools"
-  width="100%"
-  height="600"
-  frameBorder="0"
-  src="https://galaxyproject.github.io/galaxy_codex/communities/microgalaxy/resources/tools.html">
-</iframe>
+<div style="text-align:center; margin: 20px 0 30px 0;">
+  <a href="https://galaxyproject.github.io/galaxy_codex/communities/microgalaxy/resources/tools.html"><img class="img-fluid" src="https://galaxyproject.github.io/galaxy_codex/communities/microgalaxy/resources/tools_wordcloud.png" style="max-width:800px; width:100%;" alt="Word cloud of the microGalaxy tool suites, e.g. fastp, abricate, featurecounts, ncbi_blast_plus, prokka, ivar and kraken2"/></a>
+  <br/>
+  <a class="btn btn-primary btn-lg" style="margin-top: 15px;" href="https://galaxyproject.github.io/galaxy_codex/communities/microgalaxy/resources/tools.html">🔧 Browse all microGalaxy tools</a>
+</div>
 
 *This list is powered by the [Galaxy Codex Project](https://github.com/galaxyproject/galaxy_codex/) and regularly updated and curated by the microGalaxy community to provide state-of-the-art tools. You can explore the [raw metadata](https://github.com/galaxyproject/galaxy_codex/blob/main/communities/microgalaxy/resources/curated_tools.tsv).*
 
@@ -105,13 +110,9 @@ Explore the **300+ tool suites** (880+ individual tools) for microbiological dat
 
 Access to **115+ ready-to-use workflows**, e.g. the integration of the MGnify amplicon pipeline:
 
-<iframe
-  title="Microbial Workflows"
-  width="100%"
-  height="500"
-  frameBorder="0"
-  src="https://galaxyproject.github.io/galaxy_codex/communities/microgalaxy/resources/workflows.html">
-</iframe>
+<div style="text-align:center; margin: 20px 0 30px 0;">
+  <a class="btn btn-primary btn-lg" href="https://galaxyproject.github.io/galaxy_codex/communities/microgalaxy/resources/workflows.html">🔀 Browse all microGalaxy workflows</a>
+</div>
 
 *This list is powered by the [Galaxy Codex Project](https://github.com/galaxyproject/galaxy_codex/) and regularly updated and curated by the microGalaxy community to provide state-of-the-art workflows. You can explore the [raw metadata](https://github.com/galaxyproject/galaxy_codex/blob/main/communities/microgalaxy/resources/curated_workflows.tsv).*
 
@@ -128,6 +129,7 @@ The microGalaxy community has organized **30+ training events** over the past fi
 | [Smörgåsbord 2023](https://gallantries.github.io/video-library/events/smorgasbord3/) | [Meta-omics](https://gallantries.github.io/video-library/modules/meta-omics) & [Microbial Analysis](https://gallantries.github.io/video-library/modules/microbial) |
 | [GTA 2024](https://training.galaxyproject.org/training-material/events/galaxy-academy-2024.html) | [Bacterial Genomics and AMR Detection](https://training.galaxyproject.org/training-material/events/tracks/gta2024-bacterial-genomics.html), [Microbiome Analysis](https://training.galaxyproject.org/training-material/events/tracks/gta2024-microbiome.html) |
 | [GTA 2025](https://training.galaxyproject.org/training-material/events/2025-05-12-galaxy-academy-2025.html) | [Microbiome](https://training.galaxyproject.org/training-material/events/tracks/gta2025-microbiome.html) |
+| [GTA 2026](https://training.galaxyproject.org/training-material/events/2026-05-18-galaxy-academy.html) | [Microbiome](https://training.galaxyproject.org/training-material/events/tracks/gta2026-microbiome.html) |
 
 Specialized trainings, such as **[Mycobacterium tuberculosis genomic analysis](https://training.galaxyproject.org/training-material/events/2024-06-10-mtb-ngs.html)**, have reached global participants, especially in the Global South.
 
@@ -198,7 +200,6 @@ The microGalaxy community is open to all! **No formal membership required.**
 * **Prioritize reference data management** as a foundational pillar.
 * **Foster community-driven innovation** and open collaboration.
 
-
 ### 1. Consolidate and Curate State-of-the-Art Resources
 
 **Goal:** Ensure MGL remains a **leading platform** for microbial bioinformatics by continuously updating, deprecating, and curating tools, workflows, and tutorials.
@@ -220,7 +221,6 @@ The microGalaxy community is open to all! **No formal membership required.**
 * Develop tailored workflows to support Galaxy-based platforms like BRC-analytics and ABRomics
 * Integrate pipelines from [MGnify](https://www.ebi.ac.uk/metagenomics), [KBase](https://www.kbase.us/), and [BV-BRC](https://www.bv-brc.org/) to expand capabilities for viral, fungal, and eukaryotic analysis.
 
-
 ### 3. Reference Data Management
 
 **Goal:** Establish **shared, standardized, and accessible reference data** to support all MGL activities.
@@ -231,7 +231,6 @@ The microGalaxy community is open to all! **No formal membership required.**
 * Integrate reference datasets from [AllTheBacteria](https://allthebacteria.org/), [Logan](https://registry.opendata.aws/pasteur-logan/), [MGnify](https://www.ebi.ac.uk/metagenomics), and other MAGs databases.
 * Work with pipelines from [MGnify](https://www.ebi.ac.uk/metagenomics), [KBase](https://www.kbase.us/), [BV-BRC](https://www.bv-brc.org/), and others to ensure their reference data is accessible and up-to-date in MGL.
 * Curate "reference data packs" for common use cases (e.g., AMR genes, 16S rRNA, viral genomes).
-
 
 ### 4. Strengthen FAIR Data and Reproducibility
 
