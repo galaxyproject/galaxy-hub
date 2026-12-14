@@ -82,7 +82,7 @@ const { title, description, noindex = false, canonical, prose = true } = Astro.p
     overflow-x: visible;
   }
 
-  .prose-galaxy a {
+  .prose-galaxy a:not(:where([class~='not-prose'], [class~='not-prose'] *)) {
     color: var(--tw-prose-links);
     text-decoration: underline;
     text-decoration-color: var(--gx-link-line);

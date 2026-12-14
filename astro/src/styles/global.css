@@ -508,23 +508,23 @@ body {
   }
 }
 
-.prose h1,
-.prose h2,
-.prose h3,
-.prose h4 {
+.prose h1:not(:where([class~='not-prose'], [class~='not-prose'] *)),
+.prose h2:not(:where([class~='not-prose'], [class~='not-prose'] *)),
+.prose h3:not(:where([class~='not-prose'], [class~='not-prose'] *)),
+.prose h4:not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   color: var(--tw-prose-headings);
 }
 
-.prose h2 {
+.prose h2:not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   border-bottom: 2px solid #ffd70033;
   padding-bottom: 0.5rem;
 }
 
-.prose h3 {
+.prose h3:not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   margin-top: 2em;
 }
 
-.prose a {
+.prose a:not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   color: var(--tw-prose-links);
   text-decoration: underline;
   text-decoration-color: var(--gx-link-line);
@@ -535,7 +535,7 @@ body {
 }
 
 /* Darker blue text plus a gold underline: gold text on white is 1.40:1. */
-.prose a:hover {
+.prose a:hover:not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   color: var(--gx-link-hover);
   text-decoration: underline;
   text-decoration-color: var(--gx-link-hover-line);
