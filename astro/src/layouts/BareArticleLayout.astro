@@ -118,11 +118,11 @@ const { title, description, noindex = false, canonical, prose = true } = Astro.p
     padding: 0;
   }
 
-  /* Galaxy branding colors */
-  .prose-galaxy h1,
-  .prose-galaxy h2,
-  .prose-galaxy h3,
-  .prose-galaxy h4 {
+  /* Galaxy branding colors. Headings in not-prose blocks keep their own colour. */
+  .prose-galaxy h1:not(:where([class~='not-prose'], [class~='not-prose'] *)),
+  .prose-galaxy h2:not(:where([class~='not-prose'], [class~='not-prose'] *)),
+  .prose-galaxy h3:not(:where([class~='not-prose'], [class~='not-prose'] *)),
+  .prose-galaxy h4:not(:where([class~='not-prose'], [class~='not-prose'] *)) {
     color: var(--tw-prose-headings);
   }
 

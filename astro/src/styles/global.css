@@ -10,9 +10,10 @@
 /* DESIGN.md names tokens in running text; do not scan it for class candidates. */
 @source not "../../DESIGN.md";
 
-/* Inserts under content/ are not scanned either, so build the DESIGN.md button recipe
-   classes they use: the gold CTA hover and the 2px outline of the secondary CTA. */
-@source inline("hover:bg-galaxy-gold-dark border-2");
+/* Inserts under content/ are not scanned either, so build the classes the Galaxy@Pasteur
+   hero uses that no scanned file does: the DESIGN.md button recipes (gold CTA hover, 2px
+   outline of the secondary CTA) and the side panel's width from md up. */
+@source inline("hover:bg-galaxy-gold-dark border-2 md:w-80 md:flex-none");
 
 @custom-variant dark (&:is(.dark *));
 

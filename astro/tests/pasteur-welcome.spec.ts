@@ -23,6 +23,26 @@ test.describe('Galaxy@Pasteur hero on the bare page', () => {
     for (const link of await nav.getByRole('link').all()) {
       await expect(link).toHaveCSS('text-decoration-line', 'none');
     }
+    // .prose a:hover must skip them too.
+    await cite.hover();
+    await expect(cite).toHaveCSS('color', 'rgb(44, 49, 67)');
+    await expect(cite).toHaveCSS('text-decoration-line', 'none');
+    for (const link of [
+      hero(page).getByRole('link', { name: /Quick start tutorial/ }),
+      ...(await nav.getByRole('link').all()),
+    ]) {
+      await link.hover();
+      await expect(link).toHaveCSS('text-decoration-line', 'none');
+    }
+  });
+
+  test('hero headings take the hero colour, not the prose heading colour', async ({ page }) => {
+    await page.goto(BARE);
+    // Without its own colour class, the title inherits the hero's white. BareArticleLayout's
+    // .prose-galaxy heading colour must skip not-prose blocks.
+    const title = hero(page).locator('#galaxy-pasteur-hero');
+    await title.evaluate((element) => element.classList.remove('text-white'));
+    await expect(title).toHaveCSS('color', 'rgb(255, 255, 255)');
   });
 
   test('hero headings get no prose border', async ({ page }) => {
