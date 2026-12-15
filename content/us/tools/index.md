@@ -2,7 +2,7 @@
 # THIS FILE IS AUTO-GENERATED. DO NOT EDIT MANUALLY.
 # To update, run: python3 scripts/update-tools.py --server https://usegalaxy.org --name "Galaxy US" --output content/us/tools/index.md
 title: Galaxy US Tools
-description: "2439 tools and counting"
+description: "2453 tools and counting"
 ---
 
 
@@ -799,6 +799,7 @@ description: "2439 tools and counting"
 <a href="https://usegalaxy.org/root?tool_id=socru" target="_top" title="Calculate the order and orientation of complete bacterial genomes">socru</a>
 <a href="https://usegalaxy.org/root?tool_id=staramr_search" target="_top" title="Scans genome assemblies against the ResFinder, PlasmidFinder, and PointFinder databases searching for AMR genes">staramr</a>
 <a href="https://usegalaxy.org/root?tool_id=aragorn_trna" target="_top" title="prediction (Aragorn)">tRNA and tmRNA</a>
+<a href="https://usegalaxy.org/root?tool_id=vg_autoindex" target="_top" title="build the indexes for mapping reads with vg giraffe">vg autoindex</a>
 <a href="https://usegalaxy.org/root?tool_id=vg_giraffe" target="_top" title="is a fast haplotype-aware read mapper">vg giraffe</a>
 <a href="https://usegalaxy.org/root?tool_id=vg_paths" target="_top" title="extracts and analyzes paths in a variation graph">vg paths</a>
 
@@ -2696,13 +2697,16 @@ description: "2439 tools and counting"
 <a href="https://usegalaxy.org/root?tool_id=colabfold_alphafold" target="_top" title="Predict protein structures with Colabfold">Colabfold Alphafold</a>
 <a href="https://usegalaxy.org/root?tool_id=colabfold_msa" target="_top" title="Generate MSAs for the Alphafold step of Colabfold">Colabfold MSA</a>
 <a href="https://usegalaxy.org/root?tool_id=custom_pro_db" target="_top" title="Generate protein FASTAs from exosome or transcriptome data">CustomProDB</a>
+<a href="https://usegalaxy.org/root?tool_id=dialignr" target="_top" title="for retention time alignment of targeted mass spectrometric data">DIAlignR</a>
 <a href="https://usegalaxy.org/root?tool_id=DecoyDatabase" target="_top" title="Creates combined target+decoy sequence database from forward sequence database">DecoyDatabase</a>
 <a href="https://usegalaxy.org/root?tool_id=encyclopedia_quantify" target="_top" title="samples from Data-Independent Acquisition (DIA) MS/MS Data">EncyclopeDIA Quantify</a>
 <a href="https://usegalaxy.org/root?tool_id=FalseDiscoveryRate" target="_top" title="Estimates the false discovery rate on peptide and protein level using decoy searches">FalseDiscoveryRate</a>
 <a href="https://usegalaxy.org/root?tool_id=fasta_cli" target="_top" title="Appends decoy sequences to FASTA files">FastaCLI</a>
 <a href="https://usegalaxy.org/root?tool_id=FeatureFinderMultiplex" target="_top" title="Determination of peak ratios in LC-MS data">FeatureFinderMultiplex</a>
+<a href="https://usegalaxy.org/root?tool_id=FileConverter" target="_top" title="Converts between different MS file formats">FileConverter</a>
 <a href="https://usegalaxy.org/root?tool_id=fragpipe" target="_top" title="Data analysis for mass spectrometry-based proteomics">FragPipe -  Academic Research and Education User License (Non-Commercial)</a>
 <a href="https://usegalaxy.org/root?tool_id=fragpipe_manifest_generator" target="_top" title="Generate a FragPipe Manifest File (Experimental Design File)">FragPipe Manifest Generator</a>
+<a href="https://usegalaxy.org/root?tool_id=IDFileConverter" target="_top" title="Converts identification engine file formats">IDFileConverter</a>
 <a href="https://usegalaxy.org/root?tool_id=IDMapper" target="_top" title="Assigns protein/peptide identifications to features or consensus features">IDMapper</a>
 <a href="https://usegalaxy.org/root?tool_id=ident_params" target="_top" title="Sets the identification parameters to be used in SearchGUI and PeptideShaker apps">Identification Parameters</a>
 <a href="https://usegalaxy.org/root?tool_id=kstar_calculate" target="_top" title="Calculate kinase activities from phosphoproteomic datasets using the KSTAR algorithm">KSTAR Activity Prediction</a>
@@ -2713,6 +2717,10 @@ description: "2439 tools and counting"
 <a href="https://usegalaxy.org/root?tool_id=maxquant_mqpar" target="_top" title="">MaxQuant (using mqpar.xml)</a>
 <a href="https://usegalaxy.org/root?tool_id=metanovo" target="_top" title="Produce targeted databases for mass spectrometry analysis.">MetaNovo</a>
 <a href="https://usegalaxy.org/root?tool_id=MetaProSIP" target="_top" title="Performs proteinSIP on peptide features for elemental flux analysis">MetaProSIP</a>
+<a href="https://usegalaxy.org/root?tool_id=OpenSwathAssayGenerator" target="_top" title="Generates assays according to different models for a specific TraML">OpenSwathAssayGenerator</a>
+<a href="https://usegalaxy.org/root?tool_id=OpenSwathDecoyGenerator" target="_top" title="Generates decoys according to different models for a specific TraML">OpenSwathDecoyGenerator</a>
+<a href="https://usegalaxy.org/root?tool_id=OpenSwathMzMLFileCacher" target="_top" title="Caches the spectra and chromatogram data of an mzML to disk">OpenSwathMzMLFileCacher</a>
+<a href="https://usegalaxy.org/root?tool_id=OpenSwathWorkflow" target="_top" title="Complete workflow to run OpenSWATH">OpenSwathWorkflow</a>
 <a href="https://usegalaxy.org/root?tool_id=pep_pointer" target="_top" title="classify genomic location of peptides">PepPointer</a>
 <a href="https://usegalaxy.org/root?tool_id=pepquery" target="_top" title="Peptide-centric search engine for novel peptide identification and validation.">PepQuery</a>
 <a href="https://usegalaxy.org/root?tool_id=pepquery2" target="_top" title="Peptide-centric search engine for novel peptide identification and validation.">PepQuery2</a>
@@ -2721,10 +2729,16 @@ description: "2439 tools and counting"
 <a href="https://usegalaxy.org/root?tool_id=peptide_genomic_coordinate" target="_top" title="Get Peptide&#x27;s genomic coordinate using mzsqlite DB and genomic mapping sqlite DB">Peptide Genomic Coordinate</a>
 <a href="https://usegalaxy.org/root?tool_id=peptide_shaker" target="_top" title="Perform protein identification using various search engines based on results from SearchGUI">Peptide Shaker</a>
 <a href="https://usegalaxy.org/root?tool_id=PeptideIndexer" target="_top" title="Refreshes the protein references for all peptide hits">PeptideIndexer</a>
+<a href="https://usegalaxy.org/root?tool_id=pyprophet_export" target="_top" title="Export tabular files, optional swath2stats export">PyProphet export</a>
+<a href="https://usegalaxy.org/root?tool_id=pyprophet_merge" target="_top" title="Merge multiple osw files">PyProphet merge</a>
+<a href="https://usegalaxy.org/root?tool_id=pyprophet_peptide" target="_top" title="Peptide error-rate estimation">PyProphet peptide</a>
+<a href="https://usegalaxy.org/root?tool_id=pyprophet_protein" target="_top" title="Protein error-rate estimation">PyProphet protein</a>
+<a href="https://usegalaxy.org/root?tool_id=pyprophet_score" target="_top" title="Error-rate estimation for MS1, MS2 and transition-level data">PyProphet score</a>
 <a href="https://usegalaxy.org/root?tool_id=reactome" target="_top" title="Perform a Reactome analysis">Reactome Analysis</a>
 <a href="https://usegalaxy.org/root?tool_id=reactome_gsa" target="_top" title="Perform a ReactomeGSA analysis">Reactome GSA Analysis</a>
 <a href="https://usegalaxy.org/root?tool_id=search_gui" target="_top" title="Perform protein identification using various search engines and prepare results for input to Peptide Shaker">Search GUI</a>
 <a href="https://usegalaxy.org/root?tool_id=encyclopedia_searchtolib" target="_top" title="Build a Chromatogram Library from Data-Independent Acquisition (DIA) MS/MS Data">SearchToLib</a>
+<a href="https://usegalaxy.org/root?tool_id=thermo_raw_file_converter" target="_top" title="RAW file converter">Thermo</a>
 <a href="https://usegalaxy.org/root?tool_id=validate_fasta_database" target="_top" title="">Validate FASTA Database</a>
 <a href="https://usegalaxy.org/root?tool_id=eggnog_mapper" target="_top" title="functional sequence annotation by orthology">eggNOG Mapper</a>
 <a href="https://usegalaxy.org/root?tool_id=eggnog_mapper_annotate" target="_top" title="annotation phase">eggNOG Mapper</a>
