@@ -26,7 +26,7 @@ A suite of Galaxy tools and features allows users to fetch images and data from 
 
 **Update to the Download IDR/OMERO Tool**
 
-In recent months, we have updated the [Download IDR/OMERO tool](https://usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/idr_download_by_ids/idr_download_by_ids/0.50) to v0.5, which introduces several new features. The update reflects recent developments in bioimaging as well as new security features in Galaxy, and brings the Download IDR/OMERO tool in line with the rest of the OMERO suite, a set of Galaxy tools for interacting with OMERO. The suite includes:
+In recent months, we have updated the [Download IDR/OMERO tool](https://usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/idr_download_by_ids/idr_download_by_ids/0.50) to v0.5, which introduces several new features. The update reflects recent developments in bioimaging as well as new security features in Galaxy, and brings the Download IDR/OMERO tool in line with the rest of the OMERO suite, a set of Galaxy tools for interacting with OMERO.
 
 The OMERO suite includes:
 
@@ -78,5 +78,5 @@ At present, the tool does not support import from Screen/Plate, an important fea
 There are still some option to bring data from OMERO to Galaxy:
 
 - Connect OMERO directly as a file source to fetch images from a target OMERO instance! 
-Upload images from OMERO to Galaxy using the OMERO plugin [OMERO.openlink](https://github.com/sukunis/OMERO.openlink)! The plugin generates download links for selected images, which can be pasted directly into the Galaxy Upload tool.
+- Upload images from OMERO to Galaxy using the OMERO plugin [OMERO.openlink](https://github.com/sukunis/OMERO.openlink)! The plugin generates a text file with the download links for selected images, which can be pasted directly into the Galaxy Upload tool.
 
