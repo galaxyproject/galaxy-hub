@@ -39,16 +39,26 @@ test.describe('Use page instance status', () => {
     await page.goto('/use/');
     await expect(currentRelease(page)).toBeVisible({ timeout: 60_000 });
     const before = await counts(page);
+    // The chip shows how many instances it keeps. That number is 0 wherever no status.yml
+    // exists yet (CI, a fresh checkout, before the first nightly update has been merged),
+    // so the test checks both cases instead of assuming real status data.
+    const label = (await currentRelease(page).textContent()) || '';
+    const expected = Number(label.match(/\((\d+)\)/)?.[1] ?? NaN);
+    expect(Number.isNaN(expected)).toBe(false);
 
     await currentRelease(page).click();
     await expect(currentRelease(page)).toHaveAttribute('aria-pressed', 'true');
     await expect(page).toHaveURL(/\/use\/\?current_release=1$/);
     const after = await counts(page);
-    expect(after.shown).toBeGreaterThan(0);
-    expect(after.shown).toBeLessThan(before.shown);
+    expect(after.shown).toBe(expected);
     const cards = page.locator('.platform-directory .grid > li');
     await expect(cards).toHaveCount(after.shown);
-    await expect(cards.locator('li[title*="This is a current Galaxy release."]')).toHaveCount(after.shown);
+    if (expected > 0) {
+      expect(after.shown).toBeLessThanOrEqual(before.shown);
+      await expect(cards.locator('li[title*="This is a current Galaxy release."]')).toHaveCount(after.shown);
+    } else {
+      await expect(page.getByRole('heading', { name: 'No Galaxy servers found' })).toBeVisible();
+    }
 
     await page.reload();
     await expect(currentRelease(page)).toHaveAttribute('aria-pressed', 'true', { timeout: 60_000 });

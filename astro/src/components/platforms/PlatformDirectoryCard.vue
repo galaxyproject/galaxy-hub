@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, useId } from 'vue';
 import { BadgeCheck, CircleCheck, CloudOff, Layers, MapPin, RefreshCw, Tag } from '@lucide/vue';
 import { countryName } from '@/utils/countryName';
 import { isLogoPath, platformInitials, scopeLabel } from '@/utils/platformLabels';
@@ -8,6 +8,18 @@ import { platformGroupLabels, type Platform } from './platformDirectory';
 
 const props = defineProps<{ platform: Platform }>();
 const now = new Date();
+// The card link takes its accessible name from the card heading (see the template)
+const titleId = `platform-card-title-${useId()}`;
+const cardLink = ref<HTMLAnchorElement | null>(null);
+
+// The badge bar sits above the card link so its native title tooltips receive hover.
+// A click there still opens the card, like a click anywhere else on the card.
+// Keyboard and screen reader users reach the page through the card link itself.
+function openCard(event: MouseEvent) {
+  if (event.defaultPrevented || event.button !== 0) return;
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  cardLink.value?.click();
+}
 const view = computed(() => statusView(props.platform.status, now));
 
 // Tooltips on the card's badge bar: more detail than the card shows, in plain words
@@ -64,10 +76,20 @@ function getHostname(url: string): string {
 
 <template>
   <li class="group relative flex flex-col">
+    <!--
+      One link per card. It covers the whole card but holds no text of its own, and takes its
+      accessible name from the heading. A link wrapped around the whole card would have all
+      card text as its visible text, which an aria-label of only the title contradicts
+      (WCAG 2.5.3 Label in Name, axe label-content-name-mismatch).
+    -->
     <a
+      ref="cardLink"
       :href="`/${platform.slug}/`"
-      :aria-label="platform.title || 'Galaxy Server'"
-      class="flex min-w-0 flex-1 flex-col rounded-lg border-1 border-line bg-surface-raised py-4 pr-4 pl-[18px] text-inherit no-underline shadow-[0_1px_2px_rgb(0_0_0/0.05)] transition-[box-shadow,border-color] duration-200 hover:border-chicago-300 hover:shadow-[0_4px_6px_rgb(0_0_0/0.08)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus focus-visible:shadow-[0_0_0_2px_var(--color-focus-inner)]"
+      :aria-labelledby="titleId"
+      class="absolute inset-0 z-[1] rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus focus-visible:shadow-[0_0_0_2px_var(--color-focus-inner)]"
+    ></a>
+    <div
+      class="flex min-w-0 flex-1 flex-col rounded-lg border-1 border-line bg-surface-raised py-4 pr-4 pl-[18px] text-inherit shadow-[0_1px_2px_rgb(0_0_0/0.05)] transition-[box-shadow,border-color] duration-200 group-hover:border-chicago-300 group-hover:shadow-[0_4px_6px_rgb(0_0_0/0.08)]"
     >
       <span
         aria-hidden="true"
@@ -94,6 +116,7 @@ function getHostname(url: string): string {
         </div>
         <div class="min-w-0 flex-1">
           <h3
+            :id="titleId"
             class="text-h3 font-semibold text-fg-strong break-words group-hover:underline group-hover:decoration-galaxy-gold group-hover:decoration-2"
           >
             {{ platform.title || 'Galaxy Server' }}
@@ -128,8 +151,9 @@ function getHostname(url: string): string {
       >
         <ul
           v-if="view.showIcons || platform.galaxyVersion || platform.tierLabel"
-          class="m-0 inline-flex list-none items-center divide-x divide-line rounded-[999px] border border-line p-0 py-0.5 font-medium whitespace-nowrap text-fg-2"
+          class="relative z-[2] m-0 inline-flex cursor-pointer list-none items-center divide-x divide-line rounded-[999px] border border-line p-0 py-0.5 font-medium whitespace-nowrap text-fg-2"
           :aria-label="`Status of ${platform.title}`"
+          @click="openCard"
         >
           <li v-if="view.showIcons" :title="statusTooltip(platform)" class="px-2">
             <span class="inline-flex items-center gap-1" :data-status="view.state">
@@ -169,6 +193,6 @@ function getHostname(url: string): string {
           <span class="truncate">{{ getLocationNames(platform) }}</span>
         </span>
       </div>
-    </a>
+    </div>
   </li>
 </template>

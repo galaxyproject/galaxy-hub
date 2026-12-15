@@ -154,7 +154,7 @@ test.describe('Platform directory query and location in the URL', () => {
     for (const src of srcs) expect(src).toMatch(/^\/(?!\/).*logo/i);
     // A card without a logo shows two-letter initials instead
     await expect(cards.filter({ hasNot: page.locator('img') }).first()).toBeVisible();
-    // Each card has one link around its contents
+    // Each card has exactly one link (it covers the whole card)
     const linkCounts = await cards.evaluateAll((items) => items.map((item) => item.querySelectorAll('a').length));
     expect(linkCounts.length).toBeGreaterThan(0);
     expect(linkCounts.every((count) => count === 1)).toBe(true);
