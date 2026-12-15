@@ -156,7 +156,9 @@ test.describe('Content Rendering', () => {
       await page.goto('/use/');
 
       // Click first platform (exclude link to /use/ index itself)
-      const platformLink = page.locator('a[href^="/use/"]:not([href="/use/"])').first();
+      // Platform pages end in "/"; this skips the /use/ index itself and the
+      // /use/instances.csv and /use/instances.json data links, which do not navigate to a page
+      const platformLink = page.locator('a[href^="/use/"][href$="/"]:not([href="/use/"])').first();
       if (await platformLink.isVisible()) {
         await clickAndWaitForNavigation(page, platformLink);
 

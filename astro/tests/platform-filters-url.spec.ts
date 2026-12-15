@@ -100,7 +100,7 @@ test.describe('Platform directory query and location in the URL', () => {
 
   test('back from a platform page restores q and region', async ({ page }) => {
     await openUse(page, '/use/?q=galaxy&region=DE');
-    const card = page.locator('.platform-directory .grid > li h3 a').first();
+    const card = page.locator('.platform-directory .grid > li > a').first();
     const href = (await card.getAttribute('href')) as string;
     await card.click();
     await expect.poll(() => new URL(page.url()).pathname).toBe(href);
@@ -154,9 +154,32 @@ test.describe('Platform directory query and location in the URL', () => {
     for (const src of srcs) expect(src).toMatch(/^\/(?!\/).*logo/i);
     // A card without a logo shows two-letter initials instead
     await expect(cards.filter({ hasNot: page.locator('img') }).first()).toBeVisible();
-    // The title link is the only link of every card, stretched over it
+    // Each card has exactly one link (it covers the whole card)
     const linkCounts = await cards.evaluateAll((items) => items.map((item) => item.querySelectorAll('a').length));
     expect(linkCounts.length).toBeGreaterThan(0);
     expect(linkCounts.every((count) => count === 1)).toBe(true);
+  });
+
+  test('badge titles receive hover and badge clicks open the card link', async ({ page }) => {
+    await openUse(page);
+    const card = page
+      .locator('.platform-directory .grid > li')
+      .filter({ has: page.locator('.status-icons li[title]') })
+      .first();
+    const link = card.locator(':scope > a');
+    const badge = card.locator('.status-icons li[title]').first();
+    await expect(link).toHaveCount(1);
+    await expect(link).toHaveAccessibleName(await card.locator('h3').innerText());
+    await expect(badge).toHaveAttribute('title', /\S/);
+    await badge.hover();
+    const receivesHover = await badge.evaluate((element) => {
+      const { left, top, width, height } = element.getBoundingClientRect();
+      return element.contains(document.elementFromPoint(left + width / 2, top + height / 2));
+    });
+    expect(receivesHover).toBe(true);
+
+    const href = await link.getAttribute('href');
+    await badge.click();
+    await expect.poll(() => new URL(page.url()).pathname).toBe(href);
   });
 });

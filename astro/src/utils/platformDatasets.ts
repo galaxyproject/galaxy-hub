@@ -79,3 +79,13 @@ export function loadToolNames(platformSlug: string): string[] {
 export function loadReferenceNames(platformSlug: string): string[] {
   return referencesCache[cleanSlug(platformSlug)] ?? [];
 }
+
+/** True when the platform has a tools.yml (so a count of 0 means "none", not "unknown"). */
+export function hasTools(platformSlug: string): boolean {
+  return cleanSlug(platformSlug) in toolsCache;
+}
+
+/** True when the platform has a references.yml. */
+export function hasReferences(platformSlug: string): boolean {
+  return cleanSlug(platformSlug) in referencesCache;
+}
