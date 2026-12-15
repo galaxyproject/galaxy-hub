@@ -42,7 +42,9 @@ const { title, description, noindex = false, canonical, prose = true } = Astro.p
          chrome, so vertical space above the content is wasted. Sides and bottom keep
          their breathing room. -->
     <main class="px-4 pt-2 pb-6 sm:px-6 sm:pb-8 lg:px-8 lg:pb-10">
-      <article class:list={prose ? 'prose prose-compact prose-galaxy max-w-none' : 'mx-auto max-w-[1200px]'}>
+      <article
+        class:list={prose ? 'bare-article prose prose-compact prose-galaxy max-w-none' : 'mx-auto max-w-[1200px]'}
+      >
         <slot />
       </article>
     </main>
