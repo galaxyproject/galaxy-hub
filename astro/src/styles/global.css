@@ -512,8 +512,9 @@ body {
   }
 }
 
-/* On bare pages (BareArticleLayout's .bare-article), headings and links in not-prose
-   blocks keep their own classes. Elsewhere these rules apply as before. */
+/* On bare pages (BareArticleLayout's .bare-article), these rules skip headings and links
+   in not-prose blocks. Elsewhere they apply as before. BareArticleLayout's own
+   .prose-galaxy heading colour still reaches headings in not-prose blocks. */
 .prose h1:not(:where(.bare-article [class~='not-prose'], .bare-article [class~='not-prose'] *)),
 .prose h2:not(:where(.bare-article [class~='not-prose'], .bare-article [class~='not-prose'] *)),
 .prose h3:not(:where(.bare-article [class~='not-prose'], .bare-article [class~='not-prose'] *)),
