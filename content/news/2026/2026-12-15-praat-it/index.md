@@ -16,10 +16,11 @@ contributions:
   
 ---
 
-## Planting the seed for my first contribution to Galaxy: The Galaxy Tool Development Workshop at Freiburg University
+## Planting the seed for my first Galaxy Tool contribution: The Galaxy Tool Development Workshop at Freiburg University
 
-Everything started with the Galaxy Tool Development Workshop in October 2026 held in Freiburg, Germany [link to blog post]. 
-Encouraged by one of the workshop hosts, [Paul Zierep](linkt to hall of fame), who introduced the concept of interactive tools (ITs), I, [Jessica Wallace](Link to profile), got inspired to bring the well-known speech analysis software [Praat](https://www.praat.org/) into Galaxy. 
+As described in our previous blog post, Building the Digital Humanities and Social Sciences Community my galactic journey began with the idea of bring a phonetic research workflow into Galaxy. While I was not wrapping its tools, Montreal Forced Aligner (MFA) and new-fave myself but rather contributed to the process by providing feedback, the Galaxy Tool Development Workshop in October 2026 held in Freiburg, Germany [link to blog post] encouraged me to be more strongly
+involved in the actual tool development process. Especially, the workshop's session about interactive tools development
+held by [Paul Zierep](linkt to hall of fame) reinforced this idea.
 
 However, as I learned in the workshop, contributing an IT to Galaxy is not a trivial task, as it not only requires a good understanding of Galaxy but also containerisation. Thus, I took advantage of the workshop's "bring your own tool hackathon session" to convince one of the workshop helpers, [Ivo Christopher Leist](Link to hall of fame), of the idea. Luckily, as an active contributor to [Galaxy's Social Science & digital Humanities community](https://galaxyproject.eu/community/social-science-digital-humanities/) and former Hackathon junky, always open for new challenges, Ivo was immediately on board.
 
