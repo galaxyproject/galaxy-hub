@@ -30,13 +30,6 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Generate GitHub App token
-        id: app-token
-        uses: actions/create-github-app-token@v3
-        with:
-          client-id: ${{ secrets.HUB_BOT_APP_CLIENT_ID }}
-          private-key: ${{ secrets.HUB_BOT_APP_PRIVATE_KEY }}
-
       # The status history (failure counts, grace periods) must continue from the last
       # run even when last night's pull request has not been merged yet.
       - name: Carry over unmerged status history
@@ -81,6 +74,16 @@ jobs:
           name: update-report-${{ github.run_id }}
           path: update-report/
           retention-days: 90
+
+      # Created here, after the update, not at the start of the job: app tokens expire after
+      # one hour and the update can take longer. It also keeps the write token out of the
+      # job until the untrusted instance data has been processed.
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.HUB_BOT_APP_CLIENT_ID }}
+          private-key: ${{ secrets.HUB_BOT_APP_PRIVATE_KEY }}
 
       - name: Create Pull Request
         id: cpr

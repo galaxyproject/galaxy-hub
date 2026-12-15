@@ -3,6 +3,7 @@ front matter, HTTP requests with timing, timestamps, and the Galaxy release rule
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import time
@@ -13,6 +14,7 @@ from typing import Any
 from urllib.parse import urljoin
 
 import requests
+import urllib3
 import yaml
 
 # The repository root, so the scripts work from any folder without --galaxy-hub-path.
@@ -177,30 +179,83 @@ def api_url(base_url: str, path: str) -> str:
     return urljoin(base_url.rstrip("/") + "/", path)
 
 
-def fetch_json(session: requests.Session, url: str, timeout: float) -> FetchResult:
+# Limits for answers from Galaxy instances. Every listed instance answers with data we do not
+# control (and a lapsed domain can be re-registered by anyone), so no single answer may hold
+# the run for long, use much memory, or put a huge file into the nightly pull request.
+MAX_RESPONSE_BYTES = 10 * 1024 * 1024  # 10 MB for /api/version, /api/genomes and pages
+MAX_TOOLS_RESPONSE_BYTES = 50 * 1024 * 1024  # 50 MB for /api/tools (large instances send ~10-20 MB)
+CONNECT_TIMEOUT = 10  # seconds to open a connection
+
+
+class ResponseTooLarge(Exception):
+    pass
+
+
+class DeadlineExceeded(Exception):
+    pass
+
+
+def _read_limited(response: requests.Response, max_bytes: int, deadline: float) -> bytes:
+    """Read the body in chunks; stop when it passes `max_bytes` or the overall deadline.
+    The read timeout alone is not enough: it restarts with every byte a slow server sends."""
+    declared = response.headers.get("Content-Length")
+    if declared and declared.isdigit() and int(declared) > max_bytes:
+        raise ResponseTooLarge(f"Response larger than {max_bytes // (1024 * 1024)} MB")
+    chunks, size = [], 0
+    while True:
+        # read1 returns as soon as any data has arrived, so the deadline is checked after
+        # every network read, even when a server sends one byte at a time.
+        chunk = response.raw.read1(64 * 1024, decode_content=True)
+        if not chunk:
+            break
+        size += len(chunk)
+        if size > max_bytes:
+            raise ResponseTooLarge(f"Response larger than {max_bytes // (1024 * 1024)} MB")
+        if time.monotonic() > deadline:
+            raise DeadlineExceeded()
+        chunks.append(chunk)
+    return b"".join(chunks)
+
+
+def fetch_json(
+    session: requests.Session, url: str, timeout: float, max_bytes: int = MAX_RESPONSE_BYTES
+) -> FetchResult:
+    """GET `url` and parse JSON. `timeout` is the total time allowed for the whole request,
+    including reading the body; the body may be at most `max_bytes`."""
     started = time.monotonic()
+    deadline = started + timeout
     try:
-        response = session.get(url, timeout=timeout)
-        elapsed = int((time.monotonic() - started) * 1000)
-        if response.status_code >= 400:
-            return FetchResult(
-                False,
-                status_code=response.status_code,
-                response_time_ms=elapsed,
-                error=f"HTTP {response.status_code}",
-                reason=response.reason,
-            )
-        try:
-            data = response.json()
-        except ValueError:
-            return FetchResult(
-                False,
-                status_code=response.status_code,
-                response_time_ms=elapsed,
-                error="Response was not JSON",
-                reason=response.reason,
-            )
-        return FetchResult(True, data, response.status_code, elapsed, None, response.reason)
+        with session.get(url, timeout=(min(CONNECT_TIMEOUT, timeout), timeout), stream=True) as response:
+            if response.status_code >= 400:
+                return FetchResult(
+                    False,
+                    status_code=response.status_code,
+                    response_time_ms=int((time.monotonic() - started) * 1000),
+                    error=f"HTTP {response.status_code}",
+                    reason=response.reason,
+                )
+            body = _read_limited(response, max_bytes, deadline)
+            elapsed = int((time.monotonic() - started) * 1000)
+            try:
+                data = json.loads(body)
+            except ValueError:
+                return FetchResult(
+                    False,
+                    status_code=response.status_code,
+                    response_time_ms=elapsed,
+                    error="Response was not JSON",
+                    reason=response.reason,
+                )
+            return FetchResult(True, data, response.status_code, elapsed, None, response.reason)
+    except ResponseTooLarge as exc:
+        return FetchResult(False, error=str(exc))
+    except DeadlineExceeded:
+        return FetchResult(False, error=f"Timeout after {timeout:g}s")
+    # The body is read through urllib3 directly, so its errors are not wrapped by requests.
+    except urllib3.exceptions.ReadTimeoutError:
+        return FetchResult(False, error=f"Timeout after {timeout:g}s")
+    except urllib3.exceptions.HTTPError as exc:
+        return FetchResult(False, error=f"Connection error: {_short(exc)}")
     except requests.exceptions.Timeout:
         return FetchResult(False, error=f"Timeout after {timeout:g}s")
     except requests.exceptions.SSLError as exc:
@@ -212,19 +267,22 @@ def fetch_json(session: requests.Session, url: str, timeout: float) -> FetchResu
 
 
 def fetch_page(session: requests.Session, url: str, timeout: float) -> FetchResult:
-    """GET a non-API page (containers, VMs) and record only status and timing."""
+    """GET a non-API page (containers, VMs) and record only status and timing.
+    The body is never read."""
     started = time.monotonic()
     try:
-        response = session.get(url, timeout=timeout, headers={"Accept": "text/html,*/*"})
-        elapsed = int((time.monotonic() - started) * 1000)
-        return FetchResult(
-            response.status_code < 400,
-            None,
-            response.status_code,
-            elapsed,
-            None if response.status_code < 400 else f"HTTP {response.status_code}",
-            response.reason,
-        )
+        with session.get(
+            url, timeout=(min(CONNECT_TIMEOUT, timeout), timeout), headers={"Accept": "text/html,*/*"}, stream=True
+        ) as response:
+            elapsed = int((time.monotonic() - started) * 1000)
+            return FetchResult(
+                response.status_code < 400,
+                None,
+                response.status_code,
+                elapsed,
+                None if response.status_code < 400 else f"HTTP {response.status_code}",
+                response.reason,
+            )
     except requests.exceptions.RequestException as exc:
         return FetchResult(False, error=_short(exc))
 

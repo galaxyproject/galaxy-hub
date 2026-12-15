@@ -6,6 +6,7 @@ import shutil
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -15,6 +16,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).with_name("update_instances")))
 
+import api_requests  # noqa: E402
 import common  # noqa: E402
 import designations  # noqa: E402
 import status  # noqa: E402
@@ -138,6 +140,159 @@ class DesignationTests(unittest.TestCase):
         self.assertTrue(designations.is_operative(None))
 
 
+class LimitServer(BaseHTTPRequestHandler):
+    """Hostile or broken answers: too big, too slow, too long."""
+
+    def do_GET(self):  # noqa: N802
+        if self.path == "/big-declared":
+            body = b"[" + b"1," * 2000 + b"1]"
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+        elif self.path == "/big-undeclared":
+            self.send_response(200)
+            self.end_headers()  # no Content-Length: the size is only known while reading
+            self.wfile.write(b"[" + b"1," * 2000 + b"1]")
+        elif self.path == "/drip":
+            self.send_response(200)
+            self.end_headers()
+            try:
+                for _ in range(20):  # one byte at a time, never long enough for a read timeout
+                    self.wfile.write(b" ")
+                    self.wfile.flush()
+                    time.sleep(0.2)
+                self.wfile.write(b"[]")
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+        elif self.path == "/gzip-chunked":
+            import gzip
+
+            body = gzip.compress(json.dumps(list(range(5000))).encode())
+            self.protocol_version = "HTTP/1.1"
+            self.send_response(200)
+            self.send_header("Content-Encoding", "gzip")
+            self.send_header("Transfer-Encoding", "chunked")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            for i in range(0, len(body), 1000):
+                part = body[i : i + 1000]
+                self.wfile.write(f"{len(part):x}\r\n".encode() + part + b"\r\n")
+            self.wfile.write(b"0\r\n\r\n")
+        elif self.path == "/cut-off":
+            self.send_response(200)
+            self.send_header("Content-Length", "1000")
+            self.end_headers()
+            self.wfile.write(b"[1,2,")  # connection closes before the promised 1000 bytes
+        elif self.path == "/stall":
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"[")
+            self.wfile.flush()
+            time.sleep(3)  # silent: the per-read timeout fires while the body is being read
+        elif self.path == "/api/version":
+            body = json.dumps({"version_major": "25.0", "version_minor": "x" * 500, "extra": {"a": 1}}).encode()
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(body)
+        else:
+            self.send_response(404)
+            self.end_headers()
+
+    def log_message(self, *args):
+        pass
+
+
+class LimitTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), LimitServer)
+        threading.Thread(target=cls.server.serve_forever, daemon=True).start()
+        cls.url = f"http://127.0.0.1:{cls.server.server_address[1]}"
+        cls.session = common.make_session()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+
+    def test_response_over_size_limit_fails(self):
+        for path in ("/big-declared", "/big-undeclared"):
+            result = common.fetch_json(self.session, self.url + path, 5, max_bytes=1024)
+            self.assertFalse(result.ok, path)
+            self.assertIn("larger than", result.error, path)
+
+    def test_response_within_size_limit_is_read(self):
+        result = common.fetch_json(self.session, self.url + "/big-declared", 5)
+        self.assertTrue(result.ok)
+        self.assertEqual(len(result.data), 2001)
+
+    def test_gzip_and_chunked_answers_are_read(self):
+        result = common.fetch_json(self.session, self.url + "/gzip-chunked", 5)
+        self.assertTrue(result.ok, result.error)
+        self.assertEqual(result.data, list(range(5000)))
+
+    def test_broken_body_is_a_failure_not_a_crash(self):
+        result = common.fetch_json(self.session, self.url + "/cut-off", 5)
+        self.assertFalse(result.ok)
+        self.assertTrue(result.error.startswith("Connection error"), result.error)
+        result = common.fetch_json(self.session, self.url + "/stall", 1)
+        self.assertFalse(result.ok)
+        self.assertTrue(result.error.startswith("Timeout"), result.error)
+
+    def test_slow_drip_hits_total_timeout(self):
+        started = time.monotonic()
+        result = common.fetch_json(self.session, self.url + "/drip", 1)
+        self.assertFalse(result.ok)
+        self.assertTrue(result.error.startswith("Timeout"), result.error)
+        self.assertLess(time.monotonic() - started, 3)
+
+    def test_version_keeps_only_two_short_fields(self):
+        result = api_requests.fetch_version(self.session, self.url, 5)
+        self.assertTrue(result.ok)
+        self.assertEqual(list(result.data.keys()), ["version_major", "version_minor"])
+        self.assertEqual(len(result.data["version_minor"]), api_requests.MAX_VERSION_CHARS)
+
+    def test_tool_text_is_cut_and_non_text_dropped(self):
+        tools = api_requests.extract_tools_from_elements(
+            [{"name": "n" * 5000, "version": "1", "link": {"evil": 1}, "description": "d" * 5000}]
+        )
+        self.assertEqual(len(tools[0]["name"]), api_requests.MAX_NAME_CHARS)
+        self.assertIsNone(tools[0]["link"])
+        self.assertEqual(len(tools[0]["description"]), api_requests.MAX_DESCRIPTION_CHARS)
+
+    def test_normal_tool_text_is_unchanged(self):
+        tool = {"name": "FastQC", "version": "0.73", "link": "/tool_runner?tool_id=fastqc", "description": "QC"}
+        self.assertEqual(api_requests.extract_tools_from_elements([tool]), [tool])
+
+
+class IpinfoKeyTests(unittest.TestCase):
+    def test_key_is_sent_in_header_not_url(self):
+        calls = []
+
+        class FakeResponse:
+            status_code = 200
+
+            def raise_for_status(self):
+                pass
+
+            def json(self):
+                return {"city": "Freiburg", "country": "DE", "loc": "48.0,7.8"}
+
+        class FakeSession:
+            def get(self, url, **kwargs):
+                calls.append((url, kwargs))
+                return FakeResponse()
+
+        locator = api_requests.GeoLocator("ipinfo.io", delay=0)
+        locator.ipinfo_key = "secret-key-123"
+        locator._session = FakeSession()
+        _geo, error = locator.lookup("1.2.3.4")
+        self.assertIsNone(error)
+        url, kwargs = calls[0]
+        self.assertNotIn("secret-key-123", url)
+        self.assertEqual(kwargs["headers"]["Authorization"], "Bearer secret-key-123")
+
+
 class FakeGalaxy(BaseHTTPRequestHandler):
     up = True
 
@@ -256,6 +411,22 @@ class EndToEndTests(unittest.TestCase):
         (self.tmp / "content" / "usegalaxy" / "designations.csv").write_text("Operative,Tier,URL,Referenced_Directory\n0,2,127.0.0.1,\n")
         self.update()
         self.assertFalse((self.tmp / "content" / "use" / "fake-instance" / "status.yml").exists())
+
+    def test_too_many_tools_keeps_previous_file(self):
+        self.update()
+        tools_file = self.tmp / "content" / "use" / "fake-instance" / "tools.yml"
+        before = tools_file.read_text()
+        original = api_requests.MAX_TOOLS
+        api_requests.MAX_TOOLS = 1
+        try:
+            report = self.tmp / "report"
+            self.update("--report-dir", str(report), now="2026-12-15T02:00:00Z")
+        finally:
+            api_requests.MAX_TOOLS = original
+        self.assertEqual(tools_file.read_text(), before)
+        failures = json.loads((report / "update-report.json").read_text())["failures"]
+        self.assertTrue(any(f["step"] == "tools" and f["error"].startswith("Too many tools") for f in failures))
+
 
 if __name__ == "__main__":
     unittest.main()

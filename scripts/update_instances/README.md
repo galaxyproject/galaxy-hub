@@ -50,6 +50,21 @@ python scripts/update_instances/update_instances.py --help                # ever
 An instance that fails never fails the run and never loses its last good data. The rules are on the
 [methodology page](https://galaxyproject.org/usegalaxy/status-methodology/) and in `status.py` / `common.py`.
 
+## Limits on instance answers
+
+Instances send data we do not control, and a lapsed instance domain can be re-registered by anyone.
+So every answer is limited before anything is written:
+
+| Limit | Value | When exceeded |
+|---|---|---|
+| Total time per request, body included (`--timeout`, `--tools-timeout`) | 30 s, 180 s for `/api/tools` | Step fails, last good file kept |
+| Answer size (`MAX_RESPONSE_BYTES`, `MAX_TOOLS_RESPONSE_BYTES` in `common.py`) | 10 MB, 50 MB for `/api/tools` | Step fails, last good file kept |
+| Number of tools / genomes (`MAX_TOOLS`, `MAX_GENOMES` in `api_requests.py`) | 25,000 each | Step fails, last good file kept |
+| Text length (tool name, version, link, description, genome name, Galaxy version) | 300 / 100 / 2,000 / 1,000 / 300 / 100 characters | Text is cut, ending in "…" |
+
+From `/api/version` only `version_major` and `version_minor` are kept. The `IPINFO_API_KEY` is sent in a
+request header, never in the URL, so it cannot appear in error messages or in the run log artifact.
+
 ## Tests
 
 ```bash

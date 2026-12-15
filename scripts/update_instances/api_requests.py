@@ -15,7 +15,29 @@ from urllib.parse import urlparse
 
 import requests
 
-from common import FetchResult, api_url, fetch_json
+from common import MAX_TOOLS_RESPONSE_BYTES, FetchResult, api_url, fetch_json
+
+# Limits on what one instance can put into the Hub. Real instances stay far below them;
+# an answer over a count limit is treated as a failed step, so the last good file is kept
+# rather than a cut-down list being published.
+MAX_TOOLS = 25_000
+MAX_GENOMES = 25_000
+MAX_NAME_CHARS = 300
+MAX_VERSION_CHARS = 100
+MAX_LINK_CHARS = 2_000
+MAX_DESCRIPTION_CHARS = 1_000
+
+
+def clean_text(value, limit: int):
+    """A string (or number) from an instance, cut to `limit` characters. Anything else
+    (lists, dicts) becomes None, so the YAML files keep their simple structure."""
+    if value is None or isinstance(value, bool):
+        return None if value is None else value
+    if isinstance(value, (int, float)):
+        return value
+    if not isinstance(value, str):
+        return None
+    return value if len(value) <= limit else value[: limit - 1] + "…"
 
 
 # --------------------------------------------------------------------------- Galaxy API
@@ -27,11 +49,17 @@ def fetch_version(session: requests.Session, base_url: str, timeout: float) -> F
     if result.ok and not (isinstance(result.data, dict) and result.data.get("version_major")):
         result.ok = False
         result.error = "No version_major in /api/version response"
+    if result.ok:
+        # Keep only the two fields the Hub uses, each cut to a sane length.
+        result.data = {
+            "version_major": clean_text(result.data.get("version_major"), MAX_VERSION_CHARS),
+            "version_minor": clean_text(result.data.get("version_minor"), MAX_VERSION_CHARS),
+        }
     return result
 
 
 def fetch_tools(session: requests.Session, base_url: str, timeout: float) -> FetchResult:
-    result = fetch_json(session, api_url(base_url, "api/tools"), timeout)
+    result = fetch_json(session, api_url(base_url, "api/tools"), timeout, max_bytes=MAX_TOOLS_RESPONSE_BYTES)
     if result.ok:
         data = result.data
         # The API returns a top-level list, but support wrapped format too
@@ -52,10 +80,10 @@ def extract_tools_from_elements(elems: list) -> list[dict]:
         if tool.get("name") and (tool.get("version") or tool.get("link")):
             tools.append(
                 {
-                    "name": tool.get("name"),
-                    "version": tool.get("version"),
-                    "link": tool.get("link"),
-                    "description": tool.get("description"),
+                    "name": clean_text(tool.get("name"), MAX_NAME_CHARS),
+                    "version": clean_text(tool.get("version"), MAX_VERSION_CHARS),
+                    "link": clean_text(tool.get("link"), MAX_LINK_CHARS),
+                    "description": clean_text(tool.get("description"), MAX_DESCRIPTION_CHARS),
                 }
             )
 
@@ -87,14 +115,14 @@ def format_genome_references(genomes_data: list) -> dict:
     items = []
     for genome in genomes_data:
         if isinstance(genome, str):
-            items.append({"name": genome})
+            items.append({"name": clean_text(genome, MAX_NAME_CHARS)})
         elif isinstance(genome, list) and len(genome) >= 2:
             if not genome[1] == "?":  # Skip 'unspecified' entries
-                items.append({"name": genome[0]})
+                items.append({"name": clean_text(genome[0], MAX_NAME_CHARS)})
         elif isinstance(genome, dict):
             name = genome.get("name") or genome.get("id") or genome.get("dbkey")
             if name:
-                items.append({"name": name})
+                items.append({"name": clean_text(name, MAX_NAME_CHARS)})
     return {"references": [{"type": "genomes", "items": items}]}
 
 
@@ -209,7 +237,13 @@ class GeoLocator:
     def _ipinfo(self, ip_address: str):
         if not self.ipinfo_key:
             return None, "IPINFO_API_KEY not configured"
-        response = self._session.get(f"https://ipinfo.io/{ip_address}/json?token={self.ipinfo_key}", timeout=self.timeout)
+        # The key goes in a header, never in the URL: request errors quote the URL, and the run
+        # log is kept as a downloadable artifact where GitHub does not mask secrets.
+        response = self._session.get(
+            f"https://ipinfo.io/{ip_address}/json",
+            headers={"Authorization": f"Bearer {self.ipinfo_key}"},
+            timeout=self.timeout,
+        )
         if self._rate_limited(response):
             return None, "Rate limit hit on ipinfo.io"
         response.raise_for_status()

@@ -1,3 +1,4 @@
 # Instance update (scripts/update_instances)
 requests>=2.31
+urllib3>=2.0  # HTTPResponse.read1, used for the total time limit per request
 pyyaml>=6.0

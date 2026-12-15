@@ -147,6 +147,9 @@ def update_instance(ud: UseDir, index: int, total: int, ctx: Context) -> Outcome
     if version.ok and "tools" in ctx.steps:
         result = api_requests.fetch_tools(ctx.session, ud.platform_url, ctx.tools_timeout)
         tools = api_requests.extract_tools_from_elements(result.data) if result.ok else []
+        if len(tools) > api_requests.MAX_TOOLS:
+            result.ok, result.error = False, f"Too many tools ({len(tools)} > {api_requests.MAX_TOOLS})"
+            tools = []
         if result.ok and tools:
             if yaml_format.write(ud.path / "tools.yml", {"tools": tools}):
                 out.wrote.append("tools.yml")
@@ -162,6 +165,9 @@ def update_instance(ud: UseDir, index: int, total: int, ctx: Context) -> Outcome
         result = api_requests.fetch_genomes(ctx.session, ud.platform_url, ctx.timeout)
         refs = api_requests.format_genome_references(result.data) if result.ok and result.data else None
         n = len(refs["references"][0]["items"]) if refs else 0
+        if n > api_requests.MAX_GENOMES:
+            result.ok, result.error = False, f"Too many genomes ({n} > {api_requests.MAX_GENOMES})"
+            refs, n = None, 0
         if refs and n:
             if yaml_format.write(ud.path / "references.yml", refs):
                 out.wrote.append("references.yml")
@@ -271,8 +277,8 @@ def parse_args(argv=None):
     parser.add_argument("--only", help="Only these folder slugs, comma-separated")
     parser.add_argument("--include-inactive", action="store_true", help="Also request instances with Operative=0")
     parser.add_argument("--workers", type=int, default=8, help="Instances requested in parallel (default 8)")
-    parser.add_argument("--timeout", type=float, default=30, help="Seconds per API request (default 30)")
-    parser.add_argument("--tools-timeout", type=float, default=90, help="Seconds for /api/tools (default 90)")
+    parser.add_argument("--timeout", type=float, default=30, help="Total seconds per API request, body included (default 30)")
+    parser.add_argument("--tools-timeout", type=float, default=180, help="Total seconds for /api/tools (default 180)")
     parser.add_argument("--geo-provider", default=os.environ.get("GEO_PROVIDER", "ip-api.com"),
                         choices=["ip-api.com", "ipinfo.io", "ipapi.co"])
     parser.add_argument("--geo-delay", type=float, default=1.5, help="Seconds between geolocation requests (default 1.5)")

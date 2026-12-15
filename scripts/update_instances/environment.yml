@@ -5,3 +5,4 @@ dependencies:
   - python=3.12
   - pyyaml
   - requests
+  - urllib3>=2.0
