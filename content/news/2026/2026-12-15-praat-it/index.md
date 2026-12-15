@@ -1,7 +1,7 @@
 ---
 title: 'From Galaxy Tool Development workshop to My First Interactive Tool: Bringing Praat to Galaxy'
-date: '2026-11-20'
-tease: "Everyone can contribute to Galaxy! Get inspired how I got (with the help of the Galaxy community) the well-known speech analysis software Praat into Galaxy and learned a lot about containerisation, git, and Galaxy ITs along the way."
+date: '2026-12-15'
+tease: "Everyone can contribute to Galaxy! Get inspired like I did:  with help from the Galaxy community. I managed to integrate the well-known speech analysis software Praat into Galaxy and learned a lot about containerisation, git, and Galaxy Interactive Tools along the way."
 hide_tease: false
 subsites: [global, eu, freiburg]
 tags: [tools, humanities, phonetics]
@@ -9,7 +9,6 @@ contributions:
   authorship:
     - wallajess
     - IvoLeist
-    - PaulZierep
   funding:
     - ai4social
     - eu
@@ -25,7 +24,7 @@ Encouraged by one of the workshop hosts, [Paul Zierep](linkt to hall of fame), w
 However, as I learned in the workshop, contributing an IT to Galaxy is not a trivial task, as it not only requires a good understanding of Galaxy but also containerisation. Thus, I took advantage of the workshop's "bring your own tool hackathon session" to convince one of the workshop helpers, [Ivo Christopher Leist](Link to hall of fame), of the idea. Luckily, as an active contributor to [Galaxy's Social Science & digital Humanities community](https://galaxyproject.eu/community/social-science-digital-humanities/) and former Hackathon junky, always open for new challenges, Ivo was immediately on board.
 
 Thus, the following weeks were filled with ad-hoc online meetings and intensive debugging sessions.
-From those, we (Ivo and I) both learned a lot about containerisation, git, and Galaxy ITs and now we 
+These sessions taught Ivo and me a lot about containerisation, git, and Galaxy ITs and now we 
 are very happy to present the first version of the Praat Galaxy Interactivetool.
 
 ## What is Praat and why is it important for phonetic research?
