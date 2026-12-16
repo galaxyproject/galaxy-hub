@@ -18,7 +18,7 @@ domains:
           timezone: Europe/Rome
           currency: EUR
       response:
-          time: "2025-11-25T19:43:44Z"
-          status_code: 200
-          response_time_ms: 0
-          reason: OK
+          time: "2026-12-16T01:18:43Z"
+          status_code: null
+          response_time_ms: null
+          reason: "HTTPSConnectionPool(host='laniakea-dashboard.cloud.ba.infn.it', port=443): Max retries exceeded with url: /login (Caused by ConnectTimeoutError(<HTTPSConnectio…"

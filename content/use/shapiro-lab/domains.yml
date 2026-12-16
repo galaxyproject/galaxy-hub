@@ -18,7 +18,7 @@ domains:
           timezone: America/New_York
           currency: USD
       response:
-          time: "2025-11-25T21:22:44Z"
-          status_code: 200
-          response_time_ms: 0
-          reason: OK
+          time: "2026-12-16T01:18:43Z"
+          status_code: 404
+          response_time_ms: 223
+          reason: Not Found

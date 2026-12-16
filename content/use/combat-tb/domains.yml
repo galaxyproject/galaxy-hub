@@ -1,24 +1,24 @@
 domains:
     - platform_url: https://github.com/COMBAT-TB/irida-galaxy-deploy
-      ip: 140.82.114.3
+      ip: 172.182.252.133
       version: IPv4
-      asn: AS36459 GitHub, Inc.
-      org: GitHub, Inc.
+      asn: AS8075 Microsoft Corporation
+      org: Microsoft Azure Cloud (westus3)
       location:
-          city: San Francisco
-          region: California
-          region_code: CA
+          city: Phoenix
+          region: Arizona
+          region_code: AZ
           country: US
           country_name: United States
           country_code: US
           continent_code: NA
-          postal: "94107"
-          latitude: 37.7823
-          longitude: -122.391
-          timezone: America/Los_Angeles
+          postal: "85001"
+          latitude: 33.448376
+          longitude: -112.074036
+          timezone: America/Phoenix
           currency: USD
       response:
-          time: "2025-11-25T19:39:52Z"
+          time: "2026-12-16T01:18:43Z"
           status_code: 200
-          response_time_ms: 0
+          response_time_ms: 554
           reason: OK

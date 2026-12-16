@@ -5,8 +5,8 @@ domains:
       asn: AS786 Jisc Services Limited
       org: The University of Manchester
       release:
-          version_major: "22.05"
-          version_minor: "1"
+          version_major: "26.0"
+          version_minor: 3.dev0
       location:
           city: Manchester
           region: England
@@ -21,7 +21,7 @@ domains:
           timezone: Europe/London
           currency: GBP
       response:
-          time: "2025-11-25T19:56:37Z"
+          time: "2026-12-16T01:18:43Z"
           status_code: 200
-          response_time_ms: 0
+          response_time_ms: 869
           reason: OK

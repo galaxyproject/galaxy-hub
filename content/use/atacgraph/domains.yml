@@ -1,24 +1,24 @@
 domains:
     - platform_url: https://hub.docker.com/r/lsbnb/galaxy_atacgraph
-      ip: 104.18.43.187
+      ip: 172.64.144.69
       version: IPv4
       asn: AS13335 Cloudflare, Inc.
       org: Cloudflare, Inc.
       location:
-          city: New York
-          region: New York
-          region_code: NY
+          city: Newark
+          region: New Jersey
+          region_code: NJ
           country: US
           country_name: United States
           country_code: US
           continent_code: NA
-          postal: "10123"
-          latitude: 40.7128
-          longitude: -74.006
+          postal: "07175"
+          latitude: 40.7357
+          longitude: -74.1724
           timezone: America/New_York
           currency: USD
       response:
-          time: "2025-11-25T19:37:15Z"
+          time: "2026-12-16T01:18:43Z"
           status_code: 200
-          response_time_ms: 0
+          response_time_ms: 346
           reason: OK

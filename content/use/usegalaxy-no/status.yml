@@ -1,0 +1,34 @@
+schema_version: 1
+platform_url: https://usegalaxy.no
+last_checked: "2026-12-16T01:18:43Z"
+last_success: "2026-12-16T01:18:43Z"
+consecutive_failures: 0
+last_request:
+    ok: true
+    http_status: 200
+    response_time_ms: 511
+    error: null
+observed:
+    status: up
+    since: "2025-11-25T21:23:12Z"
+public:
+    status: up
+    since: "2025-11-25T21:23:12Z"
+current_release: false
+counts:
+    tools: 2455
+    genomes: 1219
+steps:
+    version:
+        last_success: "2026-12-16T01:18:43Z"
+        last_checked: "2026-12-16T01:18:43Z"
+    tools:
+        last_checked: "2026-12-16T01:18:43Z"
+        last_success: "2026-12-16T01:18:43Z"
+        count: 2455
+    references:
+        last_checked: "2026-12-16T01:18:43Z"
+        last_success: "2026-12-16T01:18:43Z"
+        count: 1219
+transitions: []
+failures: []

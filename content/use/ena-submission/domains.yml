@@ -1,6 +1,6 @@
 domains:
     - platform_url: https://quay.io/repository/galaxy/ena-upload?tag=latest&tab=tags
-      ip: 98.86.44.116
+      ip: 52.0.10.27
       version: IPv4
       asn: AS14618 Amazon.com, Inc.
       org: AWS EC2 (us-east-1)
@@ -12,13 +12,13 @@ domains:
           country_name: United States
           country_code: US
           continent_code: NA
-          postal: "20149"
-          latitude: 39.0438
-          longitude: -77.4874
+          postal: ""
+          latitude: 39.04372
+          longitude: -77.48749
           timezone: America/New_York
           currency: USD
       response:
-          time: "2025-11-25T19:40:06Z"
+          time: "2026-12-16T01:18:43Z"
           status_code: 200
-          response_time_ms: 0
+          response_time_ms: 77
           reason: OK

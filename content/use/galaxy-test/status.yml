@@ -1,0 +1,32 @@
+schema_version: 1
+platform_url: https://test.galaxyproject.org/
+last_checked: "2026-12-16T01:18:43Z"
+last_success: "2025-11-25T19:42:01Z"
+consecutive_failures: 1
+last_request:
+    ok: false
+    http_status: 502
+    response_time_ms: 624
+    error: HTTP 502
+observed:
+    status: up
+    since: "2025-11-25T19:42:01Z"
+public:
+    status: checking
+    since: "2026-12-16T01:18:43Z"
+current_release: null
+counts:
+    tools: null
+    genomes: null
+steps:
+    version:
+        last_success: "2025-11-25T19:42:01Z"
+        last_checked: "2026-12-16T01:18:43Z"
+transitions:
+    - time: "2026-12-16T01:18:43Z"
+      from: up
+      to: checking
+failures:
+    - time: "2026-12-16T01:18:43Z"
+      step: version
+      error: HTTP 502

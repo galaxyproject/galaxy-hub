@@ -1,24 +1,24 @@
 domains:
     - platform_url: https://anvilproject.org/
-      ip: 3.171.76.117
+      ip: 52.85.151.30
       version: IPv4
       asn: AS16509 Amazon.com, Inc.
       org: AWS CloudFront (GLOBAL)
       location:
-          city: Washington
-          region: District of Columbia
-          region_code: DC
+          city: San Jose
+          region: California
+          region_code: CA
           country: US
           country_name: United States
           country_code: US
           continent_code: NA
-          postal: "20068"
-          latitude: 38.9072
-          longitude: -77.0369
-          timezone: America/New_York
+          postal: "95141"
+          latitude: 37.3387
+          longitude: -121.885
+          timezone: America/Los_Angeles
           currency: USD
       response:
-          time: "2025-11-25T19:37:05Z"
+          time: "2026-12-16T01:18:43Z"
           status_code: 200
-          response_time_ms: 0
+          response_time_ms: 59
           reason: OK

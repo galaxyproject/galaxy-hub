@@ -1,0 +1,32 @@
+schema_version: 1
+platform_url: https://iris.angers.inra.fr/galaxypub-cfbp
+last_checked: "2026-12-16T01:18:43Z"
+last_success: "2025-11-25T19:39:41Z"
+consecutive_failures: 1
+last_request:
+    ok: false
+    http_status: null
+    response_time_ms: null
+    error: "TLS error: HTTPSConnectionPool(host='iris.angers.inra.fr', port=443): Max retries exceeded with url: /galaxypub-cfbp/api/version (Caused by SSLError(SSLCertVerificationEr…"
+observed:
+    status: up
+    since: "2025-11-25T19:39:41Z"
+public:
+    status: checking
+    since: "2026-12-16T01:18:43Z"
+current_release: null
+counts:
+    tools: null
+    genomes: null
+steps:
+    version:
+        last_success: "2025-11-25T19:39:41Z"
+        last_checked: "2026-12-16T01:18:43Z"
+transitions:
+    - time: "2026-12-16T01:18:43Z"
+      from: up
+      to: checking
+failures:
+    - time: "2026-12-16T01:18:43Z"
+      step: version
+      error: "TLS error: HTTPSConnectionPool(host='iris.angers.inra.fr', port=443): Max retries exceeded with url: /galaxypub-cfbp/api/version (Caused by SSLError(SSLCertVerificationEr…"

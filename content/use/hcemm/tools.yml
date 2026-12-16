@@ -1,0 +1,1333 @@
+tools:
+    - name: Beacon2 CNV
+      version: 2.2.4+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbeacon2_cnv%2Fbeacon2_cnv%2F2.2.4%2Bgalaxy0
+      description: Retrieve the copy number varients from genomicVariations collection from the beacon database
+    - name: UniProt Id Mapping through API
+      version: 0.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiquasere%2Fupimapi%2Fupimapi%2F0.1.0
+      description: ""
+    - name: DICED Database
+      version: 1.0.0
+      link: /tool_runner/data_source_redirect?tool_id=diced_database
+      description: DICED is a web interface for access to proteolytic peptides
+    - name: Upload File
+      version: 1.1.7
+      link: /tool_runner?tool_id=upload1
+      description: from your computer
+    - name: UCSC Main
+      version: 1.0.0
+      link: /tool_runner/data_source_redirect?tool_id=ucsc_table_direct1
+      description: table browser
+    - name: UCSC Archaea
+      version: 1.0.0
+      link: /tool_runner/data_source_redirect?tool_id=ucsc_table_direct_archaea1
+      description: table browser
+    - name: NCBI Datasets Genomes
+      version: 13.14.0
+      link: /tool_runner/data_source_redirect?tool_id=ncbi_datasets_source
+      description: import data from the NCBI Datasets Genomes page
+    - name: SRA
+      version: 1.0.1
+      link: /tool_runner/data_source_redirect?tool_id=sra_source
+      description: server
+    - name: EBI SRA
+      version: 1.0.1
+      link: /tool_runner/data_source_redirect?tool_id=ebi_sra_main
+      description: ENA SRA
+    - name: modENCODE fly
+      version: 1.0.1
+      link: /tool_runner/data_source_redirect?tool_id=modENCODEfly
+      description: server
+    - name: InterMine
+      version: 1.0.0
+      link: /tool_runner/data_source_redirect?tool_id=intermine
+      description: server
+    - name: Flymine
+      version: 1.0.0
+      link: /tool_runner/data_source_redirect?tool_id=flymine
+      description: server
+    - name: modENCODE modMine
+      version: 1.0.0
+      link: /tool_runner/data_source_redirect?tool_id=modmine
+      description: server
+    - name: MouseMine
+      version: 1.0.0
+      link: /tool_runner/data_source_redirect?tool_id=mousemine
+      description: server
+    - name: Ratmine
+      version: 1.0.0
+      link: /tool_runner/data_source_redirect?tool_id=ratmine
+      description: server
+    - name: YeastMine
+      version: 1.0.0
+      link: /tool_runner/data_source_redirect?tool_id=yeastmine
+      description: server
+    - name: modENCODE worm
+      version: 1.0.1
+      link: /tool_runner/data_source_redirect?tool_id=modENCODEworm
+      description: server
+    - name: WormBase
+      version: 1.0.1
+      link: /tool_runner/data_source_redirect?tool_id=wormbase
+      description: server
+    - name: ZebrafishMine
+      version: 1.0.0
+      link: /tool_runner/data_source_redirect?tool_id=zebrafishmine
+      description: server
+    - name: EuPathDB
+      version: 1.0.0
+      link: /tool_runner/data_source_redirect?tool_id=eupathdb
+      description: server
+    - name: HbVar
+      version: 2.0.0
+      link: /tool_runner/data_source_redirect?tool_id=hbvar
+      description: Human Hemoglobin Variants and Thalassemias
+    - name: Beacon2 Import
+      version: 2.2.4+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbeacon2_import%2Fbeacon2_import%2F2.2.4%2Bgalaxy0
+      description: Import JSON formatted datasets to beacon database
+    - name: Export datasets
+      version: 0.1.0
+      link: /tool_runner?tool_id=export_remote
+      description: to repositories
+    - name: Unzip collection
+      version: 1.0.0
+      link: /tool_runner?tool_id=__UNZIP_COLLECTION__
+      description: into forward and reverse datasets
+    - name: Zip collections
+      version: 1.0.0
+      link: /tool_runner?tool_id=__ZIP_COLLECTION__
+      description: into a paired collection
+    - name: Filter failed datasets
+      version: 1.1.0
+      link: /tool_runner?tool_id=__FILTER_FAILED_DATASETS__
+      description: from a collection
+    - name: Convert sample sheet
+      version: 1.0.0
+      link: /tool_runner?tool_id=__CONVERT_SAMPLE_SHEET__
+      description: to list collection
+    - name: Filter empty datasets
+      version: 1.1.0
+      link: /tool_runner?tool_id=__FILTER_EMPTY_DATASETS__
+      description: from a collection
+    - name: Nest collection
+      version: 1.0.0
+      link: /tool_runner?tool_id=__NEST__
+      description: by adding a nesting level
+    - name: Flatten collection
+      version: 1.0.0
+      link: /tool_runner?tool_id=__FLATTEN__
+      description: to a simple list
+    - name: Split Paired and Unpaired
+      version: 1.0.0
+      link: /tool_runner?tool_id=__SPLIT_PAIRED_AND_UNPAIRED__
+      description: into separate paired and unpaired collections
+    - name: Merge collections
+      version: 1.0.0
+      link: /tool_runner?tool_id=__MERGE_COLLECTION__
+      description: into a single collection
+    - name: Relabel identifiers
+      version: 1.1.0
+      link: /tool_runner?tool_id=__RELABEL_FROM_FILE__
+      description: of collection elements from a file
+    - name: Filter collection
+      version: 1.1.0
+      link: /tool_runner?tool_id=__FILTER_FROM_FILE__
+      description: using a list of identifiers from a file
+    - name: Sort collection
+      version: 1.0.0
+      link: /tool_runner?tool_id=__SORTLIST__
+      description: elements alphabetically, numerically, or by a custom order
+    - name: Filter null elements
+      version: 1.1.0
+      link: /tool_runner?tool_id=__FILTER_NULL__
+      description: from a collection
+    - name: Tag elements
+      version: 1.0.0
+      link: /tool_runner?tool_id=__TAG_FROM_FILE__
+      description: from a tabular file of tags
+    - name: Keep success
+      version: 1.1.0
+      link: /tool_runner?tool_id=__KEEP_SUCCESS_DATASETS__
+      description: datasets in a collection
+    - name: Apply rules
+      version: 1.1.0
+      link: /tool_runner?tool_id=__APPLY_RULES__
+      description: to reorganize a collection using the rule builder
+    - name: Build list
+      version: 1.2.0
+      link: /tool_runner?tool_id=__BUILD_LIST__
+      description: from individual datasets or existing collections
+    - name: Extract dataset
+      version: 1.0.2
+      link: /tool_runner?tool_id=__EXTRACT_DATASET__
+      description: from a collection by index or identifier
+    - name: Duplicate file to collection
+      version: 1.0.0
+      link: /tool_runner?tool_id=__DUPLICATE_FILE_TO_COLLECTION__
+      description: by duplicating a dataset N times
+    - name: Flat Cross Product
+      version: 1.0.0
+      link: /tool_runner?tool_id=__CROSS_PRODUCT_FLAT__
+      description: of two collections into flat lists for all-vs-all comparison
+    - name: Nested Cross Product
+      version: 1.0.0
+      link: /tool_runner?tool_id=__CROSS_PRODUCT_NESTED__
+      description: of two collections into nested lists for all-vs-all comparison
+    - name: Harmonize two collections
+      version: 1.1.0
+      link: /tool_runner?tool_id=__HARMONIZELISTS__
+      description: to match identifiers and order
+    - name: Sample sheet to tabular
+      version: 1.0.0
+      link: /tool_runner?tool_id=__SAMPLE_SHEET_TO_TABULAR__
+      description: to extract sample sheet metadata as a table
+    - name: Parse parameter value
+      version: 0.1.0
+      link: /tool_runner?tool_id=param_value_from_file
+      description: from dataset
+    - name: Convert genome coordinates
+      version: 1.0.6
+      link: /tool_runner?tool_id=liftOver1
+      description: between assemblies and genomes
+    - name: Add column
+      version: 1.0.0
+      link: /tool_runner?tool_id=addValue
+      description: to an existing dataset
+    - name: Concatenate multiple datasets or collections
+      version: 1.0.0
+      link: /tool_runner?tool_id=cat1
+      description: ""
+    - name: Cut
+      version: 1.0.2
+      link: /tool_runner?tool_id=Cut1
+      description: columns from a table
+    - name: Merge Columns
+      version: 1.0.1
+      link: /tool_runner?tool_id=mergeCols1
+      description: together
+    - name: Convert
+      version: 1.0.1
+      link: /tool_runner?tool_id=Convert+characters1
+      description: delimiters to TAB
+    - name: Create single interval
+      version: 1.0.0
+      link: /tool_runner?tool_id=createInterval
+      description: as a new dataset
+    - name: Change Case
+      version: 1.0.0
+      link: /tool_runner?tool_id=ChangeCase
+      description: of selected columns
+    - name: Paste
+      version: 1.0.0
+      link: /tool_runner?tool_id=Paste1
+      description: two files side by side
+    - name: Remove beginning
+      version: 1.0.0
+      link: /tool_runner?tool_id=Remove+beginning1
+      description: of a file
+    - name: Select random lines
+      version: 2.0.2
+      link: /tool_runner?tool_id=random_lines1
+      description: from a file
+    - name: Select first
+      version: 1.0.2
+      link: /tool_runner?tool_id=Show+beginning1
+      description: lines from a dataset
+    - name: Select last
+      version: 1.0.1
+      link: /tool_runner?tool_id=Show+tail1
+      description: lines from a dataset
+    - name: Trim
+      version: 0.0.2
+      link: /tool_runner?tool_id=trimmer
+      description: leading or trailing characters
+    - name: Line/Word/Character count
+      version: 1.0.0
+      link: /tool_runner?tool_id=wc_gnu
+      description: of a dataset
+    - name: Secure Hash / Message Digest
+      version: 0.0.2
+      link: /tool_runner?tool_id=secure_hash_message_digest
+      description: on a dataset
+    - name: CNV Phenopacket
+      version: 1.0.2+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcnv_phenopacket%2Fcnv_phenopacket%2F1.0.2%2Bgalaxy0
+      description: Builds Phenopacket schema for the structural variants metadata from the 1000hg project
+    - name: CNV VCF2JSON
+      version: 2.0.0+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcnv_vcf2json%2Fcnv_vcf2json%2F2.0.0%2Bgalaxy0
+      description: Converts the CNVkit structural variants VCF file to JSON
+    - name: BED-to-GFF
+      version: 2.0.0
+      link: /tool_runner?tool_id=bed2gff1
+      description: converter
+    - name: GFF-to-BED
+      version: 1.0.1
+      link: /tool_runner?tool_id=gff2bed1
+      description: converter
+    - name: MAF to BED
+      version: 1.0.0
+      link: /tool_runner?tool_id=MAF_To_BED1
+      description: Converts a MAF formatted file to the BED format
+    - name: MAF to Interval
+      version: 1.0.0
+      link: /tool_runner?tool_id=MAF_To_Interval1
+      description: Converts a MAF formatted file to the Interval format
+    - name: MAF to FASTA
+      version: 1.0.1
+      link: /tool_runner?tool_id=MAF_To_Fasta1
+      description: Converts a MAF formatted file to FASTA format
+    - name: SFF converter
+      version: 1.0.1
+      link: /tool_runner?tool_id=Sff_extractor
+      description: ""
+    - name: BED-to-bigBed
+      version: 1.0.1
+      link: /tool_runner?tool_id=bed_to_bigBed
+      description: converter
+    - name: Filter
+      version: 1.1.1
+      link: /tool_runner?tool_id=Filter1
+      description: data on any column using simple expressions
+    - name: Sort
+      version: 1.2.0
+      link: /tool_runner?tool_id=sort1
+      description: data in ascending or descending order
+    - name: Select
+      version: 1.0.4
+      link: /tool_runner?tool_id=Grep1
+      description: lines that match an expression
+    - name: Extract features
+      version: 1.0.0
+      link: /tool_runner?tool_id=Extract_features1
+      description: from GFF data
+    - name: Filter GFF data by attribute
+      version: "0.2"
+      link: /tool_runner?tool_id=gff_filter_by_attribute
+      description: using simple expressions
+    - name: Filter GFF data by feature count
+      version: 0.1.1
+      link: /tool_runner?tool_id=gff_filter_by_feature_count
+      description: using simple expressions
+    - name: Filter GTF data by attribute values_list
+      version: "0.2"
+      link: /tool_runner?tool_id=gtf_filter_by_attribute_values_list
+      description: ""
+    - name: Join two Datasets
+      version: 2.1.3
+      link: /tool_runner?tool_id=join1
+      description: side by side on a specified field
+    - name: Compare two Datasets
+      version: 1.0.2
+      link: /tool_runner?tool_id=comp1
+      description: to find common or distinct rows
+    - name: Group
+      version: 2.1.4
+      link: /tool_runner?tool_id=Grouping1
+      description: data by a column and perform aggregate operation on other columns.
+    - name: Extract Pairwise MAF blocks
+      version: 1.0.1
+      link: /tool_runner?tool_id=Interval2Maf_pairwise1
+      description: given a set of genomic intervals
+    - name: Split MAF blocks
+      version: 1.0.0
+      link: /tool_runner?tool_id=MAF_split_blocks_by_species1
+      description: by Species
+    - name: Stitch MAF blocks
+      version: 1.0.1
+      link: /tool_runner?tool_id=Interval_Maf_Merged_Fasta2
+      description: given a set of genomic intervals
+    - name: Stitch Gene blocks
+      version: 1.0.1
+      link: /tool_runner?tool_id=GeneBed_Maf_Fasta2
+      description: given a set of coding exon intervals
+    - name: MAF Coverage Stats
+      version: 1.0.1
+      link: /tool_runner?tool_id=maf_stats1
+      description: Alignment coverage information
+    - name: Join MAF blocks
+      version: 1.0.0
+      link: /tool_runner?tool_id=MAF_Thread_For_Species1
+      description: by Species
+    - name: Filter MAF blocks
+      version: 1.0.0
+      link: /tool_runner?tool_id=MAF_Limit_To_Species1
+      description: by Species
+    - name: Filter MAF blocks
+      version: 1.0.1
+      link: /tool_runner?tool_id=maf_limit_size1
+      description: by Size
+    - name: Extract MAF by block number
+      version: 1.0.1
+      link: /tool_runner?tool_id=maf_by_block_number1
+      description: given a set of block numbers and a MAF file
+    - name: Reverse Complement
+      version: 1.0.1
+      link: /tool_runner?tool_id=MAF_Reverse_Complement_1
+      description: a MAF file
+    - name: Filter MAF
+      version: 1.0.1
+      link: /tool_runner?tool_id=MAF_filter
+      description: by specified attributes
+    - name: Wiggle-to-Interval
+      version: 1.0.1
+      link: /tool_runner?tool_id=wiggle2simple1
+      description: converter
+    - name: Aggregate datapoints
+      version: 1.1.4
+      link: /tool_runner?tool_id=aggregate_scores_in_intervals2
+      description: Appends the average, min, max of datapoints per interval
+    - name: Gene BED To Exon/Intron/Codon BED
+      version: 1.0.0
+      link: /tool_runner?tool_id=gene2exon1
+      description: expander
+    - name: Summary Statistics
+      version: 1.1.2
+      link: /tool_runner?tool_id=Summary_Statistics1
+      description: for any numerical column
+    - name: Count
+      version: 1.0.3
+      link: /tool_runner?tool_id=Count1
+      description: occurrences of each record
+    - name: VCF to MAF Custom Track
+      version: 1.0.1
+      link: /tool_runner?tool_id=vcf_to_maf_customtrack1
+      description: for display at UCSC
+    - name: g:Profiler
+      version: 1.0.0
+      link: /tool_runner?tool_id=hgv_linkToGProfile
+      description: tools for functional profiling of gene lists
+    - name: DAVID
+      version: 1.0.1
+      link: /tool_runner?tool_id=hgv_david
+      description: functional annotation for a list of genes
+    - name: LD
+      version: 1.0.0
+      link: /tool_runner?tool_id=hgv_ldtools
+      description: linkage disequilibrium and tag SNPs
+    - name: MasterVar to pgSnp
+      version: 1.0.0
+      link: /tool_runner?tool_id=master2pgSnp
+      description: Convert from MasterVar to pgSnp format
+    - name: Test Job Properties
+      version: 1.0.0
+      link: /tool_runner?tool_id=job_properties
+      description: intentionally fails to test error reporting
+    - name: Testing Tool
+      version: 1.0.0
+      link: /tool_runner?tool_id=testing
+      description: ""
+    - name: Convert tabular to dbnsfp
+      version: 1.0.2
+      link: /tool_runner?tool_id=tabular_to_dbnsfp
+      description: ""
+    - name: Convert Wiggle to BigWig
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_wig_to_bigwig
+      description: ""
+    - name: Convert Parquet to csv
+      version: 1.0.0
+      link: /tool_runner?tool_id=CONVERTER_parquet_to_csv
+      description: ""
+    - name: Convert BAM to BigWig
+      version: 1.0.2
+      link: /tool_runner?tool_id=CONVERTER_bam_to_bigwig_0
+      description: ""
+    - name: Convert BED to GFF
+      version: 2.0.1
+      link: /tool_runner?tool_id=CONVERTER_bed_to_gff_0
+      description: ""
+    - name: Convert Genomic Intervals To BED
+      version: 1.0.0
+      link: /tool_runner?tool_id=CONVERTER_interval_to_bed_0
+      description: ""
+    - name: Convert FASTA to len file
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_fasta_to_len
+      description: ""
+    - name: Convert gz compressed file to uncompressed.
+      version: 1.0.0
+      link: /tool_runner?tool_id=CONVERTER_gz_to_uncompressed
+      description: ""
+    - name: Convert FASTQ files to seek locations
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_fastq_to_fqtoc0
+      description: ""
+    - name: Convert BGZ VCF to tabix
+      version: 1.0.2
+      link: /tool_runner?tool_id=CONVERTER_vcf_bgzip_to_tabix_0
+      description: ""
+    - name: Convert lped to plink pbed
+      version: "0.02"
+      link: /tool_runner?tool_id=lped2pbedconvert
+      description: ""
+    - name: Convert Len file to Linecount
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_len_to_linecount
+      description: ""
+    - name: Convert FASTA to Bowtie color space Index
+      version: 1.2.3
+      link: /tool_runner?tool_id=CONVERTER_fasta_to_bowtie_color_index
+      description: ""
+    - name: Convert FASTA to 2bit
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_fasta_to_2bit
+      description: ""
+    - name: Convert MAF to Fasta
+      version: 1.0.2
+      link: /tool_runner?tool_id=CONVERTER_maf_to_fasta_0
+      description: ""
+    - name: Convert PDB to GRO
+      version: 1.0.0
+      link: /tool_runner?tool_id=CONVERTER_Pdb_to_Gro_0
+      description: ""
+    - name: Convert Bam to Bai
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_Bam_Bai_0
+      description: ""
+    - name: Convert CRAM to BAM
+      version: 1.0.2
+      link: /tool_runner?tool_id=CONVERTER_cram_to_bam_0
+      description: ""
+    - name: OpenBabel converter for molecular formats
+      version: 2.4.1
+      link: /tool_runner?tool_id=CONVERTER_molecules
+      description: ""
+    - name: Convert from bigBed to ascii bed format.
+      version: 377+galaxy0
+      link: /tool_runner?tool_id=ucsc_bigbedtobed
+      description: Convert bigBed to BED
+    - name: Convert Wiggle to Interval
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_wiggle_to_interval_0
+      description: ""
+    - name: Convert bz2 compressed file to uncompressed.
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_bz2_to_uncompressed
+      description: ""
+    - name: Convert Genomic Intervals To Strict BED6
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_interval_to_bed6_0
+      description: ""
+    - name: Convert plink pbed to ld reduced format
+      version: "0.02"
+      link: /tool_runner?tool_id=pbed2ldindepconvert
+      description: ""
+    - name: Convert XTC, DCD, and TRR
+      version: 1.0.0
+      link: /tool_runner?tool_id=CONVERTER_mdconvert
+      description: ""
+    - name: Convert FASTA to Bowtie base space Index
+      version: 1.3.1
+      link: /tool_runner?tool_id=CONVERTER_fasta_to_bowtie_base_index
+      description: ""
+    - name: Convert CML to SMILES
+      version: 2.4.1
+      link: /tool_runner?tool_id=CONVERTER_cml_to_smiles
+      description: ""
+    - name: Convert BedGraph to BigWig
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_bedgraph_to_bigwig
+      description: ""
+    - name: Convert BED, GFF, or VCF to BigWig
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_bed_gff_or_vcf_to_bigwig_0
+      description: ""
+    - name: Convert SAM to BAM without sorting
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_sam_to_unsorted_bam
+      description: ""
+    - name: Convert Interval to BGZIP
+      version: 1.0.3
+      link: /tool_runner?tool_id=CONVERTER_interval_to_bgzip_0
+      description: ""
+    - name: Unpack archive to directory
+      version: 1.0.0
+      link: /tool_runner?tool_id=CONVERTER_archive_to_directory
+      description: ""
+    - name: Convert SAM to BigWig
+      version: 1.0.3
+      link: /tool_runner?tool_id=CONVERTER_sam_to_bigwig_0
+      description: ""
+    - name: Convert Ref taxonomy to Seq Taxonomy
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_ref_to_seq_taxomony
+      description: converts 2 or 3 column sequence taxonomy file to a 2 column mothur taxonomy_outline format
+    - name: Convert InChI to MOL
+      version: 2.4.1
+      link: /tool_runner?tool_id=CONVERTER_inchi_to_mol
+      description: ""
+    - name: Convert MOL2 to MOL
+      version: 2.4.1
+      link: /tool_runner?tool_id=CONVERTER_mol2_to_mol
+      description: ""
+    - name: Convert Interval to tabix
+      version: 1.0.2
+      link: /tool_runner?tool_id=CONVERTER_interval_to_tabix_0
+      description: ""
+    - name: Convert Genomic Intervals To Coverage
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_interval_to_bigwig_0
+      description: ""
+    - name: Convert Picard Interval List to BED6
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_picard_interval_list_to_bed6
+      description: converter
+    - name: Convert lped to fped
+      version: "0.02"
+      link: /tool_runner?tool_id=lped2fpedconvert
+      description: ""
+    - name: Convert GFF to Interval Index
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_gff_to_interval_index_0
+      description: ""
+    - name: SMILES to SMILES
+      version: 2.4.1
+      link: /tool_runner?tool_id=CONVERTER_smiles_to_smiles
+      description: ""
+    - name: Convert neostore.zip files to neostore
+      version: 1.0.0
+      link: /tool_runner?tool_id=CONVERTER_neostorezip_to_neostore
+      description: ""
+    - name: Convert BigWig to Wiggle
+      version: 377+galaxy0
+      link: /tool_runner?tool_id=bigwigtowig
+      description: Convert bigWig to wig
+    - name: Convert CSV to tabular
+      version: 1.0.0
+      link: /tool_runner?tool_id=csv_to_tabular
+      description: ""
+    - name: Convert plink pbed to linkage lped
+      version: "0.02"
+      link: /tool_runner?tool_id=pbed2lpedconvert
+      description: ""
+    - name: Convert GRO to PDB
+      version: 1.0.0
+      link: /tool_runner?tool_id=CONVERTER_Gro_to_Pdb_0
+      description: ""
+    - name: Convert uncompressed file to compressed
+      version: 1.16+galaxy0
+      link: /tool_runner?tool_id=CONVERTER_uncompressed_to_gz
+      description: ""
+    - name: Convert BAM to queryname-sorted BAM
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_bam_to_qname_sorted_bam
+      description: ""
+    - name: Convert Genomic Intervals To Strict BED
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_interval_to_bedstrict_0
+      description: ""
+    - name: Convert tabular to CSV
+      version: 1.0.0
+      link: /tool_runner?tool_id=tabular_to_csv
+      description: ""
+    - name: Convert FASTA to Tabular
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_fasta_to_tabular
+      description: ""
+    - name: Convert Genomic Intervals To Strict BED12
+      version: 1.0.0
+      link: /tool_runner?tool_id=CONVERTER_interval_to_bed12_0
+      description: ""
+    - name: Convert FASTA to fai file
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_fasta_to_fai
+      description: ""
+    - name: Convert Biom datasets
+      version: 2.1.5
+      link: /tool_runner?tool_id=CONVERTER_biom
+      description: ""
+    - name: Convert SMILES to MOL
+      version: 2.4.1
+      link: /tool_runner?tool_id=CONVERTER_SMILES_to_MOL
+      description: ""
+    - name: Convert GFF to Feature Location Index
+      version: 1.0.0
+      link: /tool_runner?tool_id=CONVERTER_gff_to_fli_0
+      description: ""
+    - name: Convert MAF to Genomic Intervals
+      version: 1.0.3
+      link: /tool_runner?tool_id=CONVERTER_maf_to_interval_0
+      description: ""
+    - name: Convert compressed and uncompressed BCF files
+      version: 0.0.1
+      link: /tool_runner?tool_id=CONVERTER_bcf_uncompressed_to_bcf
+      description: ""
+    - name: Convert GFF to BED
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_gff_to_bed_0
+      description: ""
+    - name: Convert BED to Feature Location Index
+      version: 1.0.0
+      link: /tool_runner?tool_id=CONVERTER_bed_to_fli_0
+      description: ""
+    - name: Convert BAM to coordinate-sorted BAM
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_bam_to_coodinate_sorted_bam
+      description: ""
+    - name: Map with minimap2
+      version: 2.31+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fminimap2%2Fminimap2%2F2.31%2Bgalaxy1
+      description: A fast pairwise aligner for genomic and spliced nucleotide sequences
+    - name: Map with BWA-MEM
+      version: 0.7.19+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fbwa%2Fbwa_mem%2F0.7.19%2Bgalaxy1
+      description: "- map medium and long reads (> 100 bp) against reference genome"
+    - name: Map with BWA
+      version: 0.7.19+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fbwa%2Fbwa%2F0.7.19%2Bgalaxy1
+      description: "- map short reads (< 100 bp) against reference genome"
+    - name: BWA-MEM2 indexer
+      version: 2.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbwa_mem2%2Fbwa_mem2_idx%2F2.3%2Bgalaxy0
+      description: Build BWA-MEM2 reference index
+    - name: BWA-MEM2
+      version: 2.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbwa_mem2%2Fbwa_mem2%2F2.3%2Bgalaxy0
+      description: "- map medium and long reads (> 100 bp) against reference genome"
+    - name: JBrowse - Data Directory to Standalone
+      version: 1.16.11+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fjbrowse%2Fjbrowse_to_standalone%2F1.16.11%2Bgalaxy1
+      description: upgrades the bare data directory to a full JBrowse instance
+    - name: JBrowse
+      version: 1.16.11+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fjbrowse%2Fjbrowse%2F1.16.11%2Bgalaxy1
+      description: genome browser
+    - name: Samtools stats
+      version: 2.0.9
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fsamtools_stats%2Fsamtools_stats%2F2.0.9
+      description: generate statistics for BAM dataset
+    - name: Bowtie2
+      version: 2.5.5+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fbowtie2%2Fbowtie2%2F2.5.5%2Bgalaxy0
+      description: "- map reads against reference genome"
+    - name: Porechop
+      version: 0.2.4+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fporechop%2Fporechop%2F0.2.4%2Bgalaxy1
+      description: adapter trimmer for Oxford Nanopore reads
+    - name: NanoPlot
+      version: 1.48.0+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fnanoplot%2Fnanoplot%2F1.48.0%2Bgalaxy0
+      description: Plotting suite for Oxford Nanopore sequencing data and alignments
+    - name: MultiQC
+      version: 1.35+galaxy5
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fmultiqc%2Fmultiqc%2F1.35%2Bgalaxy5
+      description: aggregate results from bioinformatics analyses into a single report
+    - name: FastQC
+      version: 0.74+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Ffastqc%2Ffastqc%2F0.74%2Bgalaxy1
+      description: Read Quality reports
+    - name: fastp
+      version: 1.4.0+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Ffastp%2Ffastp%2F1.4.0%2Bgalaxy0
+      description: fast all-in-one preprocessing for FASTQ files
+    - name: Falco
+      version: 1.3.2+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Ffalco%2Ffalco%2F1.3.2%2Bgalaxy0
+      description: An alternative, more performant implementation of FastQC for high throughput sequence quality control
+    - name: Samtools view
+      version: 1.22+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fsamtools_view%2Fsamtools_view%2F1.22%2Bgalaxy2
+      description: "- reformat, filter, or subsample SAM, BAM or CRAM"
+    - name: Samtools idxstats
+      version: 2.0.8
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fsamtools_idxstats%2Fsamtools_idxstats%2F2.0.8
+      description: reports stats of the BAM index file
+    - name: Samtools fastx
+      version: 1.22+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fsamtools_fastx%2Fsamtools_fastx%2F1.22%2Bgalaxy2
+      description: extract FASTA or FASTQ from alignment files
+    - name: FPKM Count
+      version: 5.0.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnilesh%2Frseqc%2Frseqc_FPKM_count%2F5.0.3%2Bgalaxy0
+      description: calculates raw read count, FPM, and FPKM for each gene
+    - name: RNA fragment size
+      version: 5.0.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnilesh%2Frseqc%2Frseqc_RNA_fragment_size%2F5.0.3%2Bgalaxy0
+      description: calculates the fragment size for each gene/transcript
+    - name: RPKM Saturation
+      version: 5.0.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnilesh%2Frseqc%2Frseqc_RPKM_saturation%2F5.0.3%2Bgalaxy0
+      description: calculates raw count and RPKM values for transcript at exon, intron, and mRNA level
+    - name: BAM to Wiggle
+      version: 5.0.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnilesh%2Frseqc%2Frseqc_bam2wig%2F5.0.3%2Bgalaxy0
+      description: converts all types of RNA-seq data from BAM to Wiggle
+    - name: BAM/SAM Mapping Stats
+      version: 5.0.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnilesh%2Frseqc%2Frseqc_bam_stat%2F5.0.3%2Bgalaxy0
+      description: reads mapping statistics for a provided BAM or SAM file.
+    - name: Clipping Profile
+      version: 5.0.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnilesh%2Frseqc%2Frseqc_clipping_profile%2F5.0.3%2Bgalaxy0
+      description: estimates clipping profile of RNA-seq reads from BAM or SAM file
+    - name: Deletion Profile
+      version: 5.0.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnilesh%2Frseqc%2Frseqc_deletion_profile%2F5.0.3%2Bgalaxy0
+      description: calculates the distributions of deleted nucleotides across reads
+    - name: Gene Body Coverage (BAM)
+      version: 5.0.3+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnilesh%2Frseqc%2Frseqc_geneBody_coverage%2F5.0.3%2Bgalaxy1
+      description: read coverage over gene body
+    - name: Gene Body Coverage (Bigwig)
+      version: 5.0.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnilesh%2Frseqc%2Frseqc_geneBody_coverage2%2F5.0.3%2Bgalaxy0
+      description: read coverage over gene body
+    - name: Infer Experiment
+      version: 5.0.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnilesh%2Frseqc%2Frseqc_infer_experiment%2F5.0.3%2Bgalaxy0
+      description: speculates how RNA-seq were configured
+    - name: Inner Distance
+      version: 5.0.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnilesh%2Frseqc%2Frseqc_inner_distance%2F5.0.3%2Bgalaxy0
+      description: calculate the inner distance (or insert size) between two paired RNA reads
+    - name: Insertion Profile
+      version: 5.0.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnilesh%2Frseqc%2Frseqc_insertion_profile%2F5.0.3%2Bgalaxy0
+      description: calculates the distribution of inserted nucleotides across reads
+    - name: Junction Annotation
+      version: 5.0.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnilesh%2Frseqc%2Frseqc_junction_annotation%2F5.0.3%2Bgalaxy0
+      description: compares detected splice junctions to reference gene model
+    - name: Junction Saturation
+      version: 5.0.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnilesh%2Frseqc%2Frseqc_junction_saturation%2F5.0.3%2Bgalaxy0
+      description: detects splice junctions from each subset and compares them to reference gene model
+    - name: Mismatch Profile
+      version: 5.0.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnilesh%2Frseqc%2Frseqc_mismatch_profile%2F5.0.3%2Bgalaxy0
+      description: calculates the distribution of mismatches across reads
+    - name: Read GC
+      version: 5.0.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnilesh%2Frseqc%2Frseqc_read_GC%2F5.0.3%2Bgalaxy0
+      description: determines GC% and read count
+    - name: Read NVC
+      version: 5.0.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnilesh%2Frseqc%2Frseqc_read_NVC%2F5.0.3%2Bgalaxy0
+      description: to check the nucleotide composition bias
+    - name: Read Distribution
+      version: 5.0.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnilesh%2Frseqc%2Frseqc_read_distribution%2F5.0.3%2Bgalaxy0
+      description: calculates how mapped reads were distributed over genome feature
+    - name: Read Duplication
+      version: 5.0.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnilesh%2Frseqc%2Frseqc_read_duplication%2F5.0.3%2Bgalaxy0
+      description: determines reads duplication rate with sequence-based and mapping-based strategies
+    - name: Hexamer frequency
+      version: 5.0.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnilesh%2Frseqc%2Frseqc_read_hexamer%2F5.0.3%2Bgalaxy0
+      description: calculates hexamer (6mer) frequency for reads, genomes, and mRNA sequences
+    - name: Read Quality
+      version: 5.0.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnilesh%2Frseqc%2Frseqc_read_quality%2F5.0.3%2Bgalaxy0
+      description: determines Phred quality score
+    - name: Transcript Integrity Number
+      version: 5.0.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnilesh%2Frseqc%2Frseqc_tin%2F5.0.3%2Bgalaxy0
+      description: evaluates RNA integrity at a transcript level
+    - name: RNA STAR
+      version: 2.7.11b+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Frgrnastar%2Frna_star%2F2.7.11b%2Bgalaxy1
+      description: Gapped-read mapper for RNA-seq data
+    - name: AddCommentsToBam
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_AddCommentsToBam%2F3.1.1.0
+      description: add comments to BAM dataset
+    - name: AddOrReplaceReadGroups
+      version: 3.1.1.1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_AddOrReplaceReadGroups%2F3.1.1.1
+      description: add or replaces read group information
+    - name: BedToIntervalList
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_BedToIntervalList%2F3.1.1.0
+      description: convert coordinate data into picard interval list format
+    - name: CleanSam
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_CleanSam%2F3.1.1.0
+      description: perform SAM/BAM grooming
+    - name: Collect Alignment Summary Metrics
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_CASM%2F3.1.1.0
+      description: writes a file containing summary alignment metrics
+    - name: CollectBaseDistributionByCycle
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_CollectBaseDistributionByCycle%2F3.1.1.0
+      description: charts the nucleotide distribution per cycle in a SAM or BAM dataset
+    - name: CollectGcBiasMetrics
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_CollectGcBiasMetrics%2F3.1.1.0
+      description: charts the GC bias metrics
+    - name: CollectHsMetrics
+      version: 3.1.1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_CollectHsMetrics%2F3.1.1
+      description: compute metrics about datasets generated through hybrid-selection (e.g. exome)
+    - name: CollectInsertSizeMetrics
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_CollectInsertSizeMetrics%2F3.1.1.0
+      description: plots distribution of insert sizes
+    - name: CollectRnaSeqMetrics
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_CollectRnaSeqMetrics%2F3.1.1.0
+      description: collect metrics about the alignment of RNA to various functional classes of loci in the genome
+    - name: Picard Collect Sequencing Artifact Metrics
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_artifact_metrics%2F3.1.1.0
+      description: Collect metrics to quantify single-base sequencing artifacts
+    - name: CollectWgsMetrics
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_CollectWgsMetrics%2F3.1.1.0
+      description: compute metrics for evaluating of whole genome sequencing experiments
+    - name: Downsample SAM/BAM
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_DownsampleSam%2F3.1.1.0
+      description: Downsample a file to retain a subset of the reads
+    - name: EstimateLibraryComplexity
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_EstimateLibraryComplexity%2F3.1.1.0
+      description: assess sequence library complexity from read sequences
+    - name: FastqToSam
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_FastqToSam%2F3.1.1.0
+      description: convert Fastq data into unaligned BAM
+    - name: FilterSamReads
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_FilterSamReads%2F3.1.1.0
+      description: include or exclude aligned and unaligned reads and read lists
+    - name: FixMateInformation
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_FixMateInformation%2F3.1.1.0
+      description: ensure that all mate-pair information is in sync between each read and it's mate pair
+    - name: MarkDuplicates
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_MarkDuplicates%2F3.1.1.0
+      description: examine aligned records in BAM datasets to locate duplicate molecules
+    - name: MarkDuplicatesWithMateCigar
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_MarkDuplicatesWithMateCigar%2F3.1.1.0
+      description: examine aligned records in BAM datasets to locate duplicate molecules
+    - name: MeanQualityByCycle
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_MeanQualityByCycle%2F3.1.1.0
+      description: chart distribution of base qualities
+    - name: MergeBamAlignment
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_MergeBamAlignment%2F3.1.1.0
+      description: merge alignment data with additional info stored in an unmapped BAM dataset
+    - name: MergeSamFiles
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_MergeSamFiles%2F3.1.1.0
+      description: merges multiple SAM/BAM datasets into one
+    - name: NormalizeFasta
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_NormalizeFasta%2F3.1.1.0
+      description: normalize fasta datasets
+    - name: QualityScoreDistribution
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_QualityScoreDistribution%2F3.1.1.0
+      description: chart quality score distribution
+    - name: ReorderSam
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_ReorderSam%2F3.1.1.0
+      description: reorder reads to match ordering in reference sequences
+    - name: ReplaceSamHeader
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_ReplaceSamHeader%2F3.1.1.0
+      description: replace header in a SAM/BAM dataset
+    - name: RevertOriginalBaseQualitiesAndAddMateCigar
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_RevertOriginalBaseQualitiesAndAddMateCigar%2F3.1.1.0
+      description: revert the original base qualities and add the mate cigar tag
+    - name: RevertSam
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_RevertSam%2F3.1.1.0
+      description: revert SAM/BAM datasets to a previous state
+    - name: SamToFastq
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_SamToFastq%2F3.1.1.0
+      description: extract reads and qualities from SAM/BAM dataset and convert to fastq
+    - name: SortSam
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_SortSam%2F3.1.1.0
+      description: sort SAM/BAM dataset
+    - name: ValidateSamFile
+      version: 3.1.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fpicard%2Fpicard_ValidateSamFile%2F3.1.1.0
+      description: assess validity of SAM/BAM dataset
+    - name: Split BAM by reads mapping status
+      version: 2.5.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbamtools_split_mapped%2Fbamtools_split_mapped%2F2.5.3%2Bgalaxy0
+      description: into a mapped and an unmapped dataset
+    - name: Filter BAM
+      version: 2.5.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fbamtools_filter%2FbamFilter%2F2.5.3%2Bgalaxy0
+      description: datasets on a variety of attributes
+    - name: StringTie
+      version: 3.0.3+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fstringtie%2Fstringtie%2F3.0.3%2Bgalaxy2
+      description: transcript assembly and quantification
+    - name: StringTie merge
+      version: 3.0.3+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fstringtie%2Fstringtie_merge%2F3.0.3%2Bgalaxy2
+      description: transcripts
+    - name: featureCounts
+      version: 2.1.1+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Ffeaturecounts%2Ffeaturecounts%2F2.1.1%2Bgalaxy1
+      description: Measure gene expression in RNA-Seq experiments from SAM or BAM files
+    - name: DESeq2
+      version: 2.11.40.8+galaxy4
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fdeseq2%2Fdeseq2%2F2.11.40.8%2Bgalaxy4
+      description: Determines differentially expressed features from count tables
+    - name: Annotate DESeq2/DEXSeq output tables
+      version: 1.1.0+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fdeg_annotate%2Fdeg_annotate%2F1.1.0%2Bgalaxy1
+      description: Append annotation from GTF to differential expression tool outputs
+    - name: Cufflinks
+      version: 2.2.1.4
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fcufflinks%2Fcufflinks%2F2.2.1.4
+      description: transcript assembly and FPKM (RPKM) estimates for RNA-Seq data
+    - name: Paired-end histogram
+      version: 1.0.2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fpe_histogram%2Fpe_histogram%2F1.0.2
+      description: of insert size frequency
+    - name: MACS2 bdgbroadcall
+      version: 2.2.9.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fmacs2%2Fmacs2_bdgbroadcall%2F2.2.9.1%2Bgalaxy0
+      description: Call broad peaks from bedGraph output
+    - name: MACS2 bdgcmp
+      version: 2.2.9.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fmacs2%2Fmacs2_bdgcmp%2F2.2.9.1%2Bgalaxy0
+      description: Deduct noise by comparing two signal tracks in bedGraph
+    - name: MACS2 bdgdiff
+      version: 2.2.9.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fmacs2%2Fmacs2_bdgdiff%2F2.2.9.1%2Bgalaxy0
+      description: Differential peak detection based on paired four bedgraph files
+    - name: MACS2 bdgpeakcall
+      version: 2.2.9.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fmacs2%2Fmacs2_bdgpeakcall%2F2.2.9.1%2Bgalaxy0
+      description: Call peaks from bedGraph output
+    - name: MACS2 callpeak
+      version: 2.2.9.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fmacs2%2Fmacs2_callpeak%2F2.2.9.1%2Bgalaxy0
+      description: Call peaks from alignment results
+    - name: MACS2 filterdup
+      version: 2.2.9.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fmacs2%2Fmacs2_filterdup%2F2.2.9.1%2Bgalaxy0
+      description: Remove duplicate reads at the same position
+    - name: MACS2 predictd
+      version: 2.2.9.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fmacs2%2Fmacs2_predictd%2F2.2.9.1%2Bgalaxy0
+      description: Predict 'd' or fragment size from alignment results
+    - name: MACS2 randsample
+      version: 2.2.9.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fmacs2%2Fmacs2_randsample%2F2.2.9.1%2Bgalaxy0
+      description: Randomly sample number or percentage of total reads
+    - name: MACS2 refinepeak
+      version: 2.2.9.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fmacs2%2Fmacs2_refinepeak%2F2.2.9.1%2Bgalaxy0
+      description: Refine peak summits and give scores measuring balance of forward- backward tags (Experimental)
+    - name: Convert GTF to BED12
+      version: "357"
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fgtftobed12%2Fgtftobed12%2F357
+      description: ""
+    - name: bigwigAverage
+      version: 3.5.4+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fdeeptools_bigwig_average%2Fdeeptools_bigwig_average%2F3.5.4%2Bgalaxy0
+      description: normalizes and average multiple bigWig files
+    - name: bedtools AnnotateBed
+      version: 2.31.1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_annotatebed%2F2.31.1
+      description: annotate coverage of features from multiple files
+    - name: bedtools BAM to BED
+      version: 2.31.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_bamtobed%2F2.31.1%2Bgalaxy0
+      description: converter
+    - name: bedtools BED12 to BED6
+      version: 2.31.1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_bed12tobed6%2F2.31.1
+      description: converter
+    - name: bedtools BED to BAM
+      version: 2.31.1+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_bedtobam%2F2.31.1%2Bgalaxy1
+      description: converter
+    - name: bedtools BEDPE to BAM
+      version: 2.31.1+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_bedpetobam%2F2.31.1%2Bgalaxy1
+      description: converter
+    - name: bedtools BED to IGV
+      version: 2.31.1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_bedtoigv%2F2.31.1
+      description: create batch script for taking IGV screenshots
+    - name: bedtools ComplementBed
+      version: 2.31.1+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_complementbed%2F2.31.1%2Bgalaxy1
+      description: Extract intervals not represented by an interval file
+    - name: bedtools ClosestBed
+      version: 2.31.1+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_closestbed%2F2.31.1%2Bgalaxy1
+      description: find the closest, potentially non-overlapping interval
+    - name: bedtools ClusterBed
+      version: 2.31.1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_clusterbed%2F2.31.1
+      description: cluster overlapping/nearby intervals
+    - name: bedtools FisherBed
+      version: 2.31.1+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_fisher%2F2.31.1%2Bgalaxy1
+      description: calculate Fisher statistic between two feature files
+    - name: bedtools FlankBed
+      version: 2.31.1+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_flankbed%2F2.31.1%2Bgalaxy1
+      description: create new intervals from the flanks of existing intervals
+    - name: bedtools Genome Coverage
+      version: 2.31.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_genomecoveragebed%2F2.31.1%2Bgalaxy0
+      description: compute the coverage over an entire genome
+    - name: bedtools Compute both the depth and breadth of coverage
+      version: 2.31.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_coveragebed%2F2.31.1%2Bgalaxy0
+      description: of features in file B on the features in file A (bedtools coverage)
+    - name: bedtools Intersect intervals
+      version: 2.31.1+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_intersectbed%2F2.31.1%2Bgalaxy1
+      description: find overlapping intervals in various ways
+    - name: bedtools ExpandBed
+      version: 2.31.1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_expandbed%2F2.31.1
+      description: replicate lines based on lists of values in columns
+    - name: bedtools MakeWindowsBed
+      version: 2.31.1+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_makewindowsbed%2F2.31.1%2Bgalaxy1
+      description: make interval windows across a genome
+    - name: bedtools MapBed
+      version: 2.31.1.4
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_map%2F2.31.1.4
+      description: apply a function to a column for each overlapping interval
+    - name: bedtools getfasta
+      version: 2.31.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_getfastabed%2F2.31.1%2Bgalaxy0
+      description: use intervals to extract sequences from a FASTA file
+    - name: bedtools Multiple Intersect
+      version: 2.31.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_multiintersectbed%2F2.31.1%2Bgalaxy0
+      description: identifies common intervals among multiple interval files
+    - name: bedtools GroupByBed
+      version: 2.31.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_groupbybed%2F2.31.1%2Bgalaxy0
+      description: group by common cols and summarize other cols
+    - name: bedtools RandomBed
+      version: 2.31.1+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_randombed%2F2.31.1%2Bgalaxy2
+      description: generate random intervals in a genome
+    - name: bedtools JaccardBed
+      version: 2.31.1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_jaccard%2F2.31.1
+      description: calculate the distribution of relative distances between two files
+    - name: bedtools ShuffleBed
+      version: 2.31.1+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_shufflebed%2F2.31.1%2Bgalaxy2
+      description: randomly redistrubute intervals in a genome
+    - name: bedtools SlopBed
+      version: 2.31.1+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_slopbed%2F2.31.1%2Bgalaxy1
+      description: adjust the size of intervals
+    - name: bedtools SortBED
+      version: 2.31.1+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_sortbed%2F2.31.1%2Bgalaxy1
+      description: order the intervals
+    - name: bedtools LinksBed
+      version: 2.31.1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_links%2F2.31.1
+      description: create a HTML page of links to UCSC locations
+    - name: bedtools Merge BedGraph files
+      version: 2.31.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_unionbedgraph%2F2.31.1%2Bgalaxy0
+      description: combines coverage intervals from multiple BEDGRAPH files
+    - name: bedtools MaskFastaBed
+      version: 2.31.1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_maskfastabed%2F2.31.1
+      description: use intervals to mask sequences from a FASTA file
+    - name: bedtools MergeBED
+      version: 2.31.1+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_mergebed%2F2.31.1%2Bgalaxy2
+      description: combine overlapping/nearby intervals into a single interval
+    - name: bedtools MultiCovBed
+      version: 2.31.1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_multicovtbed%2F2.31.1
+      description: counts coverage from multiple BAMs at specific intervals
+    - name: bedtools NucBed
+      version: 2.31.1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_nucbed%2F2.31.1
+      description: profile the nucleotide content of intervals in a FASTA file
+    - name: bedtools OverlapBed
+      version: 2.31.1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_overlapbed%2F2.31.1
+      description: computes the amount of overlap from two intervals
+    - name: bedtools ReldistBed
+      version: 2.31.1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_reldistbed%2F2.31.1
+      description: calculate the distribution of relative distances
+    - name: bedtools SpacingBed
+      version: 2.31.1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_spacingbed%2F2.31.1
+      description: reports the distances between features
+    - name: bedtools SubtractBed
+      version: 2.31.1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_subtractbed%2F2.31.1
+      description: remove intervals based on overlaps
+    - name: bedtools TagBed
+      version: 2.31.1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_tagbed%2F2.31.1
+      description: tag BAM alignments based on overlaps with interval files
+    - name: bedtools WindowBed
+      version: 2.31.1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbedtools%2Fbedtools_windowbed%2F2.31.1
+      description: find overlapping intervals within a window around an interval
+    - name: KEGGCharter
+      version: 1.2.0+galaxy0
+      link: /tool_runner?tool_id=testtoolshed.g2.bx.psu.edu%2Frepos%2Fiquasere%2Fkeggcharter%2Fkeggcharter%2F1.2.0%2Bgalaxy0
+      description: visualize expression and taxonomic potential on KEGG pathways
+    - name: Krona pie chart
+      version: 2.7.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fcrs4%2Ftaxonomy_krona_chart%2Ftaxonomy_krona_chart%2F2.7.1%2Bgalaxy0
+      description: from taxonomic profile
+    - name: "Krakentools: Convert kraken report file"
+      version: 1.2+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fkrakentools_kreport2krona%2Fkrakentools_kreport2krona%2F1.2%2Bgalaxy1
+      description: to krona text file
+    - name: "Krakentools: Extract Kraken Reads By ID"
+      version: 1.2.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fkrakentools_extract_kraken_reads%2Fkrakentools_extract_kraken_reads%2F1.2.1%2Bgalaxy0
+      description: Extract reads that were classified by the Kraken family at specified taxonomic IDs
+    - name: Kraken2
+      version: 2.17.2+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fkraken2%2Fkraken2%2F2.17.2%2Bgalaxy0
+      description: assign taxonomic labels to sequencing reads
+    - name: Volcano Plot
+      version: 4.0.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fvolcanoplot%2Fvolcanoplot%2F4.0.3%2Bgalaxy0
+      description: create a volcano plot
+    - name: heatmap2
+      version: 3.3.0+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fggplot2_heatmap2%2Fggplot2_heatmap2%2F3.3.0%2Bgalaxy0
+      description: ""
+    - name: Text reformatting
+      version: 9.11+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_awk_tool%2F9.11%2Bgalaxy0
+      description: with awk
+    - name: Concatenate datasets
+      version: 9.11+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_cat%2F9.11%2Bgalaxy0
+      description: tail-to-head (cat)
+    - name: Advanced Cut
+      version: 9.11+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_cut_tool%2F9.11%2Bgalaxy0
+      description: columns from a table (cut)
+    - name: Join
+      version: 9.11+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_easyjoin_tool%2F9.11%2Bgalaxy0
+      description: two files
+    - name: Replace
+      version: 9.11+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_find_and_replace%2F9.11%2Bgalaxy0
+      description: parts of text
+    - name: Search in textfiles
+      version: 9.11+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_grep_tool%2F9.11%2Bgalaxy0
+      description: (grep)
+    - name: Select first
+      version: 9.11+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_head_tool%2F9.11%2Bgalaxy0
+      description: lines from a dataset (head)
+    - name: Multi-Join
+      version: 9.11+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_multijoin_tool%2F9.11%2Bgalaxy0
+      description: (combine multiple files)
+    - name: Number lines
+      version: 9.11+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Fnl%2F9.11%2Bgalaxy0
+      description: ""
+    - name: Create text file
+      version: 9.11+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_text_file_with_recurring_lines%2F9.11%2Bgalaxy0
+      description: with recurring lines
+    - name: Replace Text
+      version: 9.11+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_replace_in_column%2F9.11%2Bgalaxy0
+      description: in a specific column
+    - name: Replace Text
+      version: 9.11+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_replace_in_line%2F9.11%2Bgalaxy0
+      description: in entire line
+    - name: Text transformation
+      version: 9.11+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_sed_tool%2F9.11%2Bgalaxy0
+      description: with sed
+    - name: Sort
+      version: 9.11+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_sort_header_tool%2F9.11%2Bgalaxy0
+      description: data in ascending or descending order
+    - name: Sort a row
+      version: 9.11+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_sort_rows%2F9.11%2Bgalaxy0
+      description: according to their columns
+    - name: Unique lines
+      version: 9.11+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_uniq_tool%2F9.11%2Bgalaxy0
+      description: assuming sorted input file
+    - name: tac
+      version: 9.11+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_tac%2F9.11%2Bgalaxy0
+      description: reverse a file (reverse cat)
+    - name: Select last
+      version: 9.11+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_tail_tool%2F9.11%2Bgalaxy0
+      description: lines from a dataset (tail)
+    - name: Unfold
+      version: 9.11+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_unfold_column_tool%2F9.11%2Bgalaxy0
+      description: columns from a table
+    - name: Unique
+      version: 9.11+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_sorted_uniq%2F9.11%2Bgalaxy0
+      description: occurrences of each record
+    - name: Regex Find And Replace
+      version: 1.0.3
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fregex_find_replace%2Fregex1%2F1.0.3
+      description: ""
+    - name: Column Regex Find And Replace
+      version: 1.0.3
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fregex_find_replace%2FregexColumn1%2F1.0.3
+      description: ""
+    - name: Pick parameter value
+      version: 0.2.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fpick_value%2Fpick_value%2F0.2.0
+      description: ""
+    - name: Map parameter value
+      version: 0.2.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fmap_param_value%2Fmap_param_value%2F0.2.0
+      description: ""
+    - name: Compose text parameter value
+      version: 0.1.1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcompose_text_param%2Fcompose_text_param%2F0.1.1
+      description: from parameters
+    - name: Compute
+      version: 2.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fcolumn_maker%2FAdd_a_column1%2F2.1%2Bgalaxy0
+      description: on rows
+    - name: Extract element identifiers
+      version: 0.0.3
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcollection_element_identifiers%2Fcollection_element_identifiers%2F0.0.3
+      description: of a list collection
+    - name: Column join
+      version: 0.0.3
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcollection_column_join%2Fcollection_column_join%2F0.0.3
+      description: on multiple datasets
+    - name: Collapse Collection
+      version: 5.1.0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnml%2Fcollapse_collections%2Fcollapse_dataset%2F5.1.0
+      description: into single dataset in order of the collection
+    - name: reCOGnizer
+      version: 1.13.0+galaxy1
+      link: /tool_runner?tool_id=testtoolshed.g2.bx.psu.edu%2Frepos%2Fiquasere%2Frecognizer%2Frecognizer%2F1.13.0%2Bgalaxy1
+      description: annotate protein domains using installed CDD reference databases

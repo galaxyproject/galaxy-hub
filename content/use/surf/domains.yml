@@ -1,23 +1,23 @@
 domains:
     - platform_url: https://www.surf.nl/en/services/compute/surf-research-cloud
-      ip: 145.100.190.243
+      ip: 192.87.108.15
       version: IPv4
       asn: AS1103 SURF B.V.
       location:
-          city: Groningen
-          region: Groningen
-          region_code: GR
+          city: Utrecht
+          region: Utrecht
+          region_code: UT
           country: NL
           country_name: The Netherlands
           country_code: NL
           continent_code: EU
-          postal: "9724"
-          latitude: 53.2145
-          longitude: 6.5751
+          postal: "3511"
+          latitude: 52.0903
+          longitude: 5.11253
           timezone: Europe/Amsterdam
           currency: EUR
       response:
-          time: "2025-11-25T21:22:52Z"
+          time: "2026-12-16T01:18:43Z"
           status_code: 200
-          response_time_ms: 0
+          response_time_ms: 591
           reason: OK
