@@ -45,8 +45,8 @@ const selectedScope = ref<string>('all');
 const selectedLocation = ref<string>('all');
 const selectedPlatformGroup = ref<string>('all');
 const showCurrentRelease = ref(false);
-// Active servers are the default view; turning this off also shows inactive servers.
-const activeOnly = ref(true);
+// Show all servers by default; the toggle limits results to active servers.
+const activeOnly = ref(false);
 
 const activeCount = computed(() => props.platforms.filter((p) => p.operative !== false).length);
 const inactiveCount = computed(() => props.platforms.length - activeCount.value);
@@ -271,7 +271,7 @@ const hasFilters = computed(
     selectedLocation.value !== 'all' ||
     selectedPlatformGroup.value !== 'all' ||
     showCurrentRelease.value ||
-    !activeOnly.value
+    activeOnly.value
 );
 
 function clearFilters() {
@@ -283,7 +283,7 @@ function clearFilters() {
   selectedLocation.value = 'all';
   selectedPlatformGroup.value = 'all';
   showCurrentRelease.value = false;
-  activeOnly.value = true;
+  activeOnly.value = false;
   // The Clear buttons disappear once nothing is filtered; keep focus in the filters
   document.getElementById('platform-filter-search')?.focus();
 }
@@ -331,7 +331,7 @@ function closeAutocomplete() {
 }
 
 // URL params, in this order: `q`, `region` (the Location select), `scope`, `platform_group`,
-// `current_release`, and `inactive`
+// `current_release`, and `active` (`inactive` is read for old shared links)
 // (plural slug; singular slugs are accepted on read)
 const FILTER_PARAMS = {
   q: null,
@@ -339,6 +339,7 @@ const FILTER_PARAMS = {
   scope: 'all',
   platform_group: null,
   current_release: null,
+  active: null,
   inactive: null,
 };
 const QUERY_DEBOUNCE_MS = 250;
@@ -348,9 +349,9 @@ const urlQuery = ref('');
 let queryTimer: ReturnType<typeof setTimeout> | undefined;
 
 function applyUrlFilters() {
-  const { q, region, scope, platform_group: groupSlug, current_release, inactive } = readParams(FILTER_PARAMS);
+  const { q, region, scope, platform_group: groupSlug, current_release, active, inactive } = readParams(FILTER_PARAMS);
   // Set first: the location and type options depend on which instances are in visiblePlatforms
-  activeOnly.value = inactive !== '1';
+  activeOnly.value = active === '1' || (active === null && inactive === '0');
   showCurrentRelease.value = current_release === '1';
   const query = q ?? '';
   // A query restored from the URL must not open the suggestions
@@ -373,7 +374,8 @@ function writeUrl() {
       scope: selectedScope.value,
       platform_group: group === 'all' ? null : groupToUrlSlug[group] || group,
       current_release: showCurrentRelease.value ? '1' : null,
-      inactive: activeOnly.value ? null : '1',
+      active: activeOnly.value ? '1' : null,
+      inactive: null,
     },
     { defaults: FILTER_PARAMS }
   );

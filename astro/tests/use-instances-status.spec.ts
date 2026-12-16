@@ -15,29 +15,33 @@ async function counts(page: Page) {
 test.describe('Use page instance status', () => {
   test.setTimeout(90_000);
 
-  test('active servers are shown by default and the toggle can include inactive servers', async ({ page }) => {
+  test('all servers are shown by default and the toggle limits results to active servers', async ({ page }) => {
     await page.goto('/use/');
     await expect(toggle(page)).toBeVisible({ timeout: 60_000 });
-    await expect(toggle(page)).toHaveAttribute('aria-pressed', 'true');
+    await expect(toggle(page)).toHaveAttribute('aria-pressed', 'false');
     await expect(toggle(page)).toContainText('Active servers only');
     const cards = page.locator('.platform-directory .grid > li');
     const activeBadges = cards.locator('span:text-is("Active")');
     await expect(cards.first()).toBeVisible();
     const before = await counts(page);
-    await expect(activeBadges).toHaveCount(before.shown);
+    await expect(cards).toHaveCount(before.total);
 
     await toggle(page).click();
-    await expect(toggle(page)).toHaveAttribute('aria-pressed', 'false');
-    await expect(page).toHaveURL(/\/use\/\?inactive=1$/);
+    await expect(toggle(page)).toHaveAttribute('aria-pressed', 'true');
+    await expect(page).toHaveURL(/\/use\/\?active=1$/);
     const after = await counts(page);
-    expect(after.total).toBeGreaterThan(before.total);
-    await expect(activeBadges).toHaveCount(before.shown);
+    expect(after.total).toBeLessThan(before.total);
+    await expect(activeBadges).toHaveCount(after.shown);
     await expect(cards).toHaveCount(after.total);
 
     await page.reload();
-    await expect(toggle(page)).toHaveAttribute('aria-pressed', 'false', { timeout: 60_000 });
+    await expect(toggle(page)).toHaveAttribute('aria-pressed', 'true', { timeout: 60_000 });
     await toggle(page).click();
-    await expect(toggle(page)).toHaveAttribute('aria-pressed', 'true');
+    await expect(toggle(page)).toHaveAttribute('aria-pressed', 'false');
+    await expect(page).toHaveURL(/\/use\/$/);
+
+    await page.goto('/use/?inactive=1');
+    await expect(toggle(page)).toHaveAttribute('aria-pressed', 'false');
     await expect(page).toHaveURL(/\/use\/$/);
   });
 
