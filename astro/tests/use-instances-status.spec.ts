@@ -1,8 +1,8 @@
 import { test, expect, type Page } from '@playwright/test';
 
-// BRD-003, BRD-041, BRD-005, BRD-045: inactive toggle, instance details, public data downloads.
+// BRD-003, BRD-041, BRD-005, BRD-045: active toggle, instance details, public data downloads.
 
-const toggle = (page: Page) => page.locator('#platform-filter-inactive');
+const toggle = (page: Page) => page.locator('#platform-filter-active');
 const currentRelease = (page: Page) => page.locator('#platform-filter-current-release');
 
 async function counts(page: Page) {
@@ -15,24 +15,30 @@ async function counts(page: Page) {
 test.describe('Use page instance status', () => {
   test.setTimeout(90_000);
 
-  test('inactive instances are hidden by default and the toggle shows them', async ({ page }) => {
+  test('active servers are shown by default and the toggle can include inactive servers', async ({ page }) => {
     await page.goto('/use/');
     await expect(toggle(page)).toBeVisible({ timeout: 60_000 });
+    await expect(toggle(page)).toHaveAttribute('aria-pressed', 'true');
+    await expect(toggle(page)).toContainText('Active servers only');
     const cards = page.locator('.platform-directory .grid > li');
-    const inactiveBadges = cards.locator('span:text-is("Inactive")');
+    const activeBadges = cards.locator('span:text-is("Active")');
     await expect(cards.first()).toBeVisible();
-    await expect(inactiveBadges).toHaveCount(0);
     const before = await counts(page);
+    await expect(activeBadges).toHaveCount(before.shown);
 
     await toggle(page).click();
-    await expect(toggle(page)).toHaveAttribute('aria-pressed', 'true');
+    await expect(toggle(page)).toHaveAttribute('aria-pressed', 'false');
     await expect(page).toHaveURL(/\/use\/\?inactive=1$/);
     const after = await counts(page);
     expect(after.total).toBeGreaterThan(before.total);
-    expect(await inactiveBadges.count()).toBe(after.total - before.total);
+    await expect(activeBadges).toHaveCount(before.shown);
+    await expect(cards).toHaveCount(after.total);
 
     await page.reload();
-    await expect(toggle(page)).toHaveAttribute('aria-pressed', 'true', { timeout: 60_000 });
+    await expect(toggle(page)).toHaveAttribute('aria-pressed', 'false', { timeout: 60_000 });
+    await toggle(page).click();
+    await expect(toggle(page)).toHaveAttribute('aria-pressed', 'true');
+    await expect(page).toHaveURL(/\/use\/$/);
   });
 
   test('current release filter shows only badged instances and survives reload', async ({ page }) => {
