@@ -1,7 +1,7 @@
 ---
 title: 'From the Galaxy Tool Development Workshop to My First Interactive Tool: Bringing Praat to Galaxy'
 date: '2026-12-16'
-tease: "Everyone can contribute to Galaxy! Get inspired, just as I did!:  with help from the Galaxy community. I managed to integrate the well-known speech analysis software Praat into Galaxy and learned a lot about containerisation, git, and Galaxy Interactive Tools along the way."
+tease: "Everyone can contribute to Galaxy! Get inspired, just as I did! With the help from the Galaxy community, I managed to integrate the well-known speech analysis software Praat into Galaxy and learned a lot about containerisation, Git, and Galaxy Interactive Tools along the way."
 hide_tease: false
 subsites: [global, eu, freiburg]
 tags: [tools, humanities, phonetics]
@@ -14,17 +14,16 @@ contributions:
     - ai4social
     - eu
     - nfditextplus
-  
 ---
 
 ## Helping Galaxy Community Members Grow
 
-This blog post continues our story about the foundation of Galaxy's most recent Special Interest Groups 
+This blog post continues our story about the foundation of Galaxy's most recent
 [Special Interest Groups](https://galaxyproject.org/community/sig): the Social Sciences and Digital Humanities Community. 
 Go back to our [previous blog post](https://galaxyproject.org/news/2026-12-03-mfa-new-fave) to read how 
 [Jessica Wallace](https://github.com/wallajess), one of our earliest community members, 
 helped lay the groundwork with her vision of bringing phonetic research workflows into Galaxy.
-Then continue here to learn and hopefully get inspired from providing feedback during the Galaxy tool wrapping process 
+Continue here to learn and hopefully get inspired by how she went from providing feedback during the Galaxy tool wrapping process 
 to becoming a tool developer herself.
 
 Jessica, the stage is yours!
@@ -33,7 +32,7 @@ Jessica, the stage is yours!
 
 Everything started with the Galaxy Tool Development Workshop in October 2026 held in Freiburg, Germany ([Recap](https://galaxyproject.org/news/2026-10-20-tool-dev-workshop-outcomes)). Encouraged by one of the workshop hosts, [Paul Zierep](https://galaxyproject.org/hall-of-fame/paulzierep), who introduced the concept of interactive tools (ITs), I got inspired to bring the well-known speech analysis software [Praat](https://www.praat.org/) into Galaxy. 
 
-However, as I learned in the workshop, contributing an IT to Galaxy is not a trivial task, as it not only requires a good understanding of Galaxy but also containerisation. Thus, I took advantage of the workshop's "bring your own tool hackathon session" to convince one of the workshop helpers, [Ivo Leist](https://galaxyproject.org/hall-of-fame/ivoleist), of the idea. As contributor to [Galaxy's Social Science & digital Humanities community](https://galaxyproject.eu/community/social-science-digital-humanities/) affiliated to the [ai4social+](https://cordis.europa.eu/project/id/101292886) project and former hackathon junky, always open for new challenges, he was immediately on board.
+However, as I learned in the workshop, contributing an IT to Galaxy is not a trivial task, as it not only requires a good understanding of Galaxy but also containerisation. Thus, I took advantage of the workshop's "bring your own tool hackathon session" to convince one of the workshop helpers, [Ivo Leist](https://galaxyproject.org/hall-of-fame/ivoleist), of the idea. As a contributor to [Galaxy's Social Science & digital Humanities community](https://galaxyproject.eu/community/social-science-digital-humanities/) affiliated with the [AI4Social+](https://cordis.europa.eu/project/id/101292886) project and former hackathon junkie, always open for new challenges, he was immediately on board.
 
 Thus, the following weeks were filled with ad hoc online meetings and intensive debugging sessions.
 These sessions taught Ivo and me a lot about containerisation, Git, and Galaxy ITs and now we 
@@ -43,7 +42,7 @@ are very happy to present the first version of the Praat Galaxy Interactive Tool
 
 Working with speech data often involves more than running automated analyses. 
 Researchers need to listen to recordings, inspect acoustic properties, examine word and phone boundaries, 
-and create or refine phonetic annotations. Praat, a free software package for speech analysis and phonetics
+and create or refine phonetic annotations. Praat, a free software package for speech analysis and phonetics,
 is one of the most widely used tools for this kind of work, offering a rich environment for speech analysis and annotation.
 Its introductory publication alone has received [over 5,000 scientific citations](https://openalex.org/works/W1875231349).
 Praat allows researchers to visualise and analyse audio signals, inspect spectrograms, measure acoustic properties, and create or edit annotations using TextGrid files. This adds neatly to other tools already on Galaxy, like Montreal Forced Aligner (MFA) and new-fave.
@@ -104,6 +103,6 @@ Give Praat in Galaxy a try and bring interactive speech analysis into your Galax
   </a>
 </div>
 
-I hope it can also benefit others. For me, having Praat as Interactive Tool in Galaxy not only allows me 
-to run my entire speech analysis workflows in one place, but also unlocks another badge on my Galaxy journey: Tool Developer! 
+I hope it can also benefit others. For me, having Praat as an Interactive Tool in Galaxy not only allows me 
+to run my entire speech analysis workflow in one place, but also unlocks another badge on my Galaxy journey: Tool Developer! 
 All thanks to the workshop and the help of Ivo, Paul and the Freiburg Galaxy Team!
