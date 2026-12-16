@@ -1,5 +1,5 @@
 ---
-title: 'From Galaxy Tool Development workshop to My First Interactive Tool: Bringing Praat to Galaxy'
+title: 'From the Galaxy Tool Development workshop to My First Interactive Tool: Bringing Praat to Galaxy'
 date: '2026-12-15'
 tease: "Everyone can contribute to Galaxy! Get inspired like I did:  with help from the Galaxy community. I managed to integrate the well-known speech analysis software Praat into Galaxy and learned a lot about containerisation, git, and Galaxy Interactive Tools along the way."
 hide_tease: false
@@ -9,6 +9,7 @@ contributions:
   authorship:
     - wallajess
     - IvoLeist
+    - sch-da
   funding:
     - ai4social
     - eu
@@ -16,13 +17,19 @@ contributions:
   
 ---
 
+## Helping Galaxy Community Members to Grow
+
+This blogpost can be seen as a continuation of giving insights into the foundation of a quite newish [Special Interest Groups](https://galaxyproject.org/community/sig): the Social Sciences and Digital Humanities Community. Go back
+to the [previous blog post](https://galaxyproject.org/news/2026-12-03-mfa-new-fave) to read about the groundwork based
+on the vision of [Jessica Wallace](https://github.com/wallajess), one of our earliest community members, to bring phonetic research workflows into Galaxy. Continue here to learn and hopefully get inspired by how she grew from an avid feedback provider to the Galaxy tool wrapping process to a tool developer herself. 
+
+Jessica the stage is yours!
+
 ## Planting the seed for my first Galaxy Tool contribution: The Galaxy Tool Development Workshop at Freiburg University
 
-As described in our previous blog post, Building the Digital Humanities and Social Sciences Community my galactic journey began with the idea of bring a phonetic research workflow into Galaxy. While I was not wrapping its tools, Montreal Forced Aligner (MFA) and new-fave myself but rather contributed to the process by providing feedback, the Galaxy Tool Development Workshop in October 2026 held in Freiburg, Germany [link to blog post] encouraged me to be more strongly
-involved in the actual tool development process. Especially, the workshop's session about interactive tools development
-held by [Paul Zierep](linkt to hall of fame) reinforced this idea.
+Everything started with the Galaxy Tool Development Workshop in October 2026 held in Freiburg, Germany [https://galaxyproject.org/news/2026-10-20-tool-dev-workshop-outcomes]. Encouraged by one of the workshop hosts, [Paul Zierep](https://galaxyproject.org/hall-of-fame/paulzierep), who introduced the concept of interactive tools (ITs), I, Jessica Wallace, got inspired to bring the well-known speech analysis software [Praat](https://www.praat.org/) into Galaxy. 
 
-However, as I learned in the workshop, contributing an IT to Galaxy is not a trivial task, as it not only requires a good understanding of Galaxy but also containerisation. Thus, I took advantage of the workshop's "bring your own tool hackathon session" to convince one of the workshop helpers, [Ivo Christopher Leist](Link to hall of fame), of the idea. Luckily, as an active contributor to [Galaxy's Social Science & digital Humanities community](https://galaxyproject.eu/community/social-science-digital-humanities/) and former Hackathon junky, always open for new challenges, Ivo was immediately on board.
+However, as I learned in the workshop, contributing an IT to Galaxy is not a trivial task, as it not only requires a good understanding of Galaxy but also containerisation. Thus, I took advantage of the workshop's "bring your own tool hackathon session" to convince one of the workshop helpers, [Ivo Christopher Leist](https://galaxyproject.org/hall-of-fame/ivoleist), of the idea. Luckily, as an active contributor to [Galaxy's Social Science & digital Humanities community](https://galaxyproject.eu/community/social-science-digital-humanities/) and former Hackathon junky, always open for new challenges, Ivo was immediately on board.
 
 Thus, the following weeks were filled with ad-hoc online meetings and intensive debugging sessions.
 These sessions taught Ivo and me a lot about containerisation, git, and Galaxy ITs and now we 
