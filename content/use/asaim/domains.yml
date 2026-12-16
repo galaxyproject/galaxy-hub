@@ -1,6 +1,6 @@
 domains:
     - platform_url: https://quay.io/repository/bebatut/asaim-framework?tag=latest&tab=tags
-      ip: 32.201.223.49
+      ip: 44.213.180.18
       version: IPv4
       asn: AS14618 Amazon.com, Inc.
       org: AWS EC2 (us-east-1)
@@ -12,13 +12,13 @@ domains:
           country_name: United States
           country_code: US
           continent_code: NA
-          postal: ""
-          latitude: 39.04372
-          longitude: -77.48749
+          postal: "20149"
+          latitude: 39.0438
+          longitude: -77.4874
           timezone: America/New_York
           currency: USD
       response:
-          time: "2026-12-16T01:18:43Z"
+          time: "2025-11-25T19:37:14Z"
           status_code: 200
-          response_time_ms: 75
+          response_time_ms: 0
           reason: OK

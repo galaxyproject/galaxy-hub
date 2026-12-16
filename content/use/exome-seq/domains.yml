@@ -1,24 +1,24 @@
 domains:
     - platform_url: https://hub.docker.com/r/bgruening/galaxy-exome-seq/
-      ip: 104.18.43.187
+      ip: 172.64.144.69
       version: IPv4
       asn: AS13335 Cloudflare, Inc.
       org: Cloudflare, Inc.
       location:
-          city: Newark
-          region: New Jersey
-          region_code: NJ
-          country: US
-          country_name: United States
-          country_code: US
+          city: Toronto
+          region: Ontario
+          region_code: "ON"
+          country: CA
+          country_name: Canada
+          country_code: CA
           continent_code: NA
-          postal: "07175"
-          latitude: 40.7357
-          longitude: -74.1724
-          timezone: America/New_York
-          currency: USD
+          postal: M5A
+          latitude: 43.6532
+          longitude: -79.3832
+          timezone: America/Toronto
+          currency: CAD
       response:
-          time: "2026-12-16T01:18:43Z"
+          time: "2025-11-25T19:40:12Z"
           status_code: 200
-          response_time_ms: 362
+          response_time_ms: 0
           reason: OK

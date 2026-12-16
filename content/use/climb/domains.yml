@@ -1,24 +1,24 @@
 domains:
     - platform_url: http://www.climb.ac.uk/
-      ip: 185.199.108.153
+      ip: 147.188.173.230
       version: IPv4
-      asn: AS54113 Fastly, Inc.
-      org: GitHub, Inc
+      asn: AS786 Jisc Services Limited
+      org: The University of Birmingham
       location:
-          city: San Francisco
-          region: California
-          region_code: CA
-          country: US
-          country_name: United States
-          country_code: US
-          continent_code: NA
-          postal: "94107"
-          latitude: 37.7823
-          longitude: -122.391
-          timezone: America/Los_Angeles
-          currency: USD
+          city: Birmingham
+          region: England
+          region_code: ENG
+          country: GB
+          country_name: United Kingdom
+          country_code: GB
+          continent_code: EU
+          postal: B43
+          latitude: 52.547
+          longitude: -1.9396
+          timezone: Europe/London
+          currency: GBP
       response:
-          time: "2026-12-16T01:18:43Z"
+          time: "2025-11-25T19:39:46Z"
           status_code: 200
-          response_time_ms: 211
+          response_time_ms: 0
           reason: OK

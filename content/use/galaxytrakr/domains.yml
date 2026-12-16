@@ -1,12 +1,12 @@
 domains:
     - platform_url: https://galaxytrakr.org/
-      ip: 100.59.237.7
+      ip: 34.202.55.248
       version: IPv4
       asn: AS14618 Amazon.com, Inc.
       org: AWS EC2 (us-east-1)
       release:
           version_major: "25.0"
-          version_minor: 5.dev0
+          version_minor: 3.dev0
       location:
           city: Ashburn
           region: Virginia
@@ -15,13 +15,13 @@ domains:
           country_name: United States
           country_code: US
           continent_code: NA
-          postal: ""
-          latitude: 39.04372
-          longitude: -77.48749
+          postal: "20149"
+          latitude: 39.0438
+          longitude: -77.4874
           timezone: America/New_York
           currency: USD
       response:
-          time: "2026-12-16T01:18:43Z"
+          time: "2025-11-25T19:42:02Z"
           status_code: 200
-          response_time_ms: 399
+          response_time_ms: 0
           reason: OK
