@@ -27,9 +27,9 @@ Jessica the stage is yours!
 
 ## Planting the seed for my first Galaxy Tool contribution: The Galaxy Tool Development Workshop at Freiburg University
 
-Everything started with the Galaxy Tool Development Workshop in October 2026 held in Freiburg, Germany [https://galaxyproject.org/news/2026-10-20-tool-dev-workshop-outcomes]. Encouraged by one of the workshop hosts, [Paul Zierep](https://galaxyproject.org/hall-of-fame/paulzierep), who introduced the concept of interactive tools (ITs), I got inspired to bring the well-known speech analysis software [Praat](https://www.praat.org/) into Galaxy. 
+Everything started with the Galaxy Tool Development Workshop in October 2026 held in Freiburg, Germany ([Recap](https://galaxyproject.org/news/2026-10-20-tool-dev-workshop-outcomes)). Encouraged by one of the workshop hosts, [Paul Zierep](https://galaxyproject.org/hall-of-fame/paulzierep), who introduced the concept of interactive tools (ITs), I got inspired to bring the well-known speech analysis software [Praat](https://www.praat.org/) into Galaxy. 
 
-However, as I learned in the workshop, contributing an IT to Galaxy is not a trivial task, as it not only requires a good understanding of Galaxy but also containerisation. Thus, I took advantage of the workshop's "bring your own tool hackathon session" to convince one of the workshop helpers, [Ivo Christopher Leist](https://galaxyproject.org/hall-of-fame/ivoleist), of the idea. Luckily, as an active contributor to [Galaxy's Social Science & digital Humanities community](https://galaxyproject.eu/community/social-science-digital-humanities/) and former Hackathon junky, always open for new challenges, Ivo was immediately on board.
+However, as I learned in the workshop, contributing an IT to Galaxy is not a trivial task, as it not only requires a good understanding of Galaxy but also containerisation. Thus, I took advantage of the workshop's "bring your own tool hackathon session" to convince one of the workshop helpers, [Ivo Leist](https://galaxyproject.org/hall-of-fame/ivoleist), of the idea. As an active contributor to [Galaxy's Social Science & digital Humanities community](https://galaxyproject.eu/community/social-science-digital-humanities/) in the course of the [ai4social+](https://cordis.europa.eu/project/id/101292886) project and former Hackathon junky, always open for new challenges, he was immediately on board.
 
 Thus, the following weeks were filled with ad-hoc online meetings and intensive debugging sessions.
 These sessions taught Ivo and me a lot about containerisation, git, and Galaxy ITs and now we 
@@ -40,10 +40,7 @@ are very happy to present the first version of the Praat Galaxy Interactivetool.
 Working with speech data often involves more than running automated analyses. 
 Researchers need to listen to recordings, inspect acoustic properties, examine word and phone boundaries, 
 and create or refine phonetic annotations. Praat, a free software package for speech analysis and phonetics
-is one of the most widely used tools for this kind of work (insert citation count), 
-offering a rich environment for speech analysis and annotation. It allows researchers to visualize and analyze 
-audio signals, inspect spectrograms, measure acoustic properties, and create or edit annotations using TextGrid files.
-This adds neatly to other tools already on Galaxy, like Montreal Forced Aligner (MFA) and New Fave.
+is one of the most widely used tools for this kind of work ([> 5,000 scientific citations](https://openalex.org/works/W1875231349)), offering a rich environment for speech analysis and annotation. It allows researchers to visualize and analyze audio signals, inspect spectrograms, measure acoustic properties, and create or edit annotations using TextGrid files. This adds neatly to other tools already on Galaxy, like Montreal Forced Aligner (MFA) and New Fave.
 
 Until now, Galaxy enabled the alignment of transcriptions with their audio files through MFA, and the extraction of vowel formant measurements using new-fave. But researchers had to export the aligned TextGrids and leave the Galaxy platform to check and correct the automatic alignments before they could be processed in new-fave. This was time-consuming and messy. 
 Wouldn't it be much better if you could use Praat directly within Galaxy alongside the rest of your speech research workflow?
@@ -52,10 +49,9 @@ Wouldn't it be much better if you could use Praat directly within Galaxy alongsi
 
 One of the main advantages of having Praat available in Galaxy is that it can be combined with existing tools for speech processing and analysis.The phonetic research workflow outlined in our previous blog post can now be carried out entirely within Galaxy:
 
-1. Montreal Forced Aligner (MFA): Generate automatic word- and 
-phone-level alignments from audio recordings and their corresponding transcriptions.
+1. MFA: Generate automatic word-/phone-level alignments from audio recordings and their corresponding transcriptions.
 
-2. Praat: Manually inspect and correct the resulting TextGrid files and perform further phonetic annotation.
+2. Praat: Manually inspect/correct the from MFA returned TextGrid files and perform further phonetic annotation.
 
 3. new-fave: Extract vowel formant measurements using the corrected TextGrid files and their corresponding audio recordings.
 
