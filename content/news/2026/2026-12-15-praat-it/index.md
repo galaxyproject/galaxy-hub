@@ -74,4 +74,17 @@ Input files are copied into the working environment, so your original datasets r
 This makes it possible to combine Praat's interactive analysis capabilities with Galaxy's data management and reproducibility features and easily share each step of your analysis, if needed.
 
 Whether you are refining forced alignments, examining acoustic properties, or creating TextGrid annotations, 
-you can now do this work directly within Galaxy – without installing Praat on your own computer. Give Praat in Galaxy a try and bring interactive speech analysis into your Galaxy workflows! I hope it can also benefit others. For me, it not only allows me to run my whole speech analysis workflows in one place, but also unlocks another badge on my Galaxy journey: Tool Developer! All thanks to the workshop and the help of Ivo, Paul and the Freiburg Galaxy Team!
+you can now do this work directly within Galaxy – without installing Praat on your own computer. 
+Give Praat in Galaxy a try and bring interactive speech analysis into your Galaxy workflows! 
+
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:0.75rem;">
+  <a 
+    class="btn btn-primary" 
+    href="https://usegalaxy.eu/?tool_id=interactive_tool_praat" 
+    target="_blank" rel="noopener noreferrer"
+    >
+    Run Praat on Usegalaxy EU
+  </a>
+</div>
+
+I hope it can also benefit others. For me, having Praat as interactive tool in Galaxy not only allows me to run my whole speech analysis workflows in one place, but also unlocks another badge on my Galaxy journey: Tool Developer! All thanks to the workshop and the help of Ivo, Paul and the Freiburg Galaxy Team!
