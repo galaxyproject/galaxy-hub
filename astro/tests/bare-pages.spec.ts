@@ -245,16 +245,36 @@ test.describe('Bare Pages', () => {
 
     for (const path of pagesWithLatestFeeds) {
       test(`${path} renders the latest feeds without nested iframes`, async ({ page }) => {
-        const response = await page.goto(path);
-        expect(response?.status()).toBe(200);
+        let releaseImages: (() => void) | undefined;
+        let imageRequested = false;
+        if (path === '/bare/fr/usegalaxy/main/') {
+          const imagesPending = new Promise<void>((resolve) => (releaseImages = resolve));
+          await page.route('https://ifb-elixirfr.gitlab.io/**', async (route) => {
+            imageRequested = true;
+            await imagesPending;
+            await route.abort();
+          });
+        }
 
-        // Nothing should embed the site in itself.
-        await expect(page.locator('iframe[src^="/bare/"]')).toHaveCount(0);
+        try {
+          const response = await page.goto(path, { waitUntil: 'domcontentloaded' });
+          expect(response?.status()).toBe(200);
 
-        const feeds = page.locator('.latest-feeds');
-        await expect(feeds.locator('.home-card')).toHaveCount(2);
-        await expect(feeds.locator('.news-item').first()).toBeVisible();
-        await expect(feeds.locator('.event-item').first()).toBeVisible();
+          // Nothing should embed the site in itself.
+          await expect(page.locator('iframe[src^="/bare/"]')).toHaveCount(0);
+
+          const feeds = page.locator('.latest-feeds');
+          await expect(feeds.locator('.home-card')).toHaveCount(2);
+          await expect(feeds.locator('.news-item').first()).toBeVisible();
+          await expect(feeds.locator('.event-item').first()).toBeVisible();
+          if (releaseImages) {
+            await expect.poll(() => imageRequested).toBe(true);
+            expect(await page.evaluate(() => document.readyState)).toBe('interactive');
+          }
+        } finally {
+          releaseImages?.();
+          await page.unrouteAll({ behavior: 'wait' });
+        }
       });
     }
 
