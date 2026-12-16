@@ -59,11 +59,18 @@ phone-level alignments from audio recordings and their corresponding transcripti
 
 3. new-fave: Extract vowel formant measurements using the corrected TextGrid files and their corresponding audio recordings.
 
-
-
 Together, these tools support a workflow that connects automated processing with detailed human analysis. Rather than moving files between separate applications and environments, researchers can keep their data, annotations, and analysis results organised within Galaxy.
 
-If you would like to explore this workflow yourself, you can follow our [Phonetic Research Tutorial (MFA, Praat, new-fave)](https://gxy.io/GTN:T00585) in the Galaxy Training Network.
+<iframe 
+  title="Galaxy Workflow Embed" 
+  style="width: 100%; height: 550px; border: none;"
+  src="https://usegalaxy.eu/published/workflow?id=14482352e3c5d6c5&embed=true&buttons=true&about=false&heading=false&minimap=false&zoom_controls=true&initialX=-20&initialY=-20&zoom=0.6"
+  >
+</iframe>
+
+
+Under [Phonetic Research Tutorial (MFA, Praat, new-fave)](https://gxy.io/GTN:T00585) you can find further
+explanations to this workflow.
 
 ## From speech recordings to phonetic annotations directly in your browser: Praat in Galaxy
 
