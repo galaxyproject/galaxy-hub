@@ -5,8 +5,8 @@ domains:
       asn: AS680 Verein zur Foerderung eines Deutschen Forschungsnetzes e.V.
       org: Leibniz-Institut fuer Pflanzengenetik und Kulturpflanzenforschung, Gatersleben
       release:
-          version_major: "22.05"
-          version_minor: "1"
+          version_major: "25.1"
+          version_minor: 3.dev0
       location:
           city: Kiel
           region: Schleswig-Holstein
@@ -21,7 +21,7 @@ domains:
           timezone: Europe/Berlin
           currency: EUR
       response:
-          time: "2025-11-25T19:43:41Z"
+          time: "2026-12-16T01:18:43Z"
           status_code: 200
-          response_time_ms: 0
+          response_time_ms: 655
           reason: OK

@@ -1,0 +1,28 @@
+schema_version: 1
+platform_url: https://usegalaxyp.org/
+last_checked: "2026-12-16T01:18:43Z"
+last_success: null
+consecutive_failures: 1
+last_request:
+    ok: false
+    http_status: 404
+    response_time_ms: 86
+    error: HTTP 404
+observed:
+    status: unknown
+    since: "2026-12-16T01:18:43Z"
+public:
+    status: unknown
+    since: "2026-12-16T01:18:43Z"
+current_release: null
+counts:
+    tools: null
+    genomes: null
+steps:
+    version:
+        last_checked: "2026-12-16T01:18:43Z"
+transitions: []
+failures:
+    - time: "2026-12-16T01:18:43Z"
+      step: version
+      error: HTTP 404

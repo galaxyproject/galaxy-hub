@@ -1,0 +1,32 @@
+schema_version: 1
+platform_url: http://mapping-by-sequencing.vm.uni-freiburg.de:8080/
+last_checked: "2026-12-16T01:18:43Z"
+last_success: "2025-11-25T19:45:32Z"
+consecutive_failures: 1
+last_request:
+    ok: false
+    http_status: null
+    response_time_ms: null
+    error: "Connection error: HTTPConnectionPool(host='mapping-by-sequencing.vm.uni-freiburg.de', port=8080): Max retries exceeded with url: /api/version (Caused by NewConnectionError(\"HTTP…"
+observed:
+    status: up
+    since: "2025-11-25T19:45:32Z"
+public:
+    status: checking
+    since: "2026-12-16T01:18:43Z"
+current_release: null
+counts:
+    tools: null
+    genomes: null
+steps:
+    version:
+        last_success: "2025-11-25T19:45:32Z"
+        last_checked: "2026-12-16T01:18:43Z"
+transitions:
+    - time: "2026-12-16T01:18:43Z"
+      from: up
+      to: checking
+failures:
+    - time: "2026-12-16T01:18:43Z"
+      step: version
+      error: "Connection error: HTTPConnectionPool(host='mapping-by-sequencing.vm.uni-freiburg.de', port=8080): Max retries exceeded with url: /api/version (Caused by NewConnectionError(\"HTTP…"

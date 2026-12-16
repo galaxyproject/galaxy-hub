@@ -1,0 +1,35 @@
+schema_version: 1
+platform_url: https://ecology.usegalaxy.eu/
+last_checked: "2026-12-16T01:18:43Z"
+last_success: "2026-12-16T01:18:43Z"
+consecutive_failures: 0
+last_request:
+    ok: true
+    http_status: 200
+    response_time_ms: 648
+    error: null
+observed:
+    status: up
+    since: "2025-11-25T19:40:06Z"
+public:
+    status: up
+    since: "2025-11-25T19:40:06Z"
+current_release: true
+counts:
+    tools: null
+    genomes: 1339
+steps:
+    version:
+        last_success: "2026-12-16T01:18:43Z"
+        last_checked: "2026-12-16T01:18:43Z"
+    tools:
+        last_checked: "2026-12-16T01:18:43Z"
+    references:
+        last_checked: "2026-12-16T01:18:43Z"
+        last_success: "2026-12-16T01:18:43Z"
+        count: 1339
+transitions: []
+failures:
+    - time: "2026-12-16T01:18:43Z"
+      step: tools
+      error: No tools found

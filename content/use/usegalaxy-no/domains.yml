@@ -1,12 +1,12 @@
 domains:
     - platform_url: https://usegalaxy.no
-      ip: 158.37.7.52
+      ip: 158.37.65.123
       version: IPv4
-      asn: AS224 SIKT - KUNNSKAPSSEKTORENS TJENESTELEVERANDOR
+      asn: AS224 Sikt - Kunnskapssektorens Tjenesteleverandor
       org: UNINETT
       release:
-          version_major: "23.2"
-          version_minor: 2.dev0
+          version_major: "24.1"
+          version_minor: 5.dev0
       location:
           city: Bergen
           region: Vestland
@@ -15,13 +15,13 @@ domains:
           country_name: Norway
           country_code: "NO"
           continent_code: EU
-          postal: "5008"
+          postal: "5055"
           latitude: 60.3951
           longitude: 5.3237
           timezone: Europe/Oslo
           currency: NOK
       response:
-          time: "2025-11-25T21:23:12Z"
+          time: "2026-12-16T01:18:43Z"
           status_code: 200
-          response_time_ms: 0
+          response_time_ms: 511
           reason: OK

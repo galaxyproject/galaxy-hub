@@ -1,11 +1,11 @@
 domains:
     - platform_url: https://galaxy.mesocentre.uca.fr
-      ip: 193.55.252.12
+      ip: 193.55.252.17
       version: IPv4
       asn: AS2200 Renater
       org: U Clermont Auvergne
       release:
-          version_major: "24.1"
+          version_major: "25.0"
           version_minor: 5.dev0
       location:
           city: Lyon
@@ -15,13 +15,13 @@ domains:
           country_name: France
           country_code: FR
           continent_code: EU
-          postal: "69201"
+          postal: "69007"
           latitude: 45.748
           longitude: 4.85
           timezone: Europe/Paris
           currency: EUR
       response:
-          time: "2025-11-25T19:40:19Z"
+          time: "2026-12-16T01:18:43Z"
           status_code: 200
-          response_time_ms: 0
+          response_time_ms: 745
           reason: OK

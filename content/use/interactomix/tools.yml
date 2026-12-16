@@ -42,8 +42,7 @@ tools:
     - name: MVORFFIP
       version: "0.1"
       link: /tool_runner?tool_id=interactomix_morffip
-      description: Predicts protein-protein, protein-peptide, protein-DNA and protein-RNA
-          binding sites
+      description: Predicts protein-protein, protein-peptide, protein-DNA and protein-RNA binding sites
     - name: V-D2OCK
       version: "0.1"
       link: /tool_runner?tool_id=interactomix_vd2ock
