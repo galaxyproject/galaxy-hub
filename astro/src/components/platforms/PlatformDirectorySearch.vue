@@ -283,7 +283,7 @@ function clearFilters() {
   selectedLocation.value = 'all';
   selectedPlatformGroup.value = 'all';
   showCurrentRelease.value = false;
-  activeOnly.value = false;
+  activeOnly.value = true;
   // The Clear buttons disappear once nothing is filtered; keep focus in the filters
   document.getElementById('platform-filter-search')?.focus();
 }
@@ -373,7 +373,7 @@ function writeUrl() {
       scope: selectedScope.value,
       platform_group: group === 'all' ? null : groupToUrlSlug[group] || group,
       current_release: showCurrentRelease.value ? '1' : null,
-      inactive: activeOnly.value ? '1' : null,
+      inactive: activeOnly.value ? null : '1',
     },
     { defaults: FILTER_PARAMS }
   );

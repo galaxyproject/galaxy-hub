@@ -295,43 +295,44 @@ def _short(exc: Exception, limit: int = 160) -> str:
 # --------------------------------------------------------------------------- Galaxy releases
 # Galaxy release list and the "Current release" rule.
 #
-# Draft rule (see the methodology page, BRD-042, and section 9 of the BRD):
-# an instance is on a current release when it runs the newest Galaxy release, or when it
-# is at most MAX_RELEASES_BEHIND releases behind and the first newer release came out
-# less than UPGRADE_WINDOW_DAYS ago (about 90 business days). Thresholds are first
-# drafts and should be tuned after the first month of nightly updates.
+# Use the newest published stable GitHub release tag as the official reference.
+# An instance is current only when its X.Y release line matches that tag's X.Y line.
 
 RELEASES_API = "https://api.github.com/repos/galaxyproject/galaxy/releases"
-UPGRADE_WINDOW_DAYS = 126  # ~90 business days
-MAX_RELEASES_BEHIND = 2
-_MAJOR = re.compile(r"^v?(\d+)\.(\d+)")
+_VERSION_MAJOR = re.compile(r"^(\d+)\.(\d+)$")
+_STABLE_TAG = re.compile(r"^v?(\d+)\.(\d+)\.(\d+)$")
 
 
 @dataclass
 class Release:
-    major: tuple[int, int]
+    version: tuple[int, int, int]
     label: str
     published: datetime
 
+    @property
+    def major(self) -> tuple[int, int]:
+        return self.version[:2]
+
 
 def parse_major(value) -> tuple[int, int] | None:
-    match = _MAJOR.match(str(value or "").strip())
+    match = _VERSION_MAJOR.fullmatch(value.strip()) if isinstance(value, str) else None
     return (int(match.group(1)), int(match.group(2))) if match else None
 
 
 def releases_from_api_payload(payload: list[dict]) -> list[Release]:
-    """First publication date per X.Y release line, oldest first. Drafts and pre-releases are skipped."""
-    first: dict[tuple[int, int], Release] = {}
+    """Published stable X.Y.Z releases, ordered by version rather than API page order."""
+    releases: dict[tuple[int, int, int], Release] = {}
     for item in payload:
-        if item.get("draft") or item.get("prerelease"):
+        if not isinstance(item, dict) or item.get("draft") or item.get("prerelease"):
             continue
-        major = parse_major(item.get("tag_name"))
+        tag = item.get("tag_name")
+        match = _STABLE_TAG.fullmatch(tag) if isinstance(tag, str) else None
         published = parse_iso(item.get("published_at"))
-        if not major or not published:
+        if not match or not published:
             continue
-        if major not in first or published < first[major].published:
-            first[major] = Release(major, f"{major[0]}.{major[1]}", published)
-    return sorted(first.values(), key=lambda r: r.major)
+        version = tuple(int(part) for part in match.groups())
+        releases[version] = Release(version, tag, published)
+    return sorted(releases.values(), key=lambda r: r.version)
 
 
 def fetch_releases(session: requests.Session, max_pages: int = 5) -> tuple[list[Release], str | None]:
@@ -359,22 +360,15 @@ def fetch_releases(session: requests.Session, max_pages: int = 5) -> tuple[list[
 @dataclass
 class Currency:
     current: bool | None
-    releases_behind: int | None
-    days_behind: int | None
     latest: str | None
 
 
-def evaluate_release(version_major, releases: list[Release], now: datetime) -> Currency:
+def evaluate_release(version_major, releases: list[Release]) -> Currency:
     """`None` values mean "unknown": no badge is shown and no flag is raised."""
     if not releases:
-        return Currency(None, None, None, None)
-    latest = releases[-1].label
+        return Currency(None, None)
+    latest = max(releases, key=lambda release: release.version)
     major = parse_major(version_major)
     if not major:
-        return Currency(None, None, None, latest)
-    newer = [r for r in releases if r.major > major]
-    if not newer:
-        return Currency(True, 0, 0, latest)
-    days = max(0, (now - newer[0].published).days)
-    current = len(newer) <= MAX_RELEASES_BEHIND and days <= UPGRADE_WINDOW_DAYS
-    return Currency(current, len(newer), days, latest)
+        return Currency(None, latest.label)
+    return Currency(major == latest.major, latest.label)

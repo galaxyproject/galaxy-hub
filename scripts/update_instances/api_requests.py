@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import ipaddress
 import os
+import re
 import socket
 import threading
 import time
@@ -15,7 +16,7 @@ from urllib.parse import urlparse
 
 import requests
 
-from common import MAX_TOOLS_RESPONSE_BYTES, FetchResult, api_url, fetch_json
+from common import MAX_TOOLS_RESPONSE_BYTES, FetchResult, api_url, fetch_json, parse_major
 
 # Limits on what one instance can put into the Hub. Real instances stay far below them;
 # an answer over a count limit is treated as a failed step, so the last good file is kept
@@ -26,6 +27,7 @@ MAX_NAME_CHARS = 300
 MAX_VERSION_CHARS = 100
 MAX_LINK_CHARS = 2_000
 MAX_DESCRIPTION_CHARS = 1_000
+_VERSION_MINOR = re.compile(r"^(?:\d+(?:[._+-][A-Za-z0-9]+)*|(?:dev|rc|a|b)\d+)$")
 
 
 def clean_text(value, limit: int):
@@ -46,14 +48,19 @@ def clean_text(value, limit: int):
 def fetch_version(session: requests.Session, base_url: str, timeout: float) -> FetchResult:
     """GET /api/version. Success means the instance answered with Galaxy version JSON."""
     result = fetch_json(session, api_url(base_url, "api/version"), timeout)
-    if result.ok and not (isinstance(result.data, dict) and result.data.get("version_major")):
-        result.ok = False
-        result.error = "No version_major in /api/version response"
     if result.ok:
+        data = result.data
+        major = data.get("version_major") if isinstance(data, dict) else None
+        minor = data.get("version_minor") if isinstance(data, dict) else None
+        if not parse_major(major) or (minor is not None and not _VERSION_MINOR.fullmatch(str(minor))):
+            result.ok = False
+            result.error = "Invalid Galaxy version in /api/version response"
+            result.data = None
+            return result
         # Keep only the two fields the Hub uses, each cut to a sane length.
         result.data = {
-            "version_major": clean_text(result.data.get("version_major"), MAX_VERSION_CHARS),
-            "version_minor": clean_text(result.data.get("version_minor"), MAX_VERSION_CHARS),
+            "version_major": major,
+            "version_minor": clean_text(minor, MAX_VERSION_CHARS),
         }
     return result
 

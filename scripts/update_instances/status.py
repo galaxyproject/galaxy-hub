@@ -110,7 +110,7 @@ def update_status(
         "last_request": request,
         "observed": observed,
         "public": public,
-        "current_release": current_release if request_ok else prev.get("current_release"),
+        "current_release": current_release if current_release is not None else prev.get("current_release"),
         "counts": {
             "tools": counts.get("tools") if counts.get("tools") is not None else (prev.get("counts") or {}).get("tools"),
             "genomes": counts.get("genomes") if counts.get("genomes") is not None else (prev.get("counts") or {}).get("genomes"),

@@ -11,6 +11,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from unittest.mock import patch
 
 import yaml
 
@@ -30,7 +31,9 @@ RELEASES_PAYLOAD = [
     {"tag_name": "v25.1.0", "published_at": "2025-12-15T00:00:00Z", "draft": False, "prerelease": False},
     {"tag_name": "v26.0.0", "published_at": "2026-06-20T00:00:00Z", "draft": False, "prerelease": False},
     {"tag_name": "v26.1.0", "published_at": "2026-11-01T00:00:00Z", "draft": False, "prerelease": False},
+    {"tag_name": "v26.1.2", "published_at": "2026-12-01T00:00:00Z", "draft": False, "prerelease": False},
     {"tag_name": "v27.0.0rc1", "published_at": "2026-12-01T00:00:00Z", "draft": False, "prerelease": True},
+    {"tag_name": "v27.0.0rc2", "published_at": "2026-12-02T00:00:00Z", "draft": False, "prerelease": False},
 ]
 
 
@@ -109,24 +112,57 @@ class StatusTests(unittest.TestCase):
         doc = self.run_requests([False] * (status.MAX_FAILURES_KEPT + 5))
         self.assertEqual(len(doc["failures"]), status.MAX_FAILURES_KEPT)
 
+    def test_reference_outage_preserves_previous_current_release_flag(self):
+        doc = self.run_requests([True])
+        doc = status.update_status(
+            doc, now=NOW + timedelta(days=1), platform_url="https://galaxy.example",
+            request_ok=True, request={"ok": True}, step_results={"version": {"ok": True}},
+            counts={"tools": None, "genomes": None}, current_release=None,
+        )
+        self.assertTrue(doc["current_release"])
+
 
 class ReleaseTests(unittest.TestCase):
     def setUp(self):
         self.releases = common.releases_from_api_payload(RELEASES_PAYLOAD)
 
-    def test_prereleases_skipped_and_first_date_used(self):
-        self.assertEqual([r.label for r in self.releases], ["25.0", "25.1", "26.0", "26.1"])
-        self.assertEqual(self.releases[0].published.month, 6)
+    def test_only_published_stable_tags_count_and_latest_is_highest_version(self):
+        self.assertEqual([r.label for r in self.releases],
+                         ["v25.0.0", "v25.0.4", "v25.1.0", "v26.0.0", "v26.1.0", "v26.1.2"])
+        newer = {"tag_name": "v26.2.0", "published_at": None, "draft": False, "prerelease": False}
+        self.assertEqual(common.releases_from_api_payload([newer]), [])
+        older_published_later = {"tag_name": "v25.0.5", "published_at": "2026-12-14T00:00:00Z", "draft": False, "prerelease": False}
+        self.assertEqual(common.releases_from_api_payload([*RELEASES_PAYLOAD, older_published_later])[-1].label, "v26.1.2")
 
     def test_current_rules(self):
-        self.assertTrue(common.evaluate_release("26.1", self.releases, NOW).current)
-        self.assertTrue(common.evaluate_release("26.0", self.releases, NOW).current)  # 26.1 is 43 days old
-        lagging = common.evaluate_release("25.0", self.releases, NOW)
-        self.assertFalse(lagging.current)
-        self.assertEqual(lagging.releases_behind, 3)
-        self.assertTrue(common.evaluate_release("27.0", self.releases, NOW).current)  # dev build ahead
-        self.assertIsNone(common.evaluate_release(None, self.releases, NOW).current)
-        self.assertIsNone(common.evaluate_release("26.0", [], NOW).current)
+        self.assertTrue(common.evaluate_release("26.1", self.releases).current)
+        self.assertEqual(common.evaluate_release("26.1", self.releases).latest, "v26.1.2")
+        self.assertFalse(common.evaluate_release("26.0", self.releases).current)
+        self.assertFalse(common.evaluate_release("27.0", self.releases).current)  # preview line ahead
+        self.assertIsNone(common.evaluate_release("26.1rc1", self.releases).current)
+        self.assertIsNone(common.evaluate_release(None, self.releases).current)
+        self.assertIsNone(common.evaluate_release("26.1", []).current)
+
+
+class VersionResponseTests(unittest.TestCase):
+    def test_http_404_is_a_failed_check(self):
+        with patch.object(api_requests, "fetch_json", return_value=common.FetchResult(False, status_code=404, error="HTTP 404")):
+            result = api_requests.fetch_version(None, "https://example.org", 5)
+        self.assertFalse(result.ok)
+        self.assertEqual(result.status_code, 404)
+
+    def test_missing_or_invalid_version_is_a_failed_check(self):
+        for data in ({"version_major": "undefined"}, {"version_major": "26.1", "version_minor": "undefined"},
+                     {"version_major": "26.1rc1"}, {}, None):
+            with self.subTest(data=data), patch.object(api_requests, "fetch_json", return_value=common.FetchResult(True, data=data)):
+                result = api_requests.fetch_version(None, "https://example.org", 5)
+                self.assertFalse(result.ok)
+                self.assertIsNone(result.data)
+
+    def test_valid_release_and_preview_versions_are_accepted(self):
+        for minor in ("2", "2.dev0", "rc1", None):
+            with self.subTest(minor=minor), patch.object(api_requests, "fetch_json", return_value=common.FetchResult(True, data={"version_major": "26.1", "version_minor": minor})):
+                self.assertTrue(api_requests.fetch_version(None, "https://example.org", 5).ok)
 
 
 class DesignationTests(unittest.TestCase):
@@ -191,7 +227,7 @@ class LimitServer(BaseHTTPRequestHandler):
             self.wfile.flush()
             time.sleep(3)  # silent: the per-read timeout fires while the body is being read
         elif self.path == "/api/version":
-            body = json.dumps({"version_major": "25.0", "version_minor": "x" * 500, "extra": {"a": 1}}).encode()
+            body = json.dumps({"version_major": "25.0", "version_minor": "1" * 500, "extra": {"a": 1}}).encode()
             self.send_response(200)
             self.end_headers()
             self.wfile.write(body)
@@ -295,6 +331,7 @@ class IpinfoKeyTests(unittest.TestCase):
 
 class FakeGalaxy(BaseHTTPRequestHandler):
     up = True
+    version_payload = None
 
     def do_GET(self):  # noqa: N802
         if not FakeGalaxy.up:
@@ -302,7 +339,7 @@ class FakeGalaxy(BaseHTTPRequestHandler):
             self.end_headers()
             return
         payloads = {
-            "/api/version": {"version_major": "25.0", "version_minor": "4.dev0"},
+            "/api/version": FakeGalaxy.version_payload if FakeGalaxy.version_payload is not None else {"version_major": "25.0", "version_minor": "4.dev0"},
             "/api/tools": [
                 {"model_class": "ToolSection", "elems": [{"name": "FastQC", "version": "0.73", "link": "/tool_runner?tool_id=fastqc", "description": "QC"}]},
                 {"model_class": "Tool", "name": "Upload File", "version": "1.1.7", "link": "/upload", "description": ""},
@@ -332,6 +369,7 @@ class EndToEndTests(unittest.TestCase):
 
     def setUp(self):
         FakeGalaxy.up = True
+        FakeGalaxy.version_payload = None
         self.tmp = Path(tempfile.mkdtemp())
         use = self.tmp / "content" / "use"
         for slug, group in [("fake-instance", "public-server"), ("fake-container", "container")]:
@@ -372,7 +410,7 @@ class EndToEndTests(unittest.TestCase):
         self.assertEqual(state["public"]["status"], "up")
         self.assertEqual(state["last_success"], "2026-12-14T02:00:00Z")
         self.assertTrue(state["last_request"]["ok"])
-        self.assertFalse(state["current_release"])  # 25.0 is 3 releases behind 26.1
+        self.assertFalse(state["current_release"])  # 25.0 does not match the stable 26.1 line
 
         # The container answers the fake API too, so it is treated as a Galaxy instance.
         self.assertTrue((self.tmp / "content" / "use" / "fake-container" / "status.yml").exists())
@@ -406,6 +444,29 @@ class EndToEndTests(unittest.TestCase):
             rows = list(csv.DictReader(handle))
         self.assertEqual(len(rows), 2)  # last night: 2 instances failed
         self.assertEqual(rows[0]["time_utc"], "2026-12-17T02:00:00Z")
+
+    def test_failed_version_retains_stored_version_but_reevaluates_release_line(self):
+        self.releases_file.write_text(json.dumps(RELEASES_PAYLOAD[:2]))  # stable 25.0 line
+        self.update()
+        instance = self.tmp / "content" / "use" / "fake-instance"
+        domains_before = (instance / "domains.yml").read_text()
+        self.assertTrue(yaml.safe_load((instance / "status.yml").read_text())["current_release"])
+
+        self.releases_file.write_text(json.dumps(RELEASES_PAYLOAD[:3]))  # stable 25.1 line
+        FakeGalaxy.version_payload = {"version_major": "undefined"}
+        self.update(now="2026-12-15T02:00:00Z")
+        self.assertEqual((instance / "domains.yml").read_text(), domains_before)
+        state = yaml.safe_load((instance / "status.yml").read_text())
+        self.assertFalse(state["last_request"]["ok"])
+        self.assertFalse(state["current_release"])
+
+    def test_github_release_outage_retains_previous_badge(self):
+        self.releases_file.write_text(json.dumps(RELEASES_PAYLOAD[:2]))
+        self.update()
+        self.releases_file.write_text("[]")
+        self.update(now="2026-12-15T02:00:00Z")
+        instance = self.tmp / "content" / "use" / "fake-instance"
+        self.assertTrue(yaml.safe_load((instance / "status.yml").read_text())["current_release"])
 
     def test_inactive_instances_are_skipped_by_default(self):
         (self.tmp / "content" / "usegalaxy" / "designations.csv").write_text("Operative,Tier,URL,Referenced_Directory\n0,2,127.0.0.1,\n")
