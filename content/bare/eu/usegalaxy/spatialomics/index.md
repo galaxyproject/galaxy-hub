@@ -112,6 +112,14 @@ Two workflows are currently available to process your samples using the MCMICRO 
 
 [MCMICRO Whole Slide Tissue Workflow](https://github.com/ohsu-comp-bio/cycIF-galaxy/blob/master/workflows/Galaxy-Workflow-MCMICRO_Tissue_v1.0.0.ga)
 
+# Tutorials 
+
+Lesson | Hands-on | Input dataset | Workflows
+--- | --- | --- | ---
+Spatial transcriptomics analysis of a primary dermal melanoma section from Xenium | [<i class="fa fa-laptop" aria-hidden="true"></i>](https://gxy.io/GTN:T00592){:target="_blank"} | [<i class="fa fa-files-o" aria-hidden="true"></i>](https://zenodo.org/record/22078050){:target="_blank"} | [<i class="fa fa-share-alt" aria-hidden="true"></i>](https://galaxyproject.github.io/training-material/topics/single-cell/tutorials/spatial-melanoma-SPICA/workflows/){:target="_blank"}
+Spatial transcriptomics analysis of the breast cancer tumour microenvironment with Visium | [<i class="fa fa-laptop" aria-hidden="true"></i>](https://gxy.io/GTN:T00601){:target="_blank"} | [<i class="fa fa-files-o" aria-hidden="true"></i>](https://zenodo.org/records/24084413){:target="_blank"} | [<i class="fa fa-share-alt" aria-hidden="true"></i>](https://galaxyproject.github.io/training-material/topics/single-cell/tutorials/spatial-breast-cancer-tme-SPICA/workflows/){:target="_blank"}
+End-to-End Tissue Microarray Image Analysis with Galaxy-ME | [<i class="fa fa-laptop" aria-hidden="true"></i>](https://gxy.io/GTN:T00334){:target="_blank"} | [<i class="fa fa-files-o" aria-hidden="true"></i>](https://zenodo.org/record/7622545){:target="_blank"} | [<i class="fa fa-share-alt" aria-hidden="true"></i>](https://training.galaxyproject.org/training-material/topics/imaging/tutorials/multiplex-tissue-imaging-TMA/workflows/){:target="_blank"}
+
 # Contributors
 
 - [Florian Wünnemann](https://github.com/FloWuenne)
