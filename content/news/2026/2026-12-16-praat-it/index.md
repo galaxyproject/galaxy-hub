@@ -1,6 +1,6 @@
 ---
 title: 'From the Galaxy Tool Development workshop to My First Interactive Tool: Bringing Praat to Galaxy'
-date: '2026-12-15'
+date: '2026-12-16'
 tease: "Everyone can contribute to Galaxy! Get inspired like I did:  with help from the Galaxy community. I managed to integrate the well-known speech analysis software Praat into Galaxy and learned a lot about containerisation, git, and Galaxy Interactive Tools along the way."
 hide_tease: false
 subsites: [global, eu, freiburg]
@@ -79,7 +79,10 @@ The new Praat Interactive Tool provides a desktop environment that runs directly
 There is no need to install Praat or configure a local working environment: simply launch the tool from Galaxy and start working. It is not only neater to do all your research in one place, but it also lowers the barrier for researchers who might not always be allowed to install tools by themselves.
 You can provide audio recordings in WAV format and annotation files in TextGrid format. These files are made available inside the interactive environment, where you can open and work with them in Praat. When you finish, you can export your TextGrid annotations back to Galaxy. 
 Input files are copied into the working environment, so your original datasets remain unchanged.
-This makes it possible to combine Praat's interactive analysis capabilities with Galaxy's data management and reproducibility features and easily share each step of your analysis, if needed.
+This makes it possible to combine Praat's interactive analysis capabilities with Galaxy's data management and reproducibility features and easily share each step of your analysis, if needed. Below is a screenshot
+of Praat running inside Galaxy (EU).
+
+![Praat in Galaxy screeshot](./praat-screenshot.png)
 
 Whether you are refining forced alignments, examining acoustic properties, or creating TextGrid annotations, 
 you can now do this work directly within Galaxy – without installing Praat on your own computer. 
