@@ -1,7 +1,7 @@
 ---
 title: 'From the Galaxy Tool Development Workshop to My First Interactive Tool: Bringing Praat to Galaxy'
 date: '2026-12-16'
-tease: "Everyone can contribute to Galaxy! Get inspired, just as I did! With the help from the Galaxy community, I managed to integrate the well-known speech analysis software Praat into Galaxy and learned a lot about containerisation, Git, and Galaxy Interactive Tools along the way."
+tease: "Everyone can contribute to Galaxy! Get inspired, just as I did! With the help of the Galaxy community, I managed to integrate the well-known speech analysis software Praat into Galaxy and learned a lot about containerisation, Git, and Galaxy Interactive Tools along the way."
 hide_tease: false
 subsites: [global, eu, freiburg]
 tags: [tools, humanities, phonetics]
@@ -19,7 +19,7 @@ contributions:
 ## Helping Galaxy Community Members Grow
 
 This blog post continues our story about the foundation of Galaxy's most recent
-[Special Interest Groups](https://galaxyproject.org/community/sig): the Social Sciences and Digital Humanities Community. 
+[Special Interest Groups](https://galaxyproject.org/community/sig): the Digital Humanities and Social Sciences Community. 
 Go back to our [previous blog post](https://galaxyproject.org/news/2026-12-03-mfa-new-fave) to read how 
 [Jessica Wallace](https://github.com/wallajess), one of our earliest community members, 
 helped lay the groundwork with her vision of bringing phonetic research workflows into Galaxy.
@@ -35,7 +35,7 @@ Everything started with the Galaxy Tool Development Workshop in October 2026 hel
 However, as I learned in the workshop, contributing an IT to Galaxy is not a trivial task, as it not only requires a good understanding of Galaxy but also containerisation. Thus, I took advantage of the workshop's "bring your own tool hackathon session" to convince one of the workshop helpers, [Ivo Leist](https://galaxyproject.org/hall-of-fame/ivoleist), of the idea. As a contributor to [Galaxy's Social Science & digital Humanities community](https://galaxyproject.eu/community/social-science-digital-humanities/) affiliated with the [AI4Social+](https://cordis.europa.eu/project/id/101292886) project and former hackathon junkie, always open for new challenges, he was immediately on board.
 
 Thus, the following weeks were filled with ad hoc online meetings and intensive debugging sessions.
-These sessions taught Ivo and me a lot about containerisation, Git, and Galaxy ITs and now we 
+These sessions taught Ivo and me a lot about containerisation, Git, and Galaxy ITs. Now we 
 are very happy to present the first version of the Praat Galaxy Interactive Tool.
 
 ## What is Praat and why is it important for phonetic research?
