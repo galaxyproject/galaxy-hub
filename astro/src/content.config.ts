@@ -131,6 +131,11 @@ const platforms = defineCollection({
     citations: z.array(z.string()).optional().nullable(),
     pub_libraries: z.array(z.string()).optional().nullable(),
     sponsors: z.array(z.string()).optional().nullable(),
+    // Public facts from the instance's UseGalaxy JOIN issue, shown in "Server details" (BRD-041)
+    join_issue: z.string().url().optional().nullable(),
+    access_policy: z.string().optional().nullable(),
+    compliance: arrayOrString,
+    status_page: z.string().url().optional().nullable(),
   }),
 });
 
