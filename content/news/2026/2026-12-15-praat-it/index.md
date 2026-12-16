@@ -9,7 +9,7 @@ contributions:
   authorship:
     - wallajess
     - IvoLeist
-    - sch-da
+    - Sch-Da
   funding:
     - ai4social
     - eu
@@ -50,15 +50,20 @@ Wouldn't it be much better if you could use Praat directly within Galaxy alongsi
 
 ## Connecting Praat with other speech tools in Galaxy
 
-One of the main advantages of having Praat available in Galaxy is that it can be combined with existing tools for speech processing and analysis.
-For example, researchers can use [Montreal Forced Aligner (MFA)](link to galaxy tool / blog post ?) to generate automatic word- 
-and phone-level alignments. 
+One of the main advantages of having Praat available in Galaxy is that it can be combined with existing tools for speech processing and analysis.The phonetic research workflow outlined in our previous blog post can now be carried out entirely within Galaxy:
 
-The resulting TextGrid files can then be opened in Praat for manual inspection, correction, and further phonetic annotation. 
-These files can then be further processed in [new-FAVE](link to galaxy tool / blog post ?), bringing interactive acoustic analysis 
-and annotation into a broader collection of speech research resources. Together, these tools support a workflow that connects 
-automated processing with detailed human analysis. Rather than moving files between separate applications and environments, 
-researchers can keep their data, annotations, and analysis results organized within Galaxy.
+1. Montreal Forced Aligner (MFA): Generate automatic word- and 
+phone-level alignments from audio recordings and their corresponding transcriptions.
+
+2. Praat: Manually inspect and correct the resulting TextGrid files and perform further phonetic annotation.
+
+3. new-fave: Extract vowel formant measurements using the corrected TextGrid files and their corresponding audio recordings.
+
+
+
+Together, these tools support a workflow that connects automated processing with detailed human analysis. Rather than moving files between separate applications and environments, researchers can keep their data, annotations, and analysis results organised within Galaxy.
+
+If you would like to explore this workflow yourself, you can follow our [Phonetic Research Tutorial (MFA, Praat, new-fave)](https://gxy.io/GTN:T00585) in the Galaxy Training Network.
 
 ## From speech recordings to phonetic annotations directly in your browser: Praat in Galaxy
 
