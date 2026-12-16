@@ -2,12 +2,12 @@
 title: "How server status icons work"
 tease: "The rules, data sources and refresh rates behind the status icons on the Use Galaxy page."
 draft: true
-methodology_version: "0.4-draft"
+methodology_version: "0.5-draft"
 ---
 
 <div class="alert alert-warning" role="alert">
 
-**Draft for review (version 0.4-draft, December 2026).** These rules still need to be agreed with the UseGalaxy admins under the UseGalaxy charter before the icons launch. Changes to this page are recorded in its [page history](https://github.com/galaxyproject/galaxy-hub/commits/main/content/usegalaxy/status-methodology/index.md).
+**Draft for review (version 0.5-draft, December 2026).** These rules still need to be agreed with the UseGalaxy admins under the UseGalaxy charter before the icons launch. Changes to this page are recorded in its [page history](https://github.com/galaxyproject/galaxy-hub/commits/main/content/usegalaxy/status-methodology/index.md).
 
 </div>
 
@@ -79,7 +79,7 @@ The tier comes from `designations.csv`. Tier 1 servers are the UseGalaxy servers
 
 ## Operative
 
-Servers marked `Operative = 0` in `designations.csv` are hidden from the Use page list and map by default. Turn off **Active servers only** to include them. They are always included in the [full data download](/use/instances.csv). Servers that are not in `designations.csv` count as operative.
+The Use page directory shows every listed server by default, including servers marked `Operative = 0` in `designations.csv`. Turn on **Active servers only** to limit the list to active servers. The map shows only operative servers. The [full data download](/use/instances.csv) always includes every listing. Servers that are not in `designations.csv` count as operative.
 
 ## Tool and genome counts
 
@@ -105,6 +105,7 @@ Neither file contains names, GitHub handles or email addresses of server staff.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.5-draft | December 2026 | The directory now shows all listed servers by default; the Active servers only filter starts off. The map remains limited to operative servers. |
 | 0.4-draft | December 2026 | Current release now means the same release line as the newest published stable GitHub tag. Invalid or failed version checks retain the last valid version; a failed check still uses that version when recalculating the mark. Updated the Active servers filter wording. |
 | 0.3-draft | December 2026 | Removed "Data as of" from cards while retaining it on detail pages. Clarified that card status tooltips report the last check time. |
 | 0.2-draft | December 2026 | Card icons are grouped in one badge bar in the card footer, with tooltips that give the full time stamp in UTC. Added the "Current release only" filter. |
