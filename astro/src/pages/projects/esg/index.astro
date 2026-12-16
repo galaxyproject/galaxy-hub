@@ -9,7 +9,6 @@ import ProjectPageTop from '../../../components/projects/ProjectPageTop.astro';
 import ProjectEndedNotice from '../../../components/projects/ProjectEndedNotice.astro';
 import ProjectFactsBox from '../../../components/projects/ProjectFactsBox.astro';
 import ProjectFunding from '../../../components/projects/ProjectFunding.astro';
-import TableOfContents from '../../../components/layout/TableOfContents.astro';
 import ProjectRows from '../../../components/projects/ProjectRows.astro';
 import ProjectColumns from '../../../components/projects/ProjectColumns.astro';
 import ProjectSection from '../../../components/projects/ProjectSection.astro';
@@ -27,11 +26,11 @@ const hasFunding = Boolean(await getInsert(fundingSlug));
 const impact = await getInsert('projects/esg/section_1');
 const Impact = impact ? (await render(impact)).Content : null;
 
-// Load ESG data from datasets collection (content/projects/esg/*.yml, keyed by file name)
-const objectives = (await getEntry('datasets', 'objectives'))?.data;
-const expectedResults = (await getEntry('datasets', 'expected_results'))?.data;
+// ESG data from content/projects/esg/esg-*.yml: datasets are keyed by file name across content/, hence the prefix
+const objectives = (await getEntry('datasets', 'esg-objectives'))?.data;
+const expectedResults = (await getEntry('datasets', 'esg-expected-results'))?.data;
 const partners = project.partners as { partners?: any[] } | undefined;
-const externalLinks = (await getEntry('datasets', 'external_links'))?.data;
+const externalLinks = (await getEntry('datasets', 'esg-external-links'))?.data;
 
 const esgNews = await getProjectNews(project.source);
 const latestNews = esgNews.slice(0, 6);
@@ -68,7 +67,7 @@ const headings = [
       counts={{ [newsHref]: esgNews.length }}
     />
 
-    <ProjectColumns>
+    <ProjectColumns headings={headings}>
       <Fragment slot="lead">
         <ProjectEndedNotice
           name={project.name}
@@ -90,7 +89,6 @@ const headings = [
           facts={project.facts}
           partnerCount={project.partnerCount}
         />
-        <TableOfContents headings={headings} />
       </Fragment>
 
       <div class="prose prose-galaxy max-w-none">

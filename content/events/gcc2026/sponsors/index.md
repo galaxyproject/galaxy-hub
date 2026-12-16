@@ -21,31 +21,24 @@ The **Galaxy Community Conference (GCC)** is the flagship event for one of the m
 <hr/>
 
 ## Bronze sponsors
-<a href="https://galaxyworks.io/" target="_blank">
-  <img src="/images/logos/galaxyworks-logo.png" alt="GalaxyWorks" style="max-width: 25%;" />
-</a>
+
+<img src="/images/logos/galaxyworks-logo.png" alt="GalaxyWorks" style="max-width: 25%;" />
 
 <hr/>
 
-<a href="https://www.ifb-elixir.fr/en/" target="_blank">
-  <img src="https://www.ifb-elixir.fr/wp-content/uploads/2025/08/logo-ifb.svg" alt="IFB" style="max-width: 25%;" />
-</a>
+<img src="https://www.ifb-elixir.fr/wp-content/uploads/2025/08/logo-ifb.svg" alt="IFB" style="max-width: 25%;" />
 
 <hr/>
-<a href="https://www.denbi.de/" target="_blank">
-  <img src="/images/logos/deNBILogo.png" alt="de.NBI" style="max-width: 25%;" />
-</a>
+
+<img src="/images/logos/deNBILogo.png" alt="de.NBI" style="max-width: 25%;" />
 
 <hr/>
-<a href="https://www.limagrain.com/en" target="_blank">
-  <img src="/images/logos/limagrain-logo-text.png" alt="Limagrain" style="max-width: 25%;" />
-</a>
+
+<img src="/images/logos/limagrain-logo-text.png" alt="Limagrain" style="max-width: 25%;" />
 
 ## Friends of GCC
 
-<a href="https://www.sfbi.fr/" target="_blank">
-  <img src="/images/logos/SFBI-logo.png" alt="SFBI" style="max-width: 25%;" />
-</a>
+<img src="/images/logos/SFBI-logo.png" alt="SFBI" style="max-width: 25%;" />
 
 <hr/>
 
@@ -57,9 +50,6 @@ We make a strong effort to seamlessly integrate sponsors and their events into
 the broader GCC program, as well as promote participant engagement. Furthermore,
 sponsor talks are generally scheduled immediately preceding or following a
 keynote talk to maximize their attendance.
-
-
-<a href="https://drive.google.com/file/d/18rey6WCVtcutnnBbYLEUQVrdLohfup-3/view?usp=sharing" class="inline-flex items-center justify-center rounded px-8 py-2 text-sm font-semibold text-white bg-galaxy-primary hover:bg-galaxy-dark no-underline hover:no-underline">Download sponsorship prospectus</a>
 
 ## Benefits of GCC sponsorship
 

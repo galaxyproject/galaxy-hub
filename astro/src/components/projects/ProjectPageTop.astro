@@ -4,7 +4,7 @@
  * and the section tabs. Section pages (News, Past events) pass `title` and get a compact header
  * instead of the band: the page title with the status badge after it (the breadcrumb links the project). Tabs are links with
  * aria-current, not ARIA tabs: each one is its own page. The tab links come from siteContext.ts,
- * the same list the sidebar's project group shows.
+ * the same list the sidebar's project group shows; "Events" turns into "Past events" once the project ends.
  */
 import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
 import Icon from '@/components/mdx/Icon.astro';
@@ -31,7 +31,7 @@ const ended = status === 'ended';
 const badge = statusBadgeLabel(facts, now);
 const eyebrow = ['Project', ...facts.labels].join(' · ');
 const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
-const tabs = projectLinks(projectId);
+const tabs = projectLinks(projectId, { ended });
 const projectHref = tabs[0]?.href;
 const currentLabel = tabs.find((tab) => tab.href === path)?.label ?? title;
 const crumbs = [
@@ -181,8 +181,11 @@ const crumbs = [
 
   .project-band__logo {
     flex: none;
-    width: 240px;
+    width: auto;
     height: auto;
+    max-width: 240px;
+    max-height: 96px;
+    border-radius: 4px;
     opacity: 0.95;
   }
 
@@ -253,6 +256,12 @@ const crumbs = [
   .project-tabs a:hover {
     color: var(--color-galaxy-primary);
     background: var(--color-chicago-50);
+  }
+
+  /* The scrolling strip clips anything outside the link, so the ring sits inside it */
+  .project-tabs a:focus-visible {
+    outline-offset: -2px;
+    box-shadow: none;
   }
 
   .project-tabs a[aria-current='page'] {

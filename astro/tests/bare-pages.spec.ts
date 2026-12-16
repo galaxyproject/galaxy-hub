@@ -18,6 +18,11 @@ test.describe('Bare Pages', () => {
       // [subsite] page templates are expanded into one concrete route per subsite
       await expect(page.locator('a[href="/bare/eu/did-you-know/"]')).toBeVisible();
 
+      // Embeddable ESG4Stars parts are static routes under src/pages/bare/projects
+      for (const part of ['head', 'pillars', 'architecture', 'partners', 'latest/news', 'latest/events']) {
+        await expect(page.locator(`a[href="/bare/projects/esg4stars/${part}/"]`)).toBeVisible();
+      }
+
       const hrefs = await sitemapLinks.evaluateAll((links) => links.map((link) => link.getAttribute('href') || ''));
       expect(hrefs.length).toBeGreaterThan(5);
       expect(new Set(hrefs).size).toBe(hrefs.length);
@@ -204,6 +209,28 @@ test.describe('Bare Pages', () => {
       // Latest news/events feeds render inline, one card each
       const feedCards = page.locator('.latest-feeds .home-card');
       await expect(feedCards).toHaveCount(2);
+    });
+
+    test('/bare/it/usegalaxy/main/ keeps the links of the inlined elixir-it site footer', async ({ page }) => {
+      const response = await page.goto('/bare/it/usegalaxy/main/');
+      expect(response?.status()).toBe(200);
+
+      const footer = page.locator('footer [data-name="/elixir-it/site-footer"]');
+      await expect(footer.getByRole('link', { name: 'UseGalaxy-it' })).toHaveAttribute(
+        'href',
+        'https://github.com/usegalaxy-it/'
+      );
+      await expect(footer.getByRole('link', { name: 'Laniakea' })).toHaveAttribute(
+        'href',
+        'https://github.com/Laniakea-elixir-it'
+      );
+      await expect(footer.getByRole('link', { name: 'UseGalaxy.eu feed' })).toHaveAttribute('href', '/eu/feed.atom');
+
+      for (const name of ['UseGalaxy-it', 'Laniakea', 'UseGalaxy.eu feed']) {
+        const item = footer.getByRole('link', { name }).locator('xpath=..');
+        await expect(item.locator('svg')).toHaveCount(1);
+        await expect(item.locator('svg')).toHaveAttribute('width', '16');
+      }
     });
 
     // Every bare page that carries the feeds used to pull them from

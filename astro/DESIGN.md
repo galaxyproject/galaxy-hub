@@ -64,7 +64,8 @@ New page code uses **role tokens**: they name what a colour is for, carry a ligh
 | Sunken: inline code, counts | `bg-surface-sunken` | `#f5f5f6` chicago-50 | `#22262f` | meta on sunken 6.51 / 6.36 |
 | Lines | `border-line`, `-line-brand`, `-line-strong` | chicago-100; primary at 16% / 34% | `#2a2e38`; `#8cbbe9` at 16% / 38% | decorative |
 | Input border | `border-line-input` | `#878789` | `#737a8c` | 3.59 / 4.29 (3:1 for controls) |
-| Focus | `outline-focus`, `outline-focus-on-chrome` | `#25537b`; gold on chrome | `#8cbbe9`; gold | 8.07 / 9.12 |
+| Focus: outer outline | `outline-focus` | `#2c3143` galaxy-dark; `#ffffff` inside `focus-scope-dark` | `#ffffff` | 11.63 to 12.90 on the light surfaces; 12.90 white on `#2c3143` and 13.49 to 18.42 on the dark surfaces |
+| Focus: inner ring | `--color-focus-inner` (box-shadow colour) | `#ffffff`; `#2c3143` chrome inside `focus-scope-dark` | `#1c2030` chrome | the white ring is 12.90 against the galaxy-dark outline; the dark ring against a gold fill is 9.20, against a white fill 12.90 |
 | Brand fill | `bg-brand`, `text-on-brand` | `#25537b`, white | `#2b5f8e`, white | 8.07 / 6.71 |
 | Selected: pressed chip, current item | `bg-selected`, `text-on-selected` | `#25537b`, white | `#8cbbe9`, `#10131a` | 8.07 / 9.20 |
 | Gold accent: CTAs, active marks | `bg-accent-gold`, `bg-accent-gold-hover`, `text-on-accent-gold` | `#ffd700`, hover `#d19e00`, galaxy-dark text | `#ffd700`, hover `#ffe24d` | 9.20 both |
@@ -76,8 +77,12 @@ Rules:
 
 - Brand aliases (`galaxy-*`, `light-bg`, hex) appear only inside role definitions and brand moments (hero gradients, the gold bar). Existing page code moves to roles as it is touched.
 - Gold is never text on a light surface (1.40:1 on white). Links hover to `link-hover` with a gold underline.
+- Focus is one global rule, `:focus-visible` in `global.css` (`@layer base`; written plain, not `:where()`, so it beats the Tailwind preflight `:-moz-focusring` rule in Firefox by source order): a `2px` solid outline in `--color-focus` at a `2px` offset plus a `2px` inner ring in `--color-focus-inner` (a `box-shadow` that fills the offset gap). Light theme: galaxy-dark outline, white ring. Dark theme: white outline, `chrome` ring. Components add no focus classes of their own; the ui primitives carry no `ring-*` or `outline-none` (`SelectItem` keeps `outline-hidden`: its highlight is the indicator, and it drops the inner ring with `focus-visible:[box-shadow:none]`). On the light surfaces the dark outline clears 3:1: 12.90:1 on white, 11.63 on `light-bg`, 12.21 on `surface-2`. On a dark surface it does not: the outline has the colour of the band, so only the white inner ring shows, hugging the control, and the focus reads as missing. Dark surfaces therefore carry the `focus-scope-dark` utility (`global.css`), which swaps the pair for everything inside the container: `--color-focus` becomes white and `--color-focus-inner` becomes `--gx-chrome`. The outline is the one that clears the band (white on `#2c3143` is 12.90:1, on `chrome-field` `#3c435c` 9.77, on the `#25537b` end of a gradient 8.07), and the chrome gap ring rims the control (against a gold fill 9.20:1, against a white fill 12.90:1, so it reads on gold and light-filled controls and on transparent ones). It is set on the sidebar, mobile header and menu sheet, the site footer, `PageHeader` and the hall-of-fame header, the home page (masthead, `homepage-v2`, footer), the welcome page hero, the dark heroes of `AgenticStack`, `AgentShells` and `OrbitHero`, the Cofest presenter header in both views and its body in the dark view (the light view keeps a dark blue header but a light body, so its footer keeps the global pair), and on the code copy button (a dark control on a dark code block). Put it on a new dark container; never on a container that holds a white card with its own controls (the `AgentsLanding` hero keeps the light pair for the buttons on its white path cards). Chrome is dark in both themes (`#2c3143` light, `#1c2030` dark), so in the dark theme the scope gives the same pair as the theme itself: white outline, chrome ring. In the dark theme the white outline is 13.49 to 18.42:1 on every dark surface. The shadow is dropped in forced-colors mode; the outline stays.
+- Deliberate exceptions to the focus rule: inset outlines where an ancestor clips (`-outline-offset-2` and `box-shadow: none`; an inset outline has no gap ring, so its colour must clear 3:1 on its own surface: `ContextSwitcher` menu items are white on the dark menu, 12.90 and 9.77 on the focused row; the agentic-stack panes are galaxy-dark on the light pane, 12.37, and white on the dark agent pane, 17.36; the `AgentShells` replay region is white on the terminal and IDE windows and galaxy-dark on the desktop window (12.37), and its tabs are white on the dark tab strip; the agent-band `details` summary is galaxy-dark on the white box, 12.90, since the box clips sideways overflow; the post creator tab panels take the global outline colour on the light card, and its tab triggers use `outline-focus` inset; the project tabs in `ProjectPageTop` are galaxy-dark on the white page, 12.90, since the strip scrolls sideways and clips a ring; the prev and next controls of the `EsgInteractivePoster` carousel are galaxy-dark on the control's black tint over the gold box (`#c19b28` at rest, `#a98823` on hover), 4.91 at rest and 3.83 on hover, since its rounded `overflow: hidden` box clips a ring at the edges), card-level rings where a stretched link or a field carries the focus (`PlatformDirectory` cards, projects index cards, `NewsList` tiles, whose `overflow-hidden` would clip a ring on the link: the global outline and `--color-focus-inner` shadow on the card, none on the link; the post creator tag and ID pickers and its Markdown editor draw the same pair on their bordered box through `has-[...:focus-visible]`, so a toolbar button inside the editor does not ring the whole box), `#main-content` (a programmatic focus target: no ring), and the post creator (admin tool, keeps its `focusRing` helper). A `shadow-*` utility rewrites `box-shadow`, so the rule also sets `--tw-ring-shadow`; use `focus-visible:[box-shadow:none]` (not `shadow-none`) to drop the inner ring. Light-filled control on a dark surface (a white button on `bg-galaxy-dark`, such as Donate on the UseGalaxy welcome page): the global pair fails twice, since the white ring merges into the white fill and the dark outline disappears on the dark surface. Inside a `focus-scope-dark` container the swapped pair already covers it. For a lone control on a dark block that is not a scope container, add the `focus-on-dark` utility (`global.css`) to the control, which sets the same pair in both themes with fixed tones: a white outline (12.90:1 on `#2c3143`) and a galaxy-dark inner ring against the fill (12.90:1 on white). Transparent controls and the gold CTAs on dark bands (the agent heroes, the home page) take the scope pair: the unscoped global ring left them with a band-coloured outline and only the white inner ring touching the control.
+- A focusable element with its own `box-shadow` outside the utilities layer loses the inner ring, because unlayered CSS beats `@layer base` and the Bootstrap-compat `.shadow` and `.shadow-sm` are `!important`. Two fixes: on a focusable use `shadow-[var(--gx-elev-sm)]` instead of `shadow-sm` (the arbitrary value is a normal Tailwind utility, so the ring survives), and for a scoped or content rule add a `:focus-visible` rule that lists `0 0 0 2px var(--color-focus-inner)` together with the element's own shadow (`a.gx-tile--link`, `.agl-tile`, `.mcard`, the active `HarnessGuides` tab, the `NewsList` tile card). A shadow that only appears on `:hover` is left alone: it replaces the inner ring only while the pointer also rests on the focused element, and the outline stays.
 - Meta text is `text-fg-meta`, never an opacity-faded grey (`text-galaxy-grey/70` is about 3.45:1 and fails AA).
 - `text-fg-letter` is for large text only (>=24px, or 18.66px bold), where AA needs 3:1; its 4.20:1 fails AA at body sizes.
+- The sidebar still uses brand aliases on `galaxy-dark` (`#2c3143`), not the chrome roles: nav and sub-links `chicago-300` (5.89:1), the archive notice `chicago-200` on `medium-bg` (6.34:1) and its dismiss icon `chicago-300` (4.46:1). `chicago-400` (3.60:1 there) is for icons only, never text. `axe.spec.ts` and `sidebar-context.spec.ts` enforce `color-contrast` on the sidebar and mobile menu.
 - The gold role is `--color-accent-gold` (`bg-accent-gold`, `text-on-accent-gold`), not `accent`: `accent` is the shadcn near-white below, and `@galaxyproject/brand-tokens` also defines a gold `--color-accent` that the shadcn mapping overrides.
 - Role names avoid the shadcn names (`background`, `foreground`, `primary`, `muted`, `accent`, `border`, `input`, `ring`, `sidebar-*`, ...) and never reuse galaxy-ui primitive names such as `--color-blue-600`, which would collide with Tailwind's own `blue` scale.
 - Primitives (Button, Badge, Input) may consume **role** tokens, never brand aliases. That is the single-palette direction below, without a parallel branded button.
@@ -150,7 +155,7 @@ The scale follows prototype A of the redesign. galaxy-ui's `GHeading` sizes (`h-
 
 ### Icons
 
-Use **Lucide icons** (via `lucide-vue-next` and the Lucide SVG set) for all UI chrome -- navigation, controls, inline icons in buttons. The content preprocessor automatically converts legacy FontAwesome references in Markdown/MDX to inline Lucide SVGs, so don't introduce new FontAwesome usage.
+Use **Lucide icons** (`@lucide/vue` in Vue components, `components/mdx/Icon.astro` in Astro) for all UI chrome -- navigation, controls, inline icons in buttons. The content preprocessor automatically converts legacy FontAwesome references in Markdown/MDX to inline Lucide SVGs, so don't introduce new FontAwesome usage.
 
 ### Prose Styling
 
@@ -271,6 +276,14 @@ Variants and elements:
 - `gx-tile--feature` -- galaxy-primary left border for emphasized tiles.
 - `gx-tile__media` (160px cover image), `gx-tile__title`, `gx-tile__body` (richer markdown bodies -- separate inner content with blank lines so Markdown renders), `gx-tile__teaser` (short plain text), `gx-tile__credit` (small chicago-500 caption, e.g. photo credits), `gx-tile__more` (link affordance).
 
+### Link Tile
+
+`LinkTile` (`components/use/`) builds the bottom of `/use/`. It is an `<li>` item: the page owns the `<ul>`. The four main server boxes at the top of the page stay as written in `use/index.astro`: gradient boxes with a generic icon and no logos, so the four look alike. Their grid is four columns only from `xl` (1280px): with the sidebar open, `lg` leaves the boxes too narrow for the "Start analyzing" link. Logos can be considered once every instance has one.
+
+- `LinkTile`: one link into another page, the whole tile is the `<a>`: 40px icon square (`surface-tint`), title (`text-h4`), description (`text-meta text-fg-2`) and an arrow; an external link adds an icon and sr-only "(opens in a new tab)". Place tiles in `grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))]`.
+- Compat collisions: `bootstrap-compat.css` defines these plain classes globally, outside `.bs-compat` too, and the legacy values win over Tailwind's: `p-0..5`, `m-0..5`, `mt-0..5`, `mb-0..5`, `ml-`/`mr-`/`mx-` (0..5, `auto`), `.border` (and `border-0`), `.rounded`, `.shadow` and `.shadow-sm`. In this component use arbitrary values (`p-[1.25rem]`, `mt-[1rem]`, `shadow-[var(--gx-elev-sm)]`) and `border-1`; variant forms (`hover:shadow-sm`) are not affected.
+- Colours are role tokens only; focus is the global ring (Rules, §2). Descriptions are plain text, since the tile is a link and links cannot nest.
+
 ### Callout / Note
 
 Brand-tinted note box for asides and "good to know" content. Replaces Bootstrap `alert-*`. Intentionally blue (not gold), so gold stays reserved for high-impact moments.
@@ -282,6 +295,94 @@ Brand-tinted note box for asides and "good to know" content. Replaces Bootstrap 
 ```
 
 `.callout`: `bg-bay-of-many-100`, `border-l-4 border-l-galaxy-primary`, rounded right corners, galaxy-dark text.
+
+### Date Badge
+
+A highlighted date: a coloured label joined to the date, in a bordered pill. Used for "Save the date" in a conference hero and for a sub-event's dates (e.g. CoFest). Add an optional subtitle under the date:
+
+```html
+<div class="gx-date-badge">
+  <span class="gx-date-badge__label">CoFest</span>
+  <span class="gx-date-badge__value">
+    June&nbsp;30 – July&nbsp;1, 2027
+    <span class="gx-date-badge__sub">Wednesday – Thursday, right after the conference</span>
+  </span>
+</div>
+```
+
+`gx-date-badge` sits inline; centre it with a wrapping flex container. When there isn't room for both halves side by side, the label wraps above the date. Use `&nbsp;` inside a date (`June&nbsp;30`) so it only breaks between parts.
+
+### Key Dates Table
+
+Dated milestones (openings, deadlines, results) as a plain Markdown table. `gx-dates` expects three columns, **Date | status icon | What**; wrap the table in it (blank lines around it so Markdown renders):
+
+```html
+<div class="gx-dates">
+
+| Date | | What |
+| --- | --- | --- |
+| November 15, 2026 | 🟢 | 🎓 Applications open |
+| March 15, 2027 | 🔴 | 🎓 Applications close |
+| March 25, 2027 | 🏆 | 🎓 Awards announced |
+
+</div>
+```
+
+`gx-dates` centres the second (status icon) column and shrinks it to its content; keep that column to icons only. Icons used on the conference pages: 🟢 opens, 🔴 deadline, 🏆 results, 🎉 conference week. Markdown column alignment (`:---:`, `---:`) works on every page, independently of `gx-dates`.
+
+### Event Schedule
+
+A day-by-day programme: one `##` heading per day, each followed by a plain
+Markdown table wrapped in `gx-schedule`. Columns are **Time | Event**, with an
+optional third **Location** column:
+
+```html
+<div class="gx-schedule">
+
+| Time | Event |
+| --- | --- |
+| 9:00–10:00 | Keynote |
+| 10:00–10:20 | *Break* |
+
+</div>
+```
+
+- The time column has a fixed width, so every day's table lines up. The header
+  row is collapsed but kept for screen readers.
+- An Event cell holding only italic text (`*Break*`, `*Lunch*`) marks a
+  logistics row, which gets a muted fill so the sessions stand out.
+- Below 640px, a Location column moves under its event rather than adding a
+  third column.
+
+Jump links to the days go in `<nav class="gx-timeline not-prose">`: a
+bordered timeline, read left to right, with one phase per part of the event.
+Each phase has a coloured label strip and links to its days; `--days` sets its
+width in proportion to its number of days.
+
+```html
+<nav class="gx-timeline not-prose" aria-label="Schedule days">
+  <div class="gx-timeline__track">
+    <div class="gx-timeline__phase gx-timeline__phase--gold" style="--days: 1">
+      <span class="gx-timeline__label">Training</span>
+      <div class="gx-timeline__dates">
+        <a href="#saturday-june-26">Sat 26</a>
+      </div>
+    </div>
+    <div class="gx-timeline__phase" style="--days: 3">
+      <span class="gx-timeline__label">Conference</span>
+      <div class="gx-timeline__dates">
+        <a href="#sunday-june-27">Sun 27</a>
+        <a href="#monday-june-28">Mon 28</a>
+        <a href="#tuesday-june-29">Tue 29</a>
+      </div>
+    </div>
+  </div>
+</nav>
+```
+
+- Phase label colours: galaxy-primary by default, `gx-timeline__phase--gold`
+  or `--dark` for the others.
+- Below 480px the phases stack, each with its label above its days.
 
 ### Profile Row
 
@@ -382,6 +483,7 @@ These use the OKLch semantic tokens, which read as neutral on Galaxy backgrounds
 Listing pages (news, events, citations, platforms, search) filter in place and keep the filter state in the URL, so a filtered view can be shared, bookmarked and restored with back/forward.
 
 - **Component**: `FilterBar` (`@/components/filters/FilterBar.vue`) composes `YearFilter` (year chips plus an "Older years" select), a labelled text search (`ui/input`), an optional tag/type select (`ui/select`), a "Clear filters" button (`ui/button`, shown only while a filter is active) and the result count. The list component owns the state and passes it in with `v-model:q`, `v-model:year` and `v-model:tag`; the bar stays presentational. Adopted by news, citations and events. Citations add the opt-in "Unknown year" chip through `unknownYearCount` and keep their list as server HTML, which the bar's island filters in place. Events add status chips through `statusOptions`, `:status` and `@update:status`: upcoming or past, "All events" by default; the archive has none. The platform directory (`/use/`) and Hub Search keep their own controls (tool/genome suggestions, several selects) and sync them through `@/utils/urlFilters`.
+- **Platform directory** (`PlatformDirectory.vue`): a tinted panel (`bg-surface-2`) with the search and "Clear filters" on one row (the suggestion list spans the panel and would cover a button below it), then Type, Location and Platform as native selects whose options carry counts ("Germany (32)"; Location shows country names from the ISO code through `utils/countryName.ts`). The top "Clear filters" hides while the empty state shows its own. The card grid is two columns from `md` and three from `xl` (a logo plate leaves too little title room in three columns on a 1024px window). Cards are `ul > li` with the title as an `h3` link stretched over the card, a 3px gold bar on the left edge (as on the project cards, `scaleY` on hover and focus) and a logo only when the site image path contains `logo` (such as `/images/logos/...`; 96x40 on a `#f3f4f6` plate, `object-contain`); other images are figures, so those cards show two-letter initials. Summary links keep only their text.
 - **Year chips**: the first chip is "All years" (no year filter, newest first), then the five most recent years with counts, then older years in the select. Chips are `<button aria-pressed>` inside `role="group"` with an `aria-label`, `rounded-md` like other controls, at least 32px tall.
 - **URL sync**: use `@/utils/urlFilters` (`readParams`, `writeParams`, `onPopState`), never `history.replaceState` by hand. It keeps `history.state` (Astro's ClientRouter stores its navigation index there) and the hash, drops empty and default values and writes params in a stable order; `onPopState` only calls back while the URL is still on the page that subscribed. Read params in `onMounted`, not during setup: the server render has no query string and hydration must match it.
 - **Param names**: `q` (text), `year`, `tag`, `region`, `type`, `status`, `sort`, `view`. Write them in that order. Pagination ("Load more") stays out of the URL. Keep accepting legacy names and values a page already supports (for example the singular `platform_group` slugs).
@@ -391,8 +493,8 @@ Accessibility (WCAG 2.1 AA):
 
 - Every control has a visible `<label>` (or `aria-labelledby`); the chip group and the bar have an `aria-label`.
 - The result count is one `aria-live="polite"` `aria-atomic="true"` line that is always in the DOM and says what is applied, e.g. "37 articles in 2024 tagged “training”".
-- Focus is a solid 2px `galaxy-primary` outline with a 2px offset (`focus-visible:outline-2 outline-offset-2 outline-solid outline-galaxy-primary`, plus `ring-0` on the primitives). The primitives' default 50% ring is below 3:1 on white, and box-shadow rings disappear in forced-colors mode while outlines stay. Input and select borders use `chicago-400` (3:1 on white).
-- The focus and border classes are overrides in `FilterBar` and `YearFilter`, interim until a focus-rule PR moves them into the primitives (the `focus` and `line-input` role tokens exist, §2; the primitives do not use them yet). The "Clear filters" button keeps the `ui/button` `outline` variant and its neutral OKLch tokens; only its focus outline is overridden.
+- Focus is the global ring (dark outline plus white inner ring, Rules in §2); `FilterBar`, `YearFilter` and `PlatformDirectory` add no focus classes. Input and select borders use `chicago-400` (3:1 on white).
+- The border classes are still overrides in `FilterBar` and `YearFilter` (the `line-input` role token exists, §2; the primitives do not use it yet). The "Clear filters" button keeps the `ui/button` `outline` variant and its neutral OKLch tokens.
 - Targets are at least 24×24px (WCAG 2.2 SC 2.5.8, best practice beyond the 2.1 AA baseline; chips 32px, inputs and selects 40px). Everything works with the keyboard: Tab between controls, Space/Enter on chips, arrow keys in the selects.
 - After "Clear filters", focus moves to the search input because the button disappears.
 - At 390px the bar stacks (chips wrap, then search, tag, clear, count) with no horizontal scroll. A bottom sheet (see Mobile Bottom Sheet) is for pages with more filters than fit.
@@ -447,7 +549,7 @@ Accessibility (WCAG 2.1 AA):
 - Two `<button type="button" aria-pressed>` inside `role="group"` with an `aria-label` naming the list ("News layout", "Events layout"). Not a tablist: both layouts show the same items.
 - Every button has a visible text label next to its icon; icons are `aria-hidden`.
 - Hidden below `sm`, where tiles are one column; a tiles link still opens tiles. From `sm` up the buttons are 32px tall.
-- Focus is the solid 2px `galaxy-primary` outline with a 2px offset, as in Filters.
+- Focus is the global ring (Rules, §2).
 
 ### Mobile Bottom Sheet
 
@@ -525,11 +627,13 @@ The sidebar tells readers where a page sits. The URL decides the context; nothin
 
 ### Breadcrumbs
 
-**Use `<Breadcrumbs>`** (`astro/src/components/common/Breadcrumbs.astro`) above the page title. Today only the project pages use it.
+**Use `<Breadcrumbs>`** (`astro/src/components/common/Breadcrumbs.astro`) above the page title. It has two variants: `project` (project pages, the default) and `chevron` (reading pages: articles, news posts, events, conference pages and platform pages, through `components/layout/ReadingBreadcrumbs.astro`).
 
-- **Markup**: `nav aria-label="Breadcrumb"` with an `ol`. The last item is the current page: plain bold text with `aria-current="page"`, never a link. An earlier item without `href` renders as plain text, for a level that has no page of its own. On project pages "Projects" links the projects index (`/projects/`).
-- **Phones** (below 640px): the trail collapses to one back link, "‹ <nearest linked parent>", so it never wraps; the full trail shows from 640px.
-- **Look**: 14px `galaxy-grey` links, underlined, a `›` separator between items, a 14px globe icon in `galaxy-primary` on the first item ("Galaxy Project", `/`). Hover turns the link `galaxy-primary` with a gold underline, never gold text.
+- **Markup**: `nav aria-label="Breadcrumb"` with an `ol`. The last item is the current page: bold text with `aria-current="page"`, never a link. An earlier item without `href` renders as plain text, for a level that has no page of its own. On project pages "Projects" links the projects index (`/projects/`).
+- **Reading-page trail** (`utils/breadcrumbs.ts`, `utils/page-titles.ts`): Home, one crumb per folder of the URL, then the page. A folder that has a page is a link labelled with that page's title (front matter title, else the first `#` heading, else the folder name; pages routed in code such as `/projects/`, `/careers/`, `/use/` and the subsite homes use their own title). A folder without a page is plain text. A news post sits under News; an event sits under Events, and a conference sub-page under its event; a platform page sits under Use Galaxy (`/use/`). Never write the labels by hand; the trail follows the URL.
+- **Look**: 14px links in `galaxy-grey`, underlined, `galaxy-primary` with a gold underline on hover, never gold text. `project` has a `›` separator and a globe icon on the first item ("Galaxy Project", `/`). `chevron` has chevron icons between items and a house icon on "Home" (`/`).
+- **Phones** (below 640px): `project` collapses to one back link, "‹ <nearest linked parent>". `chevron` stays on one row: Home is the icon alone (its name stays for screen readers), the levels between Home and the parent fold into a "…" menu, and the current page is the last crumb inline. It takes the room that is left and is cut with an ellipsis, its full text in the `title` attribute. The menu is a native `details`/`summary` (works without script); Escape, an outside click and moving focus away close it. It overlays the page, so opening it never shifts the content. Menu colours are role tokens: `surface-overlay` background, `line` border, `link` links, `fg-meta` plain levels.
+- **Structured data**: the `chevron` trail adds a schema.org `BreadcrumbList` (linked levels and the current page, absolute URLs). The project trail has none.
 
 ```astro
 <Breadcrumbs
@@ -543,20 +647,20 @@ The sidebar tells readers where a page sits. The URL decides the context; nothin
 
 ### Project pages
 
-Projects with their own section (`/projects/<id>/`, today EuroScienceGateway and ESG4Stars) use the main shell with the project context in the sidebar. The section's links (Overview, News, and Past events for an ended project or Events for a running one) are listed once in `utils/siteContext.ts` and feed both the sidebar's project group and the page tabs. Both overviews are built from the same components in `components/projects/`; only their content sections differ.
+Projects with their own section (`/projects/<id>/`, today EuroScienceGateway and ESG4Stars) use the main shell with the project context in the sidebar. The section's links (Overview, News, and Past events for an ended project or Events for a running one) come from `projectLinks()` in `utils/siteContext.ts` and feed both the sidebar's project group and the page tabs. The events label follows the project's status at build time (`getProjectNavLinks()` in `utils/projectPages.ts` hands the sidebar its links through `BaseLayout`), so it flips when the end date passes. Both overviews are built from the same components in `components/projects/`; only their content sections differ. The News and Events pages are one dynamic route for every project (`pages/projects/[project]/news.astro` and `events.astro`, paths from `projectContextIds()`); a new project adds its overview page and its context entry, not copies of those pages.
 
-- **Data**: facts come from the project's `main.md` frontmatter (`content/projects/<id>/main.md`): `status` (`active` | `ended`), `start_date`, `end_date`, `labels`, `programme`, `call`, `grants` (label, id, url), `logo_on_dark`, `funding_logo`, `funding_logo_alt`, `related` (label, name, href: facts rows that link another project, e.g. "Builds on"), `feed` (`subsite`, `tag` or both, see below; required, the pages fail to build without it) and `partners_dataset` (file name of the partner YAML; the one place a project names it). `utils/projectFacts.ts` parses the facts; a missing field drops its row instead of showing a guess. Without `status`, a project counts as ended once its end date has passed; with neither `status` nor `end_date` the status row and badge are left out.
-- **News and events source**: `feed.subsite` (ESG: news with `esg` in `subsites`) or `feed.tag` (ESG4Stars: the `esg4stars` tag), or both; either one matches (`utils/projectSource.ts`, loaders in `utils/projectPages.ts`). An ended project lists past events only; a running one lists upcoming and past events newest first, muting the date line of past ones.
-- **Section data**: YAML datasets are keyed by file name across all of `content/`, so a new project's files carry its id as a prefix (`esg4stars-pillars.yml`, `esg4stars-streams.yml`, `esg4stars-partners.yml`); ESG keeps its older unprefixed names.
+- **Data**: facts come from the project's `main.md` frontmatter (`content/projects/<id>/main.md`): `status` (`active` | `ended`), `start_date`, `end_date`, `labels`, `programme`, `call`, `grants` (label, id, url), `logo_on_dark`, `funding_logo`, `funding_logo_alt`, `related` (label, name, href: facts rows that link another project, e.g. "Builds on"), `feed` (`subsite`, `tag` or both, see below; required, the pages fail to build without it) and `partners_dataset` (file name of the partner YAML; the one place a project names it). `utils/projectFacts.ts` parses the facts; a missing field drops its row instead of showing a guess. A project counts as ended once its end date has passed, so the badge, tabs and lists flip at the next build without a content edit; `status: ended` ends it earlier, and `status: active` never outlasts the end date. With neither `status` nor `end_date` the status row and badge are left out.
+- **News and events source**: `feed.subsite` (ESG: news with `esg` in `subsites`) or `feed.tag` (ESG4Stars: the `esg4stars` tag), or both; either one matches (`utils/projectSource.ts`, loaders in `utils/projectPages.ts`). Future-dated news stays hidden until a rebuild on its date, as on /news/ (`publishedNews` in `utils/newsList.ts`). An ended project lists past events only; a running one lists upcoming events soonest first, then past events newest first, muting the date line of past ones (`utils/projectEvents.ts`); its Events page shows them as two titled groups, Upcoming events and Past events.
+- **Section data**: YAML datasets are keyed by file name across all of `content/`, so every project's files carry its id as a prefix (`esg-objectives.yml`, `esg-partners.yml`, `esg4stars-pillars.yml`, `esg4stars-partners.yml`) and the next project cannot overwrite them.
 - **Top** (`components/projects/ProjectPageTop.astro`): breadcrumbs, then on the overview a **project band**: `galaxy-dark` to `galaxy-primary` gradient with the 24px grid texture, 3px `galaxy-gold` bottom rule, at most 180px tall at desktop width. It holds an uppercase eyebrow ("Project · EOSC · Horizon Europe", layers icon in gold), the `h1`, a white status badge ("Ended · Aug 2025") and the lead; the light-lettered logo sits on the right and hides below 640px. Section pages (News, and Past events or Events) pass `title` and get a compact header instead: the `h1` with the status badge after it on the same line, and no project link in the header (the breadcrumb and the Overview tab lead back).
 - **Tabs**: a `nav` labelled "<project> sections" with links, not ARIA tabs (each tab is its own page). The current tab has `aria-current="page"` and a 3px `galaxy-gold` underline; a count pill can follow the label (News). Tabs are 44px tall and scroll sideways on phones.
 - **Ended notice** (`ProjectEndedNotice.astro`): `role="note"`, `chicago-50` box with a `chicago-500` left rule and an archive icon: "This project has ended", then the dates from the frontmatter and the page's own sentence (`record` prop or the default slot).
-- **Facts box** (`ProjectFactsBox.astro`): white box with a `bay-of-many-200` border: status, duration with its length in months, programme and call, one row per grant (external links), a "Partner list" row linking to `#partners` (the number of listed organisations, not a partner count claim), and the funding logo on a light plate. On `lg` and up it sits in a 15rem right rail above "On this page" (labels above values); below `lg` it shows inline under the notice. Give each copy its own `idPrefix`.
-- **Overview layout**: `ProjectColumns.astro` (lead slot, right rail, main column) and `ProjectSection.astro` (an `h2`, optionally in a head row with a count pill such as "13 organisations" or an "All N news" link). Project-specific lists stay in the page: ESG's objectives, logo links, results and partner logos; ESG4Stars' five pillars (a text list with a colour bar per pillar, red to green as in the project's graphic, never the image), thematic streams and a partner table (number, short name in bold over the legal name, or the legal name in bold when there is no short name, country; no logos).
+- **Facts box** (`ProjectFactsBox.astro`): white box with a `bay-of-many-200` border: status, duration with its length in months, programme and call, one row per grant (external links), a "Partner list" row linking to `#partners` (the number of listed organisations, not a partner count claim), and the funding logo on a light plate. On `lg` and up it sits in a 15rem right rail above "On this page" (labels above values); the facts scroll away and "On this page" stays sticky 24px below the window top, scrolling itself when taller than the window (the `headings` of `ProjectColumns.astro`; the wrapper classes are `tocRailClass` in `utils/tocRail.ts`, shared with the reading rail); below `lg` it shows inline under the notice, followed by "On this page" as the collapsible `MobileToc` block (the one `ContentWithToc` uses below `xl`) above the first section. Give each copy its own `idPrefix`.
+- **Overview layout**: `ProjectColumns.astro` (lead slot, right rail, main column) and `ProjectSection.astro` (an `h2`, optionally in a head row with a count pill such as "13 organisations" or an "All N news" link). Project-specific lists stay in the page: ESG's objectives, logo links, results and partner logos; ESG4Stars' five pillars (a text list with a colour bar per pillar, red to green as in the project's graphic, never the image), thematic streams and a partner table (number, short name in bold over the legal name, or the legal name in bold when there is no short name, and the country by its English name from the ISO code in the YAML via `utils/countryName.ts`; no logos).
 - **Logos** with dark lettering (partners, linked projects, the funding logo) sit on a light plate (`#f3f4f6`).
 - **Lists**: news and events use `ProjectRows.astro` (title link, date line, teaser; past events get the muted date line); the News page reuses `NewsList` with the same items as /news/ (`utils/newsList.ts`: teaser HTML and tile image).
 - **Funding** (`ProjectFunding.astro`): every project page ends with the funding acknowledgement from the project's `funding_notice.md` (emblem and statement), as the grant asks for it on project material.
-- **Projects index** (`pages/projects/index.astro`): `PageHeader` and a white panel with a count line ("6 projects on the Hub, 1 external site", from `countLabel`) above a grid of cards (min 300px). Each card: a meta line (status badge and dates for project sections, "External site · host" for external links), the title as an `h2` link stretched over the whole card, and the description. Hover and focus show the 3px gold bar on the left edge. Order: running projects, ended projects, other top-level pages under `content/projects/` by title, external sites last. Pages that redirect inside the Hub and pages without a title are left out (`utils/projectIndex.ts`).
+- **Projects index** (`pages/projects/index.astro`): `PageHeader` and a white panel with a count line ("6 projects on the Hub, 1 external site", from `countLabel`) above four `h2` groups, each a grid of cards (min 300px): Active projects, Projects and community efforts, External sites, Completed projects (`PROJECT_GROUPS`; an empty group is not shown). Below the groups, a "Galaxy also takes part in" list links the other grants. Each card: the title as an `h3` link stretched over the whole card, then a meta line (status badge and dates for project sections, "External site · host" for external links) and the description; the heading comes first in both the DOM and on screen. Hover and focus show the 3px gold bar on the left edge. Pages that redirect inside the Hub and pages without a title are left out (`utils/projectIndex.ts`).
 
 ---
 
@@ -842,8 +946,8 @@ galaxy-ui (`client/packages/ui` in `galaxyproject/galaxy`) is the Galaxy applica
 
 | galaxy-ui | Brand token | Hub role |
 |-----------|-------------|----------|
-| `blue-600` `#25537b` | `galaxy-primary` | `link`, `focus`, `brand`, `selected` |
-| `blue-700` `#2c3143` | `galaxy-dark` | `fg-strong`, `chrome` |
+| `blue-600` `#25537b` | `galaxy-primary` | `link`, `brand`, `selected` |
+| `blue-700` `#2c3143` | `galaxy-dark` | `fg-strong`, `chrome`, `focus` |
 | `yellow-500` `#ffd700` | `galaxy-gold` | `bg-accent-gold` |
 | `blue-100` `#f1f9fe`, `blue-600` text | | `info-bg`, `info-fg` |
 | `yellow-100`, `yellow-700` | | `warn-bg`, `warn-fg` |

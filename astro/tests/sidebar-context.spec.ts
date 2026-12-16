@@ -214,6 +214,27 @@ test.describe('Mobile region chip', () => {
     await expect(chip).toBeFocused();
   });
 
+  // WebKit does not focus a tapped link; it focuses the nearest focusable ancestor (the sheet), which
+  // used to close the menu before the click landed. Emulate that focus move in Chromium.
+  test('tapping a region link navigates when focus moves to the sheet on press', async ({ page }) => {
+    await page.goto('/freiburg/');
+    const header = page.locator('.site-mobile-header');
+    await expect(header.locator('astro-island[ssr]')).toHaveCount(0);
+    await header.locator('[data-context-chip]').click();
+    const sheet = page.locator('[data-testid="mobile-menu"][data-state="open"]');
+    const menu = sheet.locator('#mm-region-menu');
+    await expect(menu).toBeVisible();
+    await expect(menu.locator('a[aria-current="true"]')).toBeFocused();
+
+    await page.evaluate(() => {
+      const dialog = document.querySelector<HTMLElement>('[data-testid="mobile-menu"]');
+      document.querySelector('#mm-region-menu')?.addEventListener('mousedown', () => dialog?.focus());
+    });
+
+    await menu.locator('a[data-region="belgium"]').click();
+    await expect(page).toHaveURL(/\/belgium\/$/);
+  });
+
   test('the sheet groups the region links before the global ones', async ({ page }) => {
     await page.goto('/freiburg/');
     await expect(page.locator('.site-mobile-header astro-island[ssr]')).toHaveCount(0);
@@ -229,7 +250,7 @@ test.describe('Mobile region chip', () => {
   });
 });
 
-// The site-chrome scan in axe.spec.ts masks color-contrast for the footer; scan the sidebar on its own
+// The site-chrome scan in axe.spec.ts covers the shared chrome; scan the sidebar and mobile menu on their own
 test.describe('Sidebar accessibility', () => {
   const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
   const serious = (violations: { id: string; impact?: string | null }[]) =>
@@ -251,18 +272,12 @@ test.describe('Sidebar accessibility', () => {
       expect(serious(results.violations)).toEqual([]);
     });
 
-    // color-contrast is off here: chicago-400 links (3.59:1) and the archive notice (4.46:1) are the
-    // known sidebar contrast issue (axe.spec.ts knownIssues, chrome)
-    test(`desktop sidebar groups and links have no other serious violations on ${path}`, async ({ page }) => {
+    test(`desktop sidebar groups and links have no serious violations on ${path}`, async ({ page }) => {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(path);
       await hydratedSidebar(page);
 
-      const results = await new AxeBuilder({ page })
-        .withTags(tags)
-        .include('aside.site-sidebar')
-        .disableRules(['color-contrast'])
-        .analyze();
+      const results = await new AxeBuilder({ page }).withTags(tags).include('aside.site-sidebar').analyze();
       expect(serious(results.violations)).toEqual([]);
     });
   }

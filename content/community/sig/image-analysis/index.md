@@ -133,11 +133,11 @@ Our community connects via our dedicated [Matrix channel](https://matrix.to/#/#g
 
 <img class="img-fluid float-left" src="/community/sig/image-analysis/FAIR-wf-postcard.png" style="width:40%;" alt="FAIR Workflows Expert Group postcard"/>
 
-We organize regular meetups as part of the Euro-BioImaging Expert Group "FAIR Image Data Workflows," chaired by Anne Fouilloux and Beatriz Serrano-Solano.
+We organize regular meetups as part of the Euro-BioImaging Expert Group "FAIR Image Analysis Workflows," chaired by Anne Fouilloux and Beatriz Serrano-Solano.
 
 - **Frequency**: Monthly
 - **Duration**: 1 hour
-- **Time**: 3rd Wednesday of the month at 4 pm CET
+- **Time**: 3rd Wednesday of the month at 3 pm CE(S)T
 - **Meeting Agenda**: Updates from the community (e.g., upcoming events), relevant talks or case studies, and coordination for activities such as grant writing, paper development, and event planning. View our [open agenda and notes here](https://docs.google.com/document/d/1eWyj5IJVW4qeLKcz2SybHbf0Kx6K3Njvirl6ql-f1Fo/edit?tab=t.0#heading=h.wvq01nlj8eqb).
 
 ## In-person meetings and conferences

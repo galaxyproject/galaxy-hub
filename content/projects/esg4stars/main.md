@@ -1,7 +1,6 @@
 ---
 title: ESG4Stars
 description: ESG4Stars aims to reduce the environmental footprint of scientific computing and data analysis across European research infrastructures by promoting sustainable scientific workflows.
-status: active
 start_date: "2026-10-01"
 end_date: "2029-09-30"
 labels:
@@ -12,6 +11,7 @@ grants:
   - label: EU grant
     id: "101290798"
     url: https://cordis.europa.eu/project/id/101290798
+logo_on_dark: /images/projects/esg4stars/logo_esg4stars.svg
 funding_logo: /images/projects/esg/images/EN-Funded by the EU-POS.png
 funding_logo_alt: Funded by the European Union
 feed:

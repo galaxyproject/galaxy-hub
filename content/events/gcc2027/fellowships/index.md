@@ -37,14 +37,24 @@ committee then awards one of three levels of support:
   </div>
 </div>
 
-## Key dates
+If you plan to present at GCC2027, apply for one of the in-person levels.
+[Presentations](/events/gcc2027/abstracts/) must be given in person, so the
+Virtual level does not cover you as a presenter.
 
-* 🟢 **November 15, 2026:** applications open
-* 🔴 **February 15, 2027:** apply by this date for the first review round
-* 🔴 **March 15, 2027:** applications close
-* 🏆 **March 25, 2027:** awards announced
+## Key dates relevant to fellowships
 
-Deadlines are [End of Day, Anywhere on Earth time](https://time.is/Anywhere_on_Earth).
+<div class="gx-dates">
+
+| Date | | What |
+| --- | --- | --- |
+| November 18, 2026 | 🟢 | 🎓 Applications open |
+| February 15, 2027 | 🔴 | 🎓 Apply by this date for the first review round |
+| March 15, 2027 | 🔴 | 🎓 Applications close |
+| March 25, 2027 | 🏆 | 🎓 Awards announced |
+
+</div>
+
+Deadlines are at midnight (end of the day) [Montréal time](https://time.is/Montreal) (Eastern Time).
 
 ## Before you apply
 
@@ -55,4 +65,4 @@ please read it before applying. You sign in with your
 
 ## Questions?
 
-Please reach out to the [organizers](/events/gcc2027/organizers/).
+Please reach out to the organizers at [gcc-org@lists.galaxyproject.org](mailto:gcc-org@lists.galaxyproject.org).
