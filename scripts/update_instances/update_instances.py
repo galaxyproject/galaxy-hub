@@ -38,7 +38,6 @@ import status as st
 import yaml_format
 from common import (
     DEFAULT_HUB_PATH,
-    Currency,
     UseDir,
     apply_range,
     evaluate_release,
@@ -229,8 +228,13 @@ def update_instance(ud: UseDir, index: int, total: int, ctx: Context) -> Outcome
 
     # 4. status.yml
     if "status" in ctx.steps and track_status:
-        release_major = version.data.get("version_major") if version.ok else None
-        currency = evaluate_release(release_major, ctx.releases, ctx.now) if release_major else Currency(None, None, None, None)
+        stored_domains = (yaml_format.load(ud.path / "domains.yml") or {}).get("domains") or []
+        stored_release = next(
+            (d.get("release") for d in stored_domains if d.get("platform_url") == ud.platform_url),
+            stored_domains[0].get("release") if stored_domains else None,
+        )
+        release_major = version.data.get("version_major") if version.ok else (stored_release or {}).get("version_major")
+        currency = evaluate_release(release_major, ctx.releases)
         new_status = st.update_status(
             previous_status,
             now=ctx.now,
@@ -244,7 +248,7 @@ def update_instance(ud: UseDir, index: int, total: int, ctx: Context) -> Outcome
             },
             step_results=step_results,
             counts=counts,
-            current_release=currency.current,
+            current_release=currency.current if currency.current is not None else (False if ctx.releases else None),
         )
         if yaml_format.write(status_path, new_status):
             out.wrote.append("status.yml")
@@ -333,6 +337,8 @@ def main(argv=None) -> int:
         print(f"⚠️  {release_error}. The Current release badge will be left as it was.")
     elif release_list:
         print(f"Galaxy releases known: {len(release_list)} (latest {release_list[-1].label})")
+    else:
+        print("⚠️  No published stable Galaxy release found. The Current release badge will be left as it was.")
 
     ctx = Context(
         hub=hub,

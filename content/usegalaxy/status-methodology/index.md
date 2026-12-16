@@ -2,12 +2,12 @@
 title: "How server status icons work"
 tease: "The rules, data sources and refresh rates behind the status icons on the Use Galaxy page."
 draft: true
-methodology_version: "0.3-draft"
+methodology_version: "0.4-draft"
 ---
 
 <div class="alert alert-warning" role="alert">
 
-**Draft for review (version 0.3-draft, December 2026).** These rules still need to be agreed with the UseGalaxy admins under the UseGalaxy charter before the icons launch. Thresholds are first drafts and will be tuned after the first month of nightly checks. Changes to this page are recorded in its [page history](https://github.com/galaxyproject/galaxy-hub/commits/main/content/usegalaxy/status-methodology/index.md).
+**Draft for review (version 0.4-draft, December 2026).** These rules still need to be agreed with the UseGalaxy admins under the UseGalaxy charter before the icons launch. Changes to this page are recorded in its [page history](https://github.com/galaxyproject/galaxy-hub/commits/main/content/usegalaxy/status-methodology/index.md).
 
 </div>
 
@@ -39,7 +39,7 @@ A scheduled job, the **nightly update**, runs every night at about 01:15 UTC. It
 
 Results are saved next to each server's page in `content/use/<server>/`, in `tools.yml`, `references.yml`, `domains.yml` and `status.yml`, and published when the nightly update pull request is merged. Tier and operative status come from [`content/usegalaxy/designations.csv`](https://github.com/galaxyproject/galaxy-hub/blob/main/content/usegalaxy/designations.csv).
 
-A server that fails a check never loses its last good data. Its tools, genomes and location stay as they were until a later check succeeds.
+A server that fails a check never loses its last good data. Its version, tools, genomes and location stay as they were until a later check succeeds. A 404 or a response without a valid Galaxy version counts as a failed check.
 
 ## Status
 
@@ -65,14 +65,13 @@ A server that fails a check never loses its last good data. Its tools, genomes a
 
 ## Current release
 
-The Galaxy version shown on each card and details page is the one the server reports at `/api/version`.
+The Galaxy version shown on each card and details page is the last valid one the server reported at `/api/version`. An error, 404, or invalid version does not replace it; the server's status still reflects the failed check.
 
-The **current release** mark is positive only: a blue check mark before the version on the card, and "(current release)" after the version in **Server details**. A server without it shows a plain tag icon and is not marked in any other way. Tick **Current release only** on the Use page to list just these servers. The mark is shown when the server runs:
+The **current release** mark is positive only: a blue check mark before the version on the card, and "(current release)" after the version in **Server details**. A server without it shows a plain tag icon and is not marked in any other way. Tick **Current release only** on the Use page to list just these servers.
 
-- the newest Galaxy release, or
-- a release at most **2 releases** behind, while the first newer release is less than **126 days** old (about 90 business days), which gives admins time to upgrade.
+The official reference is the newest **published stable GitHub release tag** in the [Galaxy release list](https://github.com/galaxyproject/galaxy/releases). Drafts, pre-releases and tags other than stable `X.Y.Z` versions are excluded. The server qualifies only when its `X.Y` release line matches that tag's `X.Y` line. Patch differences within the line are allowed; a server one release line behind, or running a preview of the next line, does not qualify.
 
-Galaxy releases are read from the [Galaxy release list on GitHub](https://github.com/galaxyproject/galaxy/releases). Pre-releases are ignored.
+When a server does not answer, the nightly update compares its last stored version with the latest stable tag, so its mark can change if the official release line advances. If GitHub's release list is unavailable, the previous mark is retained until a later update can check it.
 
 ## Tier and designation
 
@@ -80,7 +79,7 @@ The tier comes from `designations.csv`. Tier 1 servers are the UseGalaxy servers
 
 ## Operative
 
-Servers marked `Operative = 0` in `designations.csv` are hidden from the Use page list and map by default. Tick **Show inactive servers** to see them. They are always included in the [full data download](/use/instances.csv). Servers that are not in `designations.csv` count as operative.
+Servers marked `Operative = 0` in `designations.csv` are hidden from the Use page list and map by default. Turn off **Active servers only** to include them. They are always included in the [full data download](/use/instances.csv). Servers that are not in `designations.csv` count as operative.
 
 ## Tool and genome counts
 
@@ -106,6 +105,7 @@ Neither file contains names, GitHub handles or email addresses of server staff.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.4-draft | December 2026 | Current release now means the same release line as the newest published stable GitHub tag. Invalid or failed version checks retain the last valid version; a failed check still uses that version when recalculating the mark. Updated the Active servers filter wording. |
 | 0.3-draft | December 2026 | Removed "Data as of" from cards while retaining it on detail pages. Clarified that card status tooltips report the last check time. |
 | 0.2-draft | December 2026 | Card icons are grouped in one badge bar in the card footer, with tooltips that give the full time stamp in UTC. Added the "Current release only" filter. |
 | 0.1-draft | December 2026 | First draft for review by the UseGalaxy admins. |

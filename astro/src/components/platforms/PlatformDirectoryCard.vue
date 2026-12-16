@@ -132,10 +132,10 @@ function getHostname(url: string): string {
               {{ getGroupLabels(platform) }}
             </span>
             <span
-              v-if="platform.operative === false"
+              v-if="platform.operative !== false"
               class="rounded-md border border-line px-1.5 py-0.5 text-micro font-medium text-fg-meta"
             >
-              Inactive
+              Active
             </span>
           </div>
         </div>

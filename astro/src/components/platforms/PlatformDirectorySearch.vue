@@ -45,13 +45,14 @@ const selectedScope = ref<string>('all');
 const selectedLocation = ref<string>('all');
 const selectedPlatformGroup = ref<string>('all');
 const showCurrentRelease = ref(false);
-// Inactive instances (Operative=0 in designations.csv) are hidden unless asked for
-const showInactive = ref(false);
+// Show all servers by default; the toggle limits results to active servers.
+const activeOnly = ref(false);
 
-const inactiveCount = computed(() => props.platforms.filter((p) => p.operative === false).length);
-// The instances the filters work on: active ones, plus inactive ones when the toggle is on
+const activeCount = computed(() => props.platforms.filter((p) => p.operative !== false).length);
+const inactiveCount = computed(() => props.platforms.length - activeCount.value);
+// The instances the filters work on: active ones, plus inactive ones when the toggle is off.
 const visiblePlatforms = computed(() =>
-  showInactive.value ? props.platforms : props.platforms.filter((p) => p.operative !== false)
+  activeOnly.value ? props.platforms.filter((p) => p.operative !== false) : props.platforms
 );
 
 // Use the same positive-only status rule as the card badge.
@@ -270,7 +271,7 @@ const hasFilters = computed(
     selectedLocation.value !== 'all' ||
     selectedPlatformGroup.value !== 'all' ||
     showCurrentRelease.value ||
-    showInactive.value
+    activeOnly.value
 );
 
 function clearFilters() {
@@ -282,7 +283,7 @@ function clearFilters() {
   selectedLocation.value = 'all';
   selectedPlatformGroup.value = 'all';
   showCurrentRelease.value = false;
-  showInactive.value = false;
+  activeOnly.value = false;
   // The Clear buttons disappear once nothing is filtered; keep focus in the filters
   document.getElementById('platform-filter-search')?.focus();
 }
@@ -330,7 +331,7 @@ function closeAutocomplete() {
 }
 
 // URL params, in this order: `q`, `region` (the Location select), `scope`, `platform_group`,
-// `current_release`, and `inactive`
+// `current_release`, and `active` (`inactive` is read for old shared links)
 // (plural slug; singular slugs are accepted on read)
 const FILTER_PARAMS = {
   q: null,
@@ -338,6 +339,7 @@ const FILTER_PARAMS = {
   scope: 'all',
   platform_group: null,
   current_release: null,
+  active: null,
   inactive: null,
 };
 const QUERY_DEBOUNCE_MS = 250;
@@ -347,9 +349,9 @@ const urlQuery = ref('');
 let queryTimer: ReturnType<typeof setTimeout> | undefined;
 
 function applyUrlFilters() {
-  const { q, region, scope, platform_group: groupSlug, current_release, inactive } = readParams(FILTER_PARAMS);
+  const { q, region, scope, platform_group: groupSlug, current_release, active, inactive } = readParams(FILTER_PARAMS);
   // Set first: the location and type options depend on which instances are in visiblePlatforms
-  showInactive.value = inactive === '1';
+  activeOnly.value = active === '1' || (active === null && inactive === '0');
   showCurrentRelease.value = current_release === '1';
   const query = q ?? '';
   // A query restored from the URL must not open the suggestions
@@ -372,7 +374,8 @@ function writeUrl() {
       scope: selectedScope.value,
       platform_group: group === 'all' ? null : groupToUrlSlug[group] || group,
       current_release: showCurrentRelease.value ? '1' : null,
-      inactive: showInactive.value ? '1' : null,
+      active: activeOnly.value ? '1' : null,
+      inactive: null,
     },
     { defaults: FILTER_PARAMS }
   );
@@ -400,7 +403,7 @@ watch(searchQuery, (value) => {
   }, QUERY_DEBOUNCE_MS);
 });
 
-watch([urlQuery, selectedLocation, selectedScope, selectedPlatformGroup, showCurrentRelease, showInactive], writeUrl);
+watch([urlQuery, selectedLocation, selectedScope, selectedPlatformGroup, showCurrentRelease, activeOnly], writeUrl);
 
 watch(searchQuery, () => {
   // Runs after v-model updates, so filteredSuggestions is current here.
@@ -546,17 +549,17 @@ watch(searchQuery, () => {
               <Check v-if="showCurrentRelease" :size="16" :stroke-width="2.5" aria-hidden="true" />
               Current release only ({{ currentReleaseCount }})
             </button>
-            <!-- Show inactive instances -->
+            <!-- Limit results to active servers -->
             <button
               v-if="inactiveCount > 0"
-              id="platform-filter-inactive"
+              id="platform-filter-active"
               type="button"
-              :aria-pressed="showInactive"
-              :class="[chipClass, showInactive ? chipOnClass : chipOffClass]"
-              @click="showInactive = !showInactive"
+              :aria-pressed="activeOnly"
+              :class="[chipClass, activeOnly ? chipOnClass : chipOffClass]"
+              @click="activeOnly = !activeOnly"
             >
-              <Check v-if="showInactive" :size="16" :stroke-width="2.5" aria-hidden="true" />
-              Inactive servers ({{ inactiveCount }})
+              <Check v-if="activeOnly" :size="16" :stroke-width="2.5" aria-hidden="true" />
+              Active servers only ({{ activeCount }})
             </button>
           </div>
         </fieldset>
@@ -565,7 +568,6 @@ watch(searchQuery, () => {
       <!-- Results count -->
       <p class="mt-[16px] text-meta text-fg-meta" aria-live="polite" aria-atomic="true">
         Showing {{ filteredPlatforms.length }} of {{ visiblePlatforms.length }} Galaxy servers
-        <span v-if="!showInactive && inactiveCount > 0"> · {{ inactiveCount }} inactive servers hidden</span>
       </p>
       <p class="mt-1 text-meta">
         <a

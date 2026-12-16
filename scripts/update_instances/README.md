@@ -50,6 +50,17 @@ python scripts/update_instances/update_instances.py --help                # ever
 An instance that fails never fails the run and never loses its last good data. The rules are on the
 [methodology page](https://galaxyproject.org/usegalaxy/status-methodology/) and in `status.py` / `common.py`.
 
+## Current release and failed version checks
+
+The updater reads published Galaxy releases from GitHub and selects the highest stable `X.Y.Z` tag.
+Drafts, pre-releases and tags that are not stable versions are ignored. A server is marked current
+only when its reported `X.Y` release line matches that tag's `X.Y` line. Patch differences are allowed.
+
+A failed `/api/version` request, including HTTP 404 or an invalid version response, leaves the last
+valid version in `domains.yml` unchanged. The nightly run still evaluates that stored version against
+the latest stable release, so a badge can change when a new release line is published while a server
+is down. If GitHub's release list is unavailable, the previous badge is retained.
+
 ## Limits on instance answers
 
 Instances send data we do not control, and a lapsed instance domain can be re-registered by anyone.
