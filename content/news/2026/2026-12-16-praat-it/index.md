@@ -39,13 +39,13 @@ are very happy to present the first version of the Praat Galaxy Interactive Tool
 ## What is Praat and why is it important for phonetic research?
 
 Working with speech data often involves more than running automated analyses. 
-Researchers need to listen to recordings, inspect acoustic properties, examine word and phone boundaries, 
-and create or refine phonetic annotations. Praat, a free software package for speech analysis and phonetics,
+As researchers, we need to listen to recordings, inspect acoustic properties, examine word and phone boundaries, and create or refine phonetic annotations.
+Praat, a free software package for speech analysis and phonetics,
 is one of the most widely used tools for this kind of work, offering a rich environment for speech analysis and annotation.
 Its introductory publication alone has received [over 5,000 scientific citations](https://openalex.org/works/W1875231349).
-Praat allows researchers to visualise and analyse audio signals, inspect spectrograms, measure acoustic properties, and create or edit annotations using TextGrid files. This adds neatly to other tools already on Galaxy, like Montreal Forced Aligner (MFA) and new-fave.
 
-Following my suggestions, Galaxy already enabled the alignment of transcriptions with their audio files through MFA, and the extraction of vowel formant measurements using new-fave. But researchers had to export the aligned TextGrids and leave the Galaxy platform to check and correct the automatic alignments before they could be processed in new-fave. This was time-consuming and messy. 
+Following my suggestions, Galaxy already enabled the alignment of transcriptions with their audio files through MFA, and the extraction of vowel formant measurements using new-fave. However, an important step was still missing: manually inspecting and correcting the automatic alignments. I experienced this first-hand: I often had to download the aligned TextGrids, open them in Praat, edit the boundaries, and then upload the results back to Galaxy for further analysis. This was time-consuming and cumbersome.
+
 Wouldn't it be much better if you could use Praat directly within Galaxy alongside the rest of your speech research workflow?
 
 ## Connecting Praat with other speech tools in Galaxy
