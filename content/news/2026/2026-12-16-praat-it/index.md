@@ -18,7 +18,9 @@ contributions:
 
 ## Helping Galaxy Community Members Grow
 
-This blog post continues our story about the foundation of Galaxy's most recent
+This blog post continues the story of Jessica Wallace, one of the earliest members of the Digital Humanities and Social Sciences Community. Early on, she saw potential in using Galaxy for phonetics analysis to make community tools available for people without programming skills.
+You can read all the details in our [previous blog post](https://galaxyproject.org/news/2026-12-03-mfa-new-fave)
+Upon Jessica's suggestion and with her feedback, the Freiburg Galaxy Team introduced several phonestics tools to Galaxy.
 [Special Interest Groups](https://galaxyproject.org/community/sig): the Digital Humanities and Social Sciences Community. 
 Go back to our [previous blog post](https://galaxyproject.org/news/2026-12-03-mfa-new-fave) to read how 
 [Jessica Wallace](https://github.com/wallajess), one of our earliest community members, 
