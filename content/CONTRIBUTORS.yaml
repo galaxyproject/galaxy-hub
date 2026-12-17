@@ -1113,6 +1113,10 @@ jellescholtalbers:
     github: false
     joined: 2026-01
 
+jvmourao:
+    name: Joana Mourão
+    joined: 2026-11
+
 jnussbaum:
     gtn-halloffame: "no"
     name: Johannes Nussbaum
@@ -1422,6 +1426,10 @@ polinakhmelevskaia:
     name: Polina Khmelevskaia
     github: false
     joined: 2026-01
+
+praissyzefi:
+    name: Praissy Zefi Jeyakumar
+    joined: 2026-11
 
 profgiuseppe:
     gtn-halloffame: "no"
@@ -2324,6 +2332,11 @@ traceytimmswilson:
     github: false
     joined: 2026-01
 
+trongthucnguyen:
+    name: Thuc Nguyen
+    joined: 2026-11
+    orcid: "0000-0003-1089-5920"
+
 tsaisangdederichs:
     gtn-halloffame: "no"
     name: Tsai-sang Dederichs
@@ -2586,6 +2599,11 @@ kikkomep:
 KlemensFroehlich:
     name: Klemens Fröhlich
     joined: 2021-08
+
+KontainPluton:
+    name: Quentin Bialota
+    orcid: 0009-0004-5092-7207
+    joined: 2026-12
 
 kostrykin:
     name: Leonid Kostrykin
