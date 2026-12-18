@@ -10,6 +10,21 @@ import HeroCarousel from './HeroCarousel.vue';
 // With multiple entries, they rotate as a carousel.
 const highlights = [
   {
+    rawImage: '/images/usegalaxy-welcome/agentic-galaxy-carousel.png',
+    link: '/agents/',
+    alt: 'Run Galaxy from Your AI Agent — Connect Orbit, Claude, Codex, Antigravity, Cursor, or Pi in 2 minutes with 100% scientific provenance.',
+  },
+  // Ready to uncomment when This Galactic Life Episode 1 goes live on YouTube --
+  // HeroCarousel renders `video: true` as a 13:9 card with a play badge and opens
+  // the link in a new tab:
+  // {
+  //   rawImage: '/images/this-galactic-life/bio_studio_hero.png',
+  //   link: 'https://youtu.be/REPLACE_WITH_EP1_YOUTUBE_ID',
+  //   alt: 'This Galactic Life Ep 1: When Destination Is Unknown, Journey Is Important',
+  //   title: 'This Galactic Life Ep 1: When Destination Is Unknown, Journey Is Important',
+  //   video: true,
+  // },
+  {
     rawImage: '/images/usegalaxy-welcome/gcc2027-carousel.png',
     link: '/events/gcc2027/',
     alt: 'GCC2027 Galaxy Community Conference. Registration and abstract submissions are open.',
@@ -19,15 +34,6 @@ const highlights = [
     link: 'https://academic.oup.com/nar/advance-article/doi/10.1093/nar/gkag469/8704296',
     alt: 'Galaxy update published in Nucleic Acids Research',
   },
-  // A video highlight looks like this -- HeroCarousel renders it as a card with
-  // a play badge, and the link opens in a new tab:
-  // {
-  //   rawImage: '/images/some-thumbnail.jpg',
-  //   link: 'https://youtu.be/VIDEO_ID',
-  //   alt: 'Video title',
-  //   title: 'Video title',
-  //   video: true,
-  // },
 ];
 
 // Normalize directory segments to match preprocessing output.
