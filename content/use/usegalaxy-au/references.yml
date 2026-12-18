@@ -786,8 +786,7 @@ references:
           - name: Tropheryma whipplei TW08/27 (tropWhip_TW08_27)
           - name: Turkey Nov. 2014 (Turkey_5.0/melGal5) (melGal5)
           - name: Turkey Dec. 2009 (TGC Turkey_2.01/melGal1) (melGal1)
-          - name: Upper Galilee mountains blind mole rat Jun 2014 (S.galili_v1.0/nanGal1)
-                (nanGal1)
+          - name: Upper Galilee mountains blind mole rat Jun 2014 (S.galili_v1.0/nanGal1) (nanGal1)
           - name: Ureaplasma parvum serovar 3 str. ATCC 700970 (ureaUrea)
           - name: Verminephrobacter eiseniae EF01-2 (vermEise_EF01_2)
           - name: Vibrio cholerae O1 biovar eltor str. N16961 (vibrChol1)
@@ -819,8 +818,7 @@ references:
           - name: Xanthomonas oryzae pv. oryzae PXO99A (Xanthomonas_oryzae_PXO99A)
           - name: Xylella fastidiosa 9a5c (xyleFast)
           - name: Yangtze river dolphin 31 Jul 2013 (Lipotes_vexillifer_v1/lipVex1) (lipVex1)
-          - name: Yellowbelly pufferfish May 2013 (version 1 of Takifugu flavidus genome/takFla1)
-                (takFla1)
+          - name: Yellowbelly pufferfish May 2013 (version 1 of Takifugu flavidus genome/takFla1) (takFla1)
           - name: Yersinia pestis CO92 (yersPest_CO92)
           - name: Zaire ebolavirus Aug. 2014 (NC_002549.1/zaiEbo1) (zaiEbo1)
           - name: Zebra finch Feb. 2013 (WashU taeGut324/taeGut2) (taeGut2)
@@ -1232,7 +1230,11 @@ references:
           - name: Cicer Arietinum 1
           - name: aa - Staphylococcus aureus subsp. aureus MRSA252
           - name: Triticum aestivum IWGSC RefSeq v1.0 (triAes1)
+          - name: Disease of Terrestrial Animals 1
+          - name: Disease of Aquatic Animals 1
           - name: Human CHM13 2.0 (T2T Consortium) Jan. 2022
-          - name: Homo sapiens (hg19 with mtDNA replaced with rCRS, and containing pUC18 and
-                phiX174) (hg19_rCRS_pUC18_phiX174)
+          - name: Homo sapiens (hg19 with mtDNA replaced with rCRS, and containing pUC18 and phiX174) (hg19_rCRS_pUC18_phiX174)
           - name: A. mellifera Nov. 2010 (GCF_000002195.4/Amel_4.5) (Amel_4.5)
+          - name: Ecoli-O157-H7-Sakai
+          - name: Salm-enterica-Newport
+          - name: SARS-CoV-2 isolate Wuhan-Hu-1, complete genome (NC_045512)

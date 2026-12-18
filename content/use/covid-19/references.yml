@@ -394,9 +394,7 @@ references:
           - name: Indian false vampire Sep. 2013 (ASM46534v1/megLyr1) (megLyr1)
           - name: J. Craig Venter Sep. 2007 (HuRef/venter1) (venter1)
           - name: Jannaschia sp. CCS1 (jannCCS1)
-          - name:
-                Japanese eel 18 Mar-2014 (japanese_eel_genome_v1_25_oct_2011_japonica_c401b400k25m200_sspacepremiumk3a02n24_extra.final.scaffolds/angJap1)
-                (angJap1)
+          - name: Japanese eel 18 Mar-2014 (japanese_eel_genome_v1_25_oct_2011_japonica_c401b400k25m200_sspacepremiumk3a02n24_extra.final.scaffolds/angJap1) (angJap1)
           - name: Japanese quail 26 Jul-2013 (Coja_1.0/cotJap1) (cotJap1)
           - name: Kangaroo rat Jul. 2008 (Broad/dipOrd1) (dipOrd1)
           - name: Killdeer Aug 2014 (ASM70802v2/chaVoc2) (chaVoc2)
@@ -760,8 +758,7 @@ references:
           - name: Tropheryma whipplei TW08/27 (tropWhip_TW08_27)
           - name: Turkey Nov. 2014 (Turkey_5.0/melGal5) (melGal5)
           - name: Turkey Dec. 2009 (TGC Turkey_2.01/melGal1) (melGal1)
-          - name: Upper Galilee mountains blind mole rat Jun 2014 (S.galili_v1.0/nanGal1)
-                (nanGal1)
+          - name: Upper Galilee mountains blind mole rat Jun 2014 (S.galili_v1.0/nanGal1) (nanGal1)
           - name: Ureaplasma parvum serovar 3 str. ATCC 700970 (ureaUrea)
           - name: Verminephrobacter eiseniae EF01-2 (vermEise_EF01_2)
           - name: Vibrio cholerae O1 biovar eltor str. N16961 (vibrChol1)
@@ -795,8 +792,7 @@ references:
           - name: Xylella fastidiosa 9a5c (xyleFast)
           - name: Yangtze river dolphin 31 Jul 2013 (Lipotes_vexillifer_v1/lipVex1) (lipVex1)
           - name: Yellow-throated sandgrouse Jun 2014 (ASM69924v1/pteGut1) (pteGut1)
-          - name: Yellowbelly pufferfish May 2013 (version 1 of Takifugu flavidus genome/takFla1)
-                (takFla1)
+          - name: Yellowbelly pufferfish May 2013 (version 1 of Takifugu flavidus genome/takFla1) (takFla1)
           - name: Yersinia pestis CO92 (yersPest_CO92)
           - name: Zaire ebolavirus Aug. 2014 (NC_002549.1/zaiEbo1) (zaiEbo1)
           - name: Zebra Mbuna Mar 2012 (MetZeb1.1/mayZeb1) (mayZeb1)
@@ -1205,6 +1201,9 @@ references:
           - name: "Physcomitrella patens assembly version 1.2b (2014/03/27): pp1.2b"
           - name: Papaver somniferum Sep 2018 (opium poppy) (GCF_003573695.1)
           - name: A. mellifera genome (apiMel3.1 NCBI Amel_HAv3.1)
+          - name: Ecoli-O157-H7-Sakai
+          - name: Salm-enterica-Newport
+          - name: SARS-CoV-2 isolate Wuhan-Hu-1, complete genome (NC_045512)
           - name: Salmonella enterica (NC_016810.1)
           - name: S.enterica_NC_016810.1
           - name: Arabidopsis thaliana
@@ -1233,8 +1232,7 @@ references:
           - name: Cucumis sativus L. JGI v1.0
           - name: Arabidopsis lyrata JGI v1.0
           - name: Capsella rubella JGI v1.0
-          - name: Chlamydomonas reinhardtii JGI v5.0 assembly, annot v5.3.1 based on Augustus
-                u11.6
+          - name: Chlamydomonas reinhardtii JGI v5.0 assembly, annot v5.3.1 based on Augustus u11.6
           - name: Capsella rubella JGI annotation v1.0 on assembly v1
           - name: Beta vulgaris RefBeet v1.2
           - name: Erythranthe guttata JGI v2.0
@@ -1292,8 +1290,7 @@ references:
           - name: Zostera marina JGI v2.2
           - name: Marchantia polymorpha JGI v3.1
           - name: Solanum tuberosum ITAG 001
-          - name: Setaria italica JGI 8.3X chromosome-scale assembly release 2.0, annotation
-                version 2.1
+          - name: Setaria italica JGI 8.3X chromosome-scale assembly release 2.0, annotation version 2.1
           - name: Pyrus bretschneideri Pear Genome Project v1.0
           - name: Oryza sativa ssp. japonica JGI v7.0
           - name: Zoysia japonica ssp. nagirizaki Zoysia Genome Database v1.1
@@ -1332,7 +1329,6 @@ references:
           - name: Hevea brasiliensis NCBI Genomes v1
           - name: Daucus carota JGI v2.0
           - name: Foshan strain genomic contigs sequences, AaloF1 assembly.
-          - name: SARS-CoV-2 isolate Wuhan-Hu-1, complete genome (NC_045512)
           - name: Homo Sapiens (GRCh38) Transcriptome + ERCC
           - name: Influenza A virus (A/seal/Mass/1-SC35M/1980(H7N7))
           - name: Zebrafish (GRCz11/danRer11) without alt contigs
@@ -1343,3 +1339,4 @@ references:
           - name: ARS1 Aug. 2016 Capra hircus (goat) (San Clemente 2016 USDA) (GCF_001704415.2)
           - name: Chicken Oct. 2021 (bGalGal1.pat.whiteleghornlayer.GRCg7w_WZ) (GCF_016700215.2)
           - name: West African lungfish Jul 2021 (Protopterus annectens, PAN1.0) (GCF_019279795.1)
+          - name: African clawed frog (Xenopus laevis, J_2021 v10.1) (GCF_017654675.1)

@@ -1,12 +1,12 @@
 domains:
     - platform_url: http://galaxy.inf.ethz.ch
-      ip: 129.132.14.196
+      ip: 129.132.85.14
       version: IPv4
       asn: AS559 SWITCH
       org: Swiss Federal Institute of Technology Zurich
       release:
-          version_major: "17.09"
-          version_minor: null
+          version_major: "26.1"
+          version_minor: "1"
       location:
           city: Zurich
           region: Zurich
@@ -15,13 +15,13 @@ domains:
           country_name: Switzerland
           country_code: CH
           continent_code: EU
-          postal: "8092"
-          latitude: 47.3826
-          longitude: 8.5351
+          postal: "8044"
+          latitude: 47.3821
+          longitude: 8.5728
           timezone: Europe/Zurich
           currency: CHF
       response:
-          time: "2025-11-25T19:46:28Z"
+          time: "2026-12-16T01:18:43Z"
           status_code: 200
-          response_time_ms: 0
+          response_time_ms: 1824
           reason: OK

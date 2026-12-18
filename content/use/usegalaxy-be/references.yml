@@ -901,19 +901,130 @@ references:
           - name: Yersinia pseudotuberculosis IP 31758 (16070)
           - name: Yersinia pseudotuberculosis IP 32953 (12950)
           - name: Yersinia pseudotuberculosis YPIII (28743)
-          - name: Human (GRCh38/hg38) - Ensembl release 115
-          - name: Mouse (Mus musculus GRCm39) - Ensembl release 115 - Genome
-          - name: "Maize (Zea mays): Zea_mays_B73_RefGen_v5 - cDNA"
-          - name: "Maize (Zea mays): Zea_mays_B104_RefGen_v1 - cDNA"
-          - name: "Arabidopsis thaliana: Arabidopsis_thaliana_TAIR10 - Ensembl release 62
-                - Genome"
-          - name: Human (GRCh38/hg38) - Ensembl release 115 - cDNA
-          - name: Mouse (Mus musculus GRCm39) - Ensembl release 115 - cDNA
-          - name: "Arabidopsis thaliana: Arabidopsis_thaliana_TAIR10 - Ensembl release 62
-                - cDNA"
+          - name: Arachis_ipaensis_Peanut_Base_v1.0
+          - name: Arabidopsis_lyrata_JGI_v1.0
+          - name: Amborella_trichopoda_JGI_v1.0
+          - name: Ananas_comosus_JGI_v3.0
+          - name: Carica_papaya_JGI_ASGPB0.4
+          - name: Arabidopsis_thaliana_COL-0_TAIR10
+          - name: Arabidopsis_thaliana_COL-0_Araport11
+          - name: Capsella_rubella_JGI_annotation_v1.0_on_assembly_v1
+          - name: Arabidopsis_lyrata_JGI_v2.1
+          - name: Chlamydomonas_reinhardtii_JGI_v5.5
+          - name: Capsella_rubella_JGI_v1.0
+          - name: Carica_papaya_Hawaii_Agriculture_Research_Center
+          - name: Beta_vulgaris_RefBeet_1.1
+          - name: Amborella_trichopoda_Amborella_V1.0
+          - name: Brachypodium_distachyon_MIPS_1.2
+          - name: Cicer_arietinum_LIS_v1.0
+          - name: Brassica_oleracea_Ensembl_Genomes_v2.1
+          - name: Brassica_rapa_JGI_FPsc1.3
+          - name: Actinidia_chinensis_FEI_Lab_v1.0
+          - name: Cajanus_cajan_Penguin_Genomics_v5.0
+          - name: Citrullus_lanatus_Cucurbit_Genomics_Database_v1.0
+          - name: Fragaria_vesca_JGI_v1.1
+          - name: Erythranthe_guttata_JGI_v2.0
+          - name: Beta_vulgaris_RefBeet_v1.2
+          - name: Coffea_canephora_Coffee_Genome_Hub_v1
+          - name: Citrullus_lanatus_Cucurbit_Genomics_Database
+          - name: Citrus_clementina_JGI_v1.0
+          - name: Micromonas_commoda_JGI_v3.0
+          - name: Medicago_truncatula_JCVI_4.0
+          - name: Citrus_sinensis_JGI_v1_assembly_and_v1.0_annotation
+          - name: Malus_domestica_Penguin_Genomics_v2
+          - name: Chenopodium_quinoa_JGI_v1.0
+          - name: Cucumis_sativus_L._JGI_v1.0
+          - name: Gossypium_raimondii_JGI_v2.1
+          - name: Ostreococcus_lucimarinus_JGI_2.0
+          - name: Corchorus_olitorius_GenBank_v1.0
+          - name: Musa_acuminata_Banana_Genome_v1.0
+          - name: Oryza_sativa_ssp._japonica_JGI_v7.0
+          - name: Fragaria_vesca_Strawberry_Genome_1.0
+          - name: Ostreococcus_lucimarinus_JGI_v2.0_assembly_and_annotation
+          - name: Cucumis_melo_Melonomics_v3.5
+          - name: Glycine_max_JGI_Wm82.a2.v1
+          - name: Oryza_brachyantha_Ensembl_Plants_v1.4b
+          - name: Eucalyptus_grandis_JGI_v2.0
+          - name: Oryza_sativa_ssp._indica_MBKBASE_v1.0
+          - name: Physcomitrella_patens_JGI_v3.3
+          - name: Prunus_persica_JGI_release_v1.0
+          - name: Glycine_max_JGI_Glyma1.1_annotation_of_the_chromosome-based_Glyma1_assembly
+          - name: Marchantia_polymorpha_JGI_v3.1
+          - name: Manihot_esculenta_JGI_v6.1
+          - name: Selaginella_moellendorffii_JGI_v1.0
+          - name: Spirodela_polyrhiza_JGI_v2.0
+          - name: Hevea_brasiliensis_NCBI_Genomes_v1
+          - name: Thellungiella_parvula_TpV84
+          - name: Ricinus_communis_JCVI_1.0
+          - name: Ricinus_communis_JGI_v0.1
+          - name: Medicago_truncatula_JGI_Mt4.0v1
+          - name: Musa_acuminata_Genescope-Cirad
+          - name: Oryza_sativa_ssp._indica_9311_BGF_2005
+          - name: Theobroma_cacao_RefSeq_v1.1
+          - name: Oropetium_thomaeum_JGI_v1.0
+          - name: Pyrus_bretschneideri_Pear_Genome_Project_v1.0
+          - name: Gossypium_raimondii_JGI_annotation_v2.1_on_assembly_v2.0
+          - name: Zostera_marina_JGI_v2.2
+          - name: Vigna_radiata_var._radiata_LIS_v6
+          - name: Manihot_esculenta_Cassava4
+          - name: Elaeis_guineensis_NCBI_Genome_v1.0
+          - name: Oryza_sativa_ssp._japonica_MSU_RGAP_7
+          - name: Nelumbo_nucifera_LOTUS-DB_v1.1
+          - name: Physcomitrella_patens_JGI_assembly_release_v1.1_and_COSMOSS_annotation_v1.6
+          - name: Prunus_persica_JGI_v2.1
+          - name: Populus_trichocarpa_JGI_v3.1
+          - name: Malus_domestica_IASMA
+          - name: Setaria_italica_JGI_v2.2
+          - name: Hordeum_vulgare_MIPS
+          - name: Phalaenopsis_equestris_Genomics_v1.0
+          - name: Tarenaya_hassleriana_RefSeq_v1
+          - name: Petunia_axillaris_Sol_Genomics_v1.6.2
+          - name: Sorghum_bicolor_JGI_1.4
+          - name: Utricularia_gibba_CoGe_v4
+          - name: Solanum_lycopersicum_ITAG_2.3
+          - name: Capsicum_annuum_Pepper_Genome_v2.0
+          - name: Hordeum_vulgare_Ensembl_Genomes_ASM32608v1
+          - name: Theobroma_cacao_D._Gilbert_public_gene_set_8_Mar_2012_on_assembly_v1.1
+          - name: Solanum_lycopersicum_Sol_Genomics_itag2.4
+          - name: Vitis_vinifera_genescope_v1
+          - name: Vitis_vinifera_JGI_12xMarch2010
+          - name: Sorghum_bicolor_JGI_v3.1
+          - name: Solanum_tuberosum_ITAG_001
+          - name: Zoysia_japonica_ssp._nagirizaki_Zoysia_Genome_Database_v1.1
+          - name: Ziziphus_jujuba_RefSeq_v1.1
+          - name: Phyllostachys_edulis_NCGR_v1.0
+          - name: Zea_mays_B73_AGP_v4.0
+          - name: Zea_mays_B73_5b.60
+          - name: Picea_abies_ConGenIE_v1.0
+          - name: Triticum_aestivum_Ensembl_Plants_TGACv1
+          - name: Brachypodium_distachyon_JGI_v3.1
+          - name: Lotus_japonicus_Kazusa_2.5
+          - name: Trifolium_pratense_JGI_v2
+          - name: Daucus_carota_JGI_v2.0
+          - name: Solanum_tuberosum_JGI_v4.03
+          - name: Setaria_italica_JGI_8.3X_chromosome-scale_assembly_release_2.0_annotation_version_2.1
+          - name: Populus_trichocarpa_JGI_assembly_release_v3.0_annotation_v3.0
+          - name: Chlamydomonas_reinhardtii_JGI_v5.0_assembly_annot_v5.3.1_based_on_Augustus_u11.6
+          - name: Eucalyptus_grandis_JGI_assembly_v1.0_annotation_v1.1
+          - name: Schrenkiella_parvula_Thellungiella_v2.0_TpV84
+          - name: Brassica_rapa_Annotation_v1.2_on_assembly_v1.1_Phytozome_9.1
+          - name: Hordeum vulgare Morex IPK-RefSeq1.0
+          - name: Triticum aestivum Chinese spring IWGSC_RefSeq_v1.0
+          - name: Apostasia_shenzhenica_v1.0
+          - name: Asparagus_officinalis_v1.1
+          - name: Calamus simplicifolius v1.0
+          - name: Cenchrus_americanus_v1.0
+          - name: Elaeis_guineensis_EG5.1
+          - name: Musa_acuminata_Banana_Genome_v2.0
+          - name: Hordeum_vulgare_IBC_PGSB_v2
+          - name: Saccharum_spontaneum_v20190103
+          - name: Selaginella_moellendorffii_NCBIr100
+          - name: Zea_mays_PH207_v1.0
+          - name: Triticum_turgidum_Svevo_v1.0
+          - name: Triticum_aestivum_IWGSC1.1
+          - name: Human Dec. 2013 (GRCh38/hg38)
           - name: Human CHM13 2.0 (T2T Consortium) Jan. 2022
-          - name: Homo sapiens (hg19 with mtDNA replaced with rCRS, and containing pUC18 and
-                phiX174) (hg19_rCRS_pUC18_phiX174)
+          - name: Homo sapiens (hg19 with mtDNA replaced with rCRS, and containing pUC18 and phiX174) (hg19_rCRS_pUC18_phiX174)
           - name: A. mellifera Nov. 2010 (GCF_000002195.4/Amel_4.5) (Amel_4.5)
           - name: Human Apr. 2003 (NCBI33/hg15) (hg15)
           - name: Mouse Jun. 2020 (GRCm39/mm39) (mm39)
@@ -1210,8 +1321,7 @@ references:
           - name: Tibetan ground jay Jan 2013 (PseHum1.0/pseHum1) (pseHum1)
           - name: Tiger rockfish 22 Oct-2013 (Snig1.0/sebNig1) (sebNig1)
           - name: Tongue sole 28 Jan-2014 (Cse_v1.0/cynSem1) (cynSem1)
-          - name: Upper Galilee mountains blind mole rat Jun 2014 (S.galili_v1.0/nanGal1)
-                (nanGal1)
+          - name: Upper Galilee mountains blind mole rat Jun 2014 (S.galili_v1.0/nanGal1) (nanGal1)
           - name: SARS-CoV-2 Jan. 2020 (NC_045512.2) (wuhCor1)
           - name: Wallaby Nov. 2007 (Baylor 1.0/macEug1) (macEug1)
           - name: Water buffalo Sep. 2013 (UMD_CASPUR_WB_2.0/bubBub1) (bubBub1)
@@ -1223,14 +1333,12 @@ references:
           - name: Wild yak Oct 2011 (BosGru_v2.0/bosMut1) (bosMut1)
           - name: X. tropicalis Nov. 2019 (UCB_Xtro_10.0/xenTro10) (xenTro10)
           - name: Yangtze river dolphin 31 Jul 2013 (Lipotes_vexillifer_v1/lipVex1) (lipVex1)
-          - name: Yellowbelly pufferfish May 2013 (version 1 of Takifugu flavidus genome/takFla1)
-                (takFla1)
+          - name: Yellowbelly pufferfish May 2013 (version 1 of Takifugu flavidus genome/takFla1) (takFla1)
           - name: Zaire ebolavirus Aug. 2014 (NC_002549.1/zaiEbo1) (zaiEbo1)
           - name: Zebra mbuna Mar 2012 (MetZeb1.1/mayZeb1) (mayZeb1)
           - name: Oxytricha trifallax Sep. 2015 (WashU ASM129792v1/oxyTri2) (oxyTri2)
           - name: Mouse Dec. 2011 (GRCm38/mm10)
           - name: Mouse Jun. 2020 (GRCm39/mm39)
-          - name: Human Dec. 2013 (GRCh38/hg38)
           - name: Drosophila melanogaster (BDGP6) - Ensembl release 104
           - name: Mouse (Mus musculus GRCm39) - Ensembl release 104
           - name: mus_musculus_GRCm39_ensembl_r104_cdna

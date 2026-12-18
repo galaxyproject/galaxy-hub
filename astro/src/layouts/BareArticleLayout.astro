@@ -7,13 +7,20 @@
 
 import '../styles/global.css';
 import '../styles/bootstrap-compat.css'; /* ensure Astro styles */
+import PlausibleEu from '../components/bare/PlausibleEu.astro';
 
 interface Props {
   title: string;
   description?: string;
+  /** Ask search engines not to index the page (drafts). */
+  noindex?: boolean;
+  /** Absolute URL of the page search engines should index instead, e.g. the Hub page a bare copy mirrors. */
+  canonical?: string;
+  /** Wrap the slot in the prose article; pages built from components that bring their own styles turn it off. */
+  prose?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, noindex = false, canonical, prose = true } = Astro.props;
 ---
 
 <!doctype html>
@@ -22,17 +29,20 @@ const { title, description } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description || `${title} - Galaxy Community Hub`} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
     <title>{title} | Galaxy</title>
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <PlausibleEu />
   </head>
   <body class="min-h-screen bg-white text-chicago-900">
     <!-- Tight top padding: these pages are iframed into a host that supplies its own
          chrome, so vertical space above the content is wasted. Sides and bottom keep
          their breathing room. -->
     <main class="px-4 pt-2 pb-6 sm:px-6 sm:pb-8 lg:px-8 lg:pb-10">
-      <article class="prose prose-lg prose-galaxy max-w-none">
+      <article class:list={prose ? 'prose prose-compact prose-galaxy max-w-none' : 'mx-auto max-w-[1200px]'}>
         <slot />
       </article>
     </main>
@@ -50,8 +60,8 @@ const { title, description } = Astro.props;
 <style is:global>
   /* Prose styles for bare pages */
   .prose-galaxy {
-    --tw-prose-links: #25537b;
-    --tw-prose-headings: #2c3143;
+    --tw-prose-links: var(--gx-link);
+    --tw-prose-headings: var(--gx-fg-strong);
   }
 
   .prose-galaxy table {
@@ -75,20 +85,9 @@ const { title, description } = Astro.props;
   .prose-galaxy a {
     color: var(--tw-prose-links);
     text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, var(--tw-prose-links) 40%, transparent);
+    text-decoration-color: var(--gx-link-line);
     text-underline-offset: 2px;
     overflow-wrap: anywhere;
-  }
-
-  .prose-galaxy a:hover {
-    text-decoration: underline;
-    text-decoration-color: currentColor;
-  }
-
-  .prose a:hover {
-    text-decoration: underline;
-    text-decoration-color: currentColor;
-    color: var(--tw-prose-links);
   }
 
   .prose-galaxy code {
@@ -118,7 +117,7 @@ const { title, description } = Astro.props;
     color: var(--tw-prose-headings);
   }
 
-  article.prose.prose-lg.prose-galaxy.max-w-none {
+  article.prose.prose-compact.prose-galaxy.max-w-none {
     max-width: 1200px;
     margin: 0 auto !important;
   }

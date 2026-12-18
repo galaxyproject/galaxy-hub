@@ -1,0 +1,27 @@
+domains:
+    - platform_url: https://usegalaxy.ca/
+      ip: 198.168.187.40
+      version: IPv4
+      asn: AS22953 Calcul Quebec
+      org: McGill University
+      release:
+          version_major: "26.1"
+          version_minor: 3.dev0
+      location:
+          city: Montreal
+          region: Quebec
+          region_code: QC
+          country: CA
+          country_name: Canada
+          country_code: CA
+          continent_code: NA
+          postal: H4X
+          latitude: 45.5046
+          longitude: -73.5749
+          timezone: America/Toronto
+          currency: CAD
+      response:
+          time: "2026-12-16T01:18:43Z"
+          status_code: 200
+          response_time_ms: 248
+          reason: OK

@@ -1,0 +1,28 @@
+schema_version: 1
+platform_url: http://omicstudio.cloud:4001/
+last_checked: "2026-12-16T01:18:43Z"
+last_success: null
+consecutive_failures: 1
+last_request:
+    ok: false
+    http_status: null
+    response_time_ms: null
+    error: Timeout after 30s
+observed:
+    status: unknown
+    since: "2026-12-16T01:18:43Z"
+public:
+    status: unknown
+    since: "2026-12-16T01:18:43Z"
+current_release: null
+counts:
+    tools: null
+    genomes: null
+steps:
+    version:
+        last_checked: "2026-12-16T01:18:43Z"
+transitions: []
+failures:
+    - time: "2026-12-16T01:18:43Z"
+      step: version
+      error: Timeout after 30s

@@ -1,5 +1,6 @@
 import type { CollectionEntry } from 'astro:content';
-import { loadDesignations, normalizeUrl } from '../../../utils/designations';
+import { normalizeUrl } from '../../../utils/designations';
+import { isOperativeDesignation, matchDesignation } from '../../../utils/instances/designations';
 import { loadDomains } from '../../../utils/domains';
 
 export interface MapPlatform {
@@ -16,26 +17,17 @@ export interface MapPlatform {
 }
 
 /**
- * Filter platforms to only operative ones based on designations.csv
+ * Filter platforms to only operative ones based on designations.csv.
+ * A platform is matched by any of its platform URLs (or its page url), host plus path prefix, and is
+ * operative unless its row says Operative=0. Platforms missing from the CSV count as operative.
  */
 export function filterOperativePlatforms(platforms: CollectionEntry<'platforms'>[]): CollectionEntry<'platforms'>[] {
-  const designations = loadDesignations();
+  return platforms.filter((platform) => isOperativePlatform(platform));
+}
 
-  return platforms.filter((platform) => {
-    const platformUrl = platform.data.url;
-    if (!platformUrl) return false;
-
-    const normalizedUrl = normalizeUrl(platformUrl);
-    const designation = designations.get(normalizedUrl);
-
-    // Broadly match where Operative not listed or Operative=1
-    return (
-      !designation ||
-      designation.operative === null ||
-      designation.operative === undefined ||
-      String(designation.operative) !== '0'
-    );
-  });
+export function isOperativePlatform(platform: CollectionEntry<'platforms'>): boolean {
+  const urls = [...(platform.data.platforms ?? []).map((entry) => entry.platform_url), platform.data.url];
+  return isOperativeDesignation(matchDesignation(urls));
 }
 
 /**

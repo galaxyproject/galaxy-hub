@@ -220,6 +220,18 @@ alexkanterakis:
     github: false
     joined: 2026-01
 
+alfalconetti:
+    gtn-halloffame: "no"
+    name: Andrea Luca Falconetti
+    joined: 2026-12
+    elixir_node: it
+    matrix: 'alfalconetti:matrix.org'
+    bio: "SEMM PhD student at the University of Bari"
+    location:
+      country: IT
+      lat: 41.11
+      lon: 16.88
+
 alisajidimami:
     gtn-halloffame: "no"
     name: Ali Sajid Imami
@@ -1075,6 +1087,14 @@ itisalirh:
     name: Alireza Heidari
     joined: 2026-01
 
+janinegehriglux:
+    gtn-halloffame: "no"
+    name: Janine Marie Gehrig Lux
+    github: false
+    joined: 2026-11    
+    affiliations:
+      - ai4social
+
 jannemarkustoivonen:
     gtn-halloffame: "no"
     name: Janne Markus Toivonen
@@ -1092,6 +1112,10 @@ jellescholtalbers:
     name: Jelle Scholtalbers
     github: false
     joined: 2026-01
+
+jvmourao:
+    name: Joana Mourão
+    joined: 2026-11
 
 jnussbaum:
     gtn-halloffame: "no"
@@ -1118,10 +1142,14 @@ kevinvanneste:
     joined: 2026-01
 
 kgerb:
-    gtn-halloffame: "no"
     name: Kilian Gerberding
     joined: 2026-06
     email: kilian.gerberding@geosense.uni-freiburg.de
+    orcid: 0009-0002-5001-2571
+    linkedin: kilian-gerberding
+    bio: Researcher at the Chair of Sensor-based Geoinformatics (geosense), University of Freiburg, working on [3Dtrees.earth](https://3dtrees.earth). Profile on [ResearchGate](https://www.researchgate.net/profile/Kilian-Gerberding).
+    affiliations:
+        - uni-freiburg
 
 khaivandangusf2210:
     name: Khai Van Dang
@@ -1398,6 +1426,10 @@ polinakhmelevskaia:
     name: Polina Khmelevskaia
     github: false
     joined: 2026-01
+
+praissyzefi:
+    name: Praissy Zefi Jeyakumar
+    joined: 2026-11
 
 profgiuseppe:
     gtn-halloffame: "no"
@@ -2300,6 +2332,11 @@ traceytimmswilson:
     github: false
     joined: 2026-01
 
+trongthucnguyen:
+    name: Thuc Nguyen
+    joined: 2026-11
+    orcid: "0000-0003-1089-5920"
+
 tsaisangdederichs:
     gtn-halloffame: "no"
     name: Tsai-sang Dederichs
@@ -2563,6 +2600,11 @@ KlemensFroehlich:
     name: Klemens Fröhlich
     joined: 2021-08
 
+KontainPluton:
+    name: Quentin Bialota
+    orcid: 0009-0004-5092-7207
+    joined: 2026-12
+
 kostrykin:
     name: Leonid Kostrykin
     orcid: 0000-0003-1323-3762
@@ -2590,7 +2632,7 @@ kxk302:
     email: kxk302@gmail.com
     joined: 2021-02
 
-kysrpex:
+domgz:
     name: José Manuel Domínguez
     joined: 2023-10
     elixir_node: de
@@ -3816,6 +3858,11 @@ sebastian-preissl:
 sonalhenson:
     name: Sonal Henson
     joined: 2023-09
+Sooosii:
+    name: Soroush Sehat
+    joined: 2026-12
+    orcid: 0009-0002-6272-9027
+    bio: Molecular Biology and Genetics undergraduate at Biruni University (Istanbul), interested in single-cell data analysis.
 Shians:
     name: Shian Su
     joined: 2019-02
@@ -4253,6 +4300,12 @@ valentinmarcon:
 vdda:
     name: Victoria Dominguez del Angel
     joined: 2017-09
+
+vebaev:
+    name: Vesselin Baev
+    email: baev@uni-plovdiv.bg
+    orcid: 0000-0002-5224-9145
+    joined: 2026-10
 
 VerenaMoo:
     name: Verena Moosmann
@@ -4695,3 +4748,11 @@ fsouard:
 RJMW:
     name: Ralf Weber
     joined: 2026-09
+    
+gsaudade99:
+    name: Gabriel Saudade
+    matrix: 'gsaudade:matrix.org'
+    email: saudade@informatik.uni-freiburg.de
+    joined: 2026-11
+    affiliations:
+      - uni-freiburg
