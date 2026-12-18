@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test, expect, type Page } from '@playwright/test';
 import matter from 'gray-matter';
+import { contentMatchesSubsite } from '../src/utils/subsites';
 
 // Galaxy@Pasteur's welcome page: the bare page Galaxy embeds, and the /pasteur/ subsite home
 // that renders the same inserts (content/pasteur/*.md).
@@ -142,7 +143,7 @@ test('not-prose links keep the prose underline outside bare pages', async ({ pag
 });
 
 test.describe('Galaxy@Pasteur bare news and events', () => {
-  // Titles of items tagged only for other subsites: they must never be listed for Pasteur.
+  // Titles of items the site's subsite rule keeps off Pasteur: they must never be listed for it.
   const otherSubsiteTitles = (collection: string) => {
     const forPasteur = new Set<string>();
     const forOthers = new Set<string>();
@@ -152,9 +153,8 @@ test.describe('Galaxy@Pasteur bare news and events', () => {
         if (entry.isDirectory()) walk(full);
         else if (entry.name.endsWith('.md')) {
           const { data } = matter(fs.readFileSync(full, 'utf8'));
-          const subsites = [data.subsites ?? []].flat().map((s: unknown) => String(s).trim().toLowerCase());
-          if (!data.title || subsites.length === 0) continue;
-          const pasteur = ['all', 'all-eu', 'pasteur'].some((id) => subsites.includes(id));
+          if (!data.title) continue;
+          const pasteur = contentMatchesSubsite(data.subsites, 'pasteur');
           (pasteur ? forPasteur : forOthers).add(String(data.title));
         }
       }
