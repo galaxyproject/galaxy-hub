@@ -98,6 +98,6 @@ Further priorities include broader biomedical benchmark workflows, reusable prep
 
 ## Acknowledgements
 
-- Additional thanks to Aerda Saliko for working and integrating the DNABERT-2 foundation model.
+- Thanks to Aerda Saliko for working and integrating the DNABERT-2 foundation model.
 - Additional thanks to the Galaxy-ML contributors, the Galaxy community and the Galaxy-ML SIG for their ongoing work and support. The development of machine learning capabilities in Galaxy is made possible through funding from [de.NBI](https://www.denbi.de/) and [University of Freiburg](https://www.uni-freiburg.de/).
 
