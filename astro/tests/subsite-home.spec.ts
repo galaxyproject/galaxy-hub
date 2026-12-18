@@ -45,7 +45,7 @@ test.describe('Subsite home inserts', () => {
         { label: 'Laniakea', href: 'https://github.com/Laniakea-elixir-it' },
         { label: 'UseGalaxy.eu feed', href: '/eu/feed.atom' },
       ],
-      pasteur: [{ label: 'UseGalaxy.eu feed', href: '/eu/feed.atom' }],
+      pasteur: [{ label: 'Galaxy@Pasteur', href: 'https://galaxy.pasteur.fr/' }],
     };
 
     const cardStyle = (page: import('@playwright/test').Page, site: string) =>
@@ -200,13 +200,17 @@ test.describe('Subsite home inserts', () => {
       expect(chipBox.y - (lastParagraphBox.y + lastParagraphBox.height)).toBeLessThan(32);
     });
 
-    test('/pasteur/ footer card has no leading gap above the chips', async ({ page }) => {
+    test('/pasteur/ footer card has no leading gap and its paragraph sits right above the chips', async ({ page }) => {
       await page.goto('/pasteur/', { waitUntil: 'domcontentloaded' });
       const card = page.locator(cardSelector).last();
+      await expect(card.locator('p')).toHaveCount(1);
       const cardBox = (await card.boundingBox())!;
+      const paragraphBox = (await card.locator('p').boundingBox())!;
       const chipBox = (await card.locator('ul > li > a').first().boundingBox())!;
-      // Card padding is 24px; any extra spacer would push the chips lower.
-      expect(chipBox.y - cardBox.y).toBeLessThanOrEqual(26);
+      // Card padding is 24px; any extra spacer would push the paragraph lower.
+      expect(paragraphBox.y - cardBox.y).toBeLessThanOrEqual(26);
+      expect(paragraphBox.y + paragraphBox.height).toBeLessThanOrEqual(chipBox.y);
+      expect(chipBox.y - (paragraphBox.y + paragraphBox.height)).toBeLessThan(32);
     });
 
     test('/freiburg/, /eu/ and /cz/ keep a single footer card', async ({ page }) => {
