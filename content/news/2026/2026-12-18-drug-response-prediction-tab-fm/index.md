@@ -3,7 +3,7 @@ subsites:
 - eu
 - freiburg
 date: '2026-12-18'
-title: Predicting drug response from gene expression with TabICL on Galaxy
+title: Predicting drug response from gene expression with Tabular Foundation Model on Galaxy
 tags: [tools, workflow]
 tease: "Evaluation of transcriptome-based camptothecin-response prediction using feature selection and TabICL v2 on Galaxy Europe."
 contributions:
@@ -18,7 +18,7 @@ contributions:
 
 Transcriptome-based drug-response prediction models associations between gene expression and pharmacological sensitivity in cancer cell lines. These models can support compound prioritisation and the identification of candidate response biomarkers. [CellHit](https://doi.org/10.1038/s41467-025-56827-5) is an interpretable framework that uses XGBoost regression models trained on drug-sensitivity measurements from the Genomics of Drug Sensitivity in Cancer (GDSC) and PRISM resources. CellHit incorporates Celligner alignment of cell-line and tumour transcriptomes to support prediction from patient-derived expression profiles. Clinical application of such predictions requires independent validation.
 
-Using datasets from the CellHit study, this analysis evaluates camptothecin-response prediction from gene expression with the TabICL v2 tabular foundation model. The [Galaxy workflow](https://usegalaxy.eu/workflows/invocations/a979c1c5b1f22036) integrates data preparation, selection of 200 gene features, regression, and evaluation, with recorded analysis parameters and dataset provenance.
+Using datasets from the CellHit study, this analysis evaluates camptothecin-response prediction from gene expression with the TabICL v2 tabular foundation model. The [Galaxy workflow](https://usegalaxy.eu/u/kumara/w/cellhit-drug-response-prediction) and its [invocation](https://usegalaxy.eu/workflows/invocations/8ce49110bce777d0) showcase data preparation, selection of 200 gene features, regression, and evaluation, with recorded analysis parameters and dataset provenance.
 
 ## Materials and methods
 
@@ -38,7 +38,8 @@ The response table is filtered to **DrugID 1003 (camptothecin)**. Response value
 
 ### Data partitioning and feature selection
 
-The joined table is split into **75% training data and 25% test data**, with random seed **42**. Feature selection then runs on the training partition using Galaxy's **SelectKBest** tool with the **`f_regression`** scoring function, retaining **200 genes** from the original 18,174 features.
+The joined table is split into **75% training data and 25% test data**, with random seed **42**. Feature selection then runs on the training partition using Galaxy's **SelectKBest** tool with the **`f_regression`** scoring function, retaining **200 genes** from the original 18,174 features. Higher the number of retained features, the greater the computational cost of regression and SHAP explanation. The workflow can be re-run with a different number of features to explore this trade-off.
+The feature selection step is configured to use the training partition only, preventing test-response information from influencing feature selection. The same gene columns are extracted from the test partition for subsequent regression and evaluation.
 
 The `f_regression` function computes a univariate F-statistic for the linear association between each gene feature and the response. The 200 highest-scoring features are retained, and the same gene columns are extracted from the test partition. This procedure reduces input dimensionality without explicitly evaluating interactions between genes. Restricting feature ranking to the training partition prevents test-response information from influencing feature selection.
 
@@ -58,11 +59,11 @@ The figures and summary statistics below describe an earlier completed run in th
 
 Each point represents a cell line, with measured `LN_IC50` on the horizontal axis and predicted `LN_IC50` on the vertical axis. The dashed identity line (`y = x`) represents exact agreement. Points above this line indicate overestimation of `LN_IC50` and therefore underestimation of drug sensitivity; points below the line indicate the converse.
 
-Measured and predicted responses exhibit a positive association (Pearson r = 0.674; Spearman ρ = 0.671), indicating partial recovery of response magnitude and relative ordering across cell lines. However, substantial deviations from the identity line remain. The predicted response range is narrower than the measured range, with underestimation particularly apparent at high measured `LN_IC50`.
+Measured and predicted responses exhibit a positive association (Pearson r = 0.674; Spearman ρ = 0.671), indicating partial recovery of response magnitude and relative ordering across cell lines. The predicted response range is narrower than the measured range, with underestimation particularly apparent at high measured `LN_IC50`.
 
 ![Two-dimensional kernel density estimate of measured and predicted LN_IC50, with yellow indicating higher sample density and purple indicating lower density.](./images/true-vs-predicted-kde-density-contours.png)
 
-The two-dimensional kernel density estimate (KDE) summarises the joint distribution of measured and predicted responses. The principal density maximum occurs at measured `LN_IC50` values of approximately −3 to −2 and predicted values near −2. The positive orientation of the contours is consistent with the association observed in the scatter plot, while their dispersion relative to the identity line illustrates prediction discrepancies. These contours describe estimated sample density and do not represent confidence intervals or predictive uncertainty.
+The two-dimensional kernel density estimate (KDE) summarises the joint distribution of measured and predicted responses. The principal density maximum occurs at measured `LN_IC50` values of approximately −3 to −2 and predicted values near −2. The positive orientation of the contours is consistent with the association observed in the scatter plot, while their dispersion relative to the identity line illustrates inferior prediction.
 
 The [test-metrics output](https://usegalaxy.eu/api/datasets/40160950115d555e705afa158ba0ec39/display) reports R² and RMSE; correlation coefficients and sample count are also displayed in the scatter plot.
 
@@ -74,7 +75,8 @@ The [test-metrics output](https://usegalaxy.eu/api/datasets/40160950115d555e705a
 | Root mean squared error (RMSE) | 1.33 |
 | Number of test samples | 172 |
 
-An R² of 0.427 corresponds to an approximately 42.7% reduction in squared prediction error relative to assigning each test sample the mean measured response of the test set. RMSE quantifies prediction error in `LN_IC50` units. The scatter plot additionally reports a mean absolute error (MAE) of 1.07; RMSE gives greater weight to large residuals than MAE.
+An R² of 0.427 corresponds to an approximately 42.7% reduction in the sum of squared prediction errors compared with a baseline that predicts the mean measured response of the test set for every sample. 
+RMSE quantifies prediction error in `LN_IC50` units. The scatter plot additionally reports a mean absolute error (MAE) of 1.07; RMSE gives greater weight to large residuals than MAE.
 
 ### SHAP interpretation and SLFN11-associated camptothecin sensitivity
 
@@ -98,4 +100,4 @@ Evaluation on a single training/test partition does not establish robustness acr
 
 The workflow can also be adapted to other compounds represented in the response table, such as vinblastine or cisplatin, by selecting the corresponding drug identifier and repeating data preparation, feature selection, and evaluation. Predictive performance must be assessed separately for each compound.
 
-The [workflow invocation](https://usegalaxy.eu/workflows/invocations/a979c1c5b1f22036) provides access to analysis steps and outputs. The [TabICL tool on Galaxy Europe](https://usegalaxy.eu/?tool_id=tabicl) supports application of the model to additional tabular datasets.
+The [workflow invocation](https://usegalaxy.eu/workflows/invocations/8ce49110bce777d0) provides access to analysis steps and outputs. The [TabICL tool on Galaxy Europe](https://usegalaxy.eu/?tool_id=tabicl) supports application of the model to additional tabular datasets.
