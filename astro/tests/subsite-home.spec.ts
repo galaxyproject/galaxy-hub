@@ -187,8 +187,8 @@ test.describe('Subsite home inserts', () => {
       const card = page.locator(cardSelector).last();
 
       await expect(card.locator('img[alt="ELIXIR Italy"]')).toHaveCount(1);
-      await expect(card.locator('img[alt="CINECA"]')).toHaveCount(0);
-      await expect(card.getByRole('link', { name: 'CINECA', exact: true })).toBeVisible();
+      await expect(card.locator('img[alt="CINECA"]')).toHaveCount(1);
+      await expect(card.locator('p').getByRole('link', { name: 'CINECA', exact: true })).toBeVisible();
       await expect(card.locator('p')).toHaveCount(2);
 
       const logoBox = (await card.locator('img[alt="ELIXIR Italy"]').boundingBox())!;
