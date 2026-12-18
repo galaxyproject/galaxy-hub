@@ -79,6 +79,39 @@ The changes also improve input validation and package plots into a Galaxy output
 
 The TabICL example demonstrates SHAP explanations within an executed Galaxy workflow. Performance plots answer how well a model predicts on evaluation data; SHAP addresses how input features contribute to the output being explained. Keeping both alongside the workflow provides a more informative analysis record than predictions alone. The sample limit and explained output must accompany interpretation, particularly for multiclass models. See the [TabICL workflow report](https://galaxyproject.org/news/2026-10-14-tabicl/) for the demonstrated configuration.
 
+## Machine learning for Social Sciences and Digital Humanities
+
+Machine learning development in Galaxy in 2026 also expanded beyond biomedical applications, 
+supporting research in the Social Sciences and Digital Humanities.
+These activities spearheaded by [Daniela Schneider](https://github.com/Sch-Da) in the course of the Horizon Europe project 
+[AI4SOCIAL+](https://galaxyproject.org/news/2026-11-10-ai4social/) are supported on the technical
+side by [Ivo Leist](https://github.com/ivoleist) and [Anup Kumar](https://github.com/anuprulez).
+
+### Speech processing and phonetic analysis
+
+The integration of [Montreal Forced Aligner and new-fave](https://galaxyproject.org/news/2026-12-03-mfa-new-fave/) 
+provides access to pretrained acoustic models, speech alignment, model adaptation and phonetic feature extraction. 
+Combined with Praat asan interactive Galaxy Tool, these tools enable workflows that connect automated speech processing 
+with manual validation.
+
+The integration of [WhisperX](https://galaxyproject.org/news/2026-11-23-whisperx/) further extends Galaxy's speech 
+processing capabilities through automatic speech recognition, speaker diarisation and word-level timestamps.
+
+### Natural language processing and large language models
+
+As presented in the [Digital Humanities SIG report from GCC 2026](https://galaxyproject.org/news/2026-06-30-gcc-ssh/), 
+the integration of spaCy and Stanford Stanza expands Galaxy's multilingual natural language processing capabilities.
+In additio, the integration of [LangChain Text Splitters](https://galaxyproject.org/news/2026-10-02-langchain-text-splitters/) 
+provides configurable document preprocessing strategies for large language model applications, including retrieval-augmented generation (RAG).
+
+### Optical character recognition
+
+The [collaboration between DaSCH and Galaxy](https://galaxyproject.org/news/2026-02-03-da-sch/) 
+demonstrates the application of multimodal language models to historical documents 
+through a reproducible text recognition workflow. Ongoing development of the Kraken and Ketos tool suite 
+focuses on improving neural text recognition, model training and adaptation, GPU acceleration, and the efficient 
+processing of historical document collections.
+
 ## Ongoing work and stay tuned for 2027
 
 The ongoing programme includes Optuna, protein foundation models, TabPFN fine-tuning, further TabICL development and conformal prediction. The objectives below describe the intended direction of that work. The supplied achievement sources do not establish release dates or completed validation for these capabilities.
