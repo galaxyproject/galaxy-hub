@@ -18,7 +18,7 @@ contributions:
 
 During 2026, machine learning development in Galaxy expanded access to pretrained tabular and biological sequence models, modernised the Galaxy-ML software stack, and improved model evaluation and interpretation. Together, these developments support analyses that connect data preparation, prediction, explanation and reusable workflows through the Galaxy interface.
 
-This report reviews achievements documented in the linked announcements, software release and merged contributions, with implementation status checked on 18 December 2026. The original TabPFN integration from 2025 provides the starting point for this year's advances. The final section describes ongoing work and its technical objectives; those objectives do not imply released functionality or completed benchmarks.
+This report reviews achievements documented in the linked announcements, software release and contributions, with implementation status checked on 18 December 2026. The original TabPFN integration from 2025 provides the starting point for this year's advances. The final section describes ongoing work and its technical objectives; those objectives do not imply released functionality or completed benchmarks.
 
 ## Pretrained models for tabular learning
 
@@ -52,10 +52,6 @@ The implementation also addresses compatibility between the original model archi
 ![Layer wise attention](./images/bert1.png)
 
 ![Layer and attention head wise interactions](./images/bert2.png)
-
-
-![Measured versus predicted LN_IC50 for 172 test samples; the dashed identity line indicates exact agreement.](./images/true-vs-predicted.png)
-
 
 ## Galaxy-ML package modernisation
 
