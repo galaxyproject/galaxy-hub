@@ -76,9 +76,24 @@ The [test metrics](https://usegalaxy.eu/api/datasets/40160950115d555e705afa158ba
 | Root mean squared error (RMSE) | 1.33 |
 | Test samples in the prediction table | 172 |
 
-For that earlier run, R² indicates that the predictions account for approximately 43% of the variation in the held-out response values. RMSE measures prediction error in `LN_IC50` units, with lower values indicating smaller errors.
+From the above table, R² indicates that the predictions account for approximately 43% of the variation in the held-out response values. RMSE measures prediction error in `LN_IC50` units, with lower values indicating smaller errors.
 
-![SHAP values for the top features.](./images/shap-plot.png)
+### SHAP interpretation and SLFN11-associated camptothecin sensitivity
+
+![SHAP beeswarm plot showing SLFN11 as the highest-ranked feature, with high expression contributing to lower predicted LN_IC50.](./images/shap-plot.png)
+
+The SHAP (SHapley Additive exPlanations) beeswarm plot describes the contribution of individual gene features to the predicted drug response. Each row represents a gene, and each point represents an explained sample. Genes are ranked by their mean absolute SHAP value. Colour indicates the feature value, with blue representing low expression and pink representing high expression. Negative SHAP values decrease predicted `LN_IC50` relative to the reference prediction and therefore indicate a contribution towards greater predicted camptothecin sensitivity; positive values indicate the converse.
+
+**SLFN11 is the highest-ranked feature in the displayed explanation subset.** High SLFN11 expression is associated with negative SHAP values, extending to approximately **−1.0**, whereas low expression is associated with positive values of approximately **+0.5 to +0.7**. The model thus associates increased SLFN11 expression with lower predicted `LN_IC50` and greater camptothecin sensitivity. Its larger attribution magnitudes relative to the other displayed genes identify SLFN11 as a dominant contributor to these predictions.
+
+This pattern is consistent with published evidence of a strong association between **SLFN11 expression and camptothecin sensitivity**. [Zoppoli et al. (2012)](https://doi.org/10.1073/pnas.1205943109) reported a Pearson correlation of **r = 0.707** between SLFN11 expression and camptothecin activity in the NCI-60 panel. Their activity measure increases with sensitivity, so the positive correlation is consistent with the negative contribution to `LN_IC50` observed here. Experimental SLFN11 silencing also reduced camptothecin sensitivity ([Zoppoli et al., 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3443151/)). In Ewing sarcoma cells, SLFN11 knockdown increased the camptothecin IC50 from **10 to 75 nM**, providing independent functional evidence for this relationship ([Tang et al., 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4573368/)).
+
+More recently, [Stanage et al. (2026), *RPA exhaustion activates SLFN11 to eliminate cells with heightened replication stress*](https://doi.org/10.1038/s41556-025-01852-1), published in *Nature Cell Biology*, identified replication protein A (RPA) exhaustion and exposure of single-stranded DNA as triggers of SLFN11 activation under heightened replication stress. In their eHAP cell model, camptothecin induced a strong SLFN11-dependent cell-death response (Fig. 6b and Extended Data Fig. 9c). These findings provide recent functional support for the relationship between SLFN11 and camptothecin sensitivity, consistent with the direction of the SHAP attribution observed here.
+
+The SHAP analysis was configured to explain at most **10 samples**.
+
+
+## Conclusion
 
 The workflow shows how Galaxy can connect high-dimensional expression data to drug-response regression using feature selection and a pretrained tabular model. Results from a single cell-line split describe performance within this dataset; testing independent data and comparing with baseline models would help establish how well the approach generalises.
 
