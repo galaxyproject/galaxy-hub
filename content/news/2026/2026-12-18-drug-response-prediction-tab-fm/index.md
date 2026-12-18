@@ -5,7 +5,7 @@ subsites:
 date: '2026-12-18'
 title: Predicting drug response from gene expression with TabICL on Galaxy
 tags: [tools, workflow]
-tease: "Combine cancer cell-line expression profiles, feature selection, and a tabular foundation model to explore drug-response prediction on Galaxy Europe."
+tease: "Evaluation of transcriptome-based camptothecin-response prediction using feature selection and TabICL v2 on Galaxy Europe."
 contributions:
   authorship:
     - anuprulez
@@ -14,25 +14,17 @@ contributions:
     - deNBI
 ---
 
+## Introduction
 
-## Drug response prediction
+Transcriptome-based drug-response prediction models associations between gene expression and pharmacological sensitivity in cancer cell lines. These models can support compound prioritisation and the identification of candidate response biomarkers. [CellHit](https://doi.org/10.1038/s41467-025-56827-5) is an interpretable framework that uses XGBoost regression models trained on drug-sensitivity measurements from the Genomics of Drug Sensitivity in Cancer (GDSC) and PRISM resources. CellHit incorporates Celligner alignment of cell-line and tumour transcriptomes to support prediction from patient-derived expression profiles. Clinical application of such predictions requires independent validation.
 
-Drug response prediction is an important application of machine learning in precision oncology, aiming to identify 
-effective therapeutic compounds based on the molecular characteristics of cancer cells. By leveraging large-scale 
-pharmacogenomic datasets, machine learning models can learn associations between gene expression profiles and 
-drug sensitivity, facilitating drug prioritisation, biomarker discovery and drug repurposing. [CellHit](https://doi.org/10.1038/s41467-025-56827-5) is an interpretable machine learning framework that predicts cancer cell sensitivity to drugs using transcriptomic data. 
-It employs XGBoost regression models trained on drug sensitivity data from the Genomics of Drug Sensitivity in Cancer (GDSC) and PRISM databases. Furthermore, CellHit uses Celligner to align cancer cell line and patient tumour transcriptomic profiles, enabling drug response prediction for individual patient samples. 
-This approach demonstrates the potential of machine learning to support personalised cancer 
-treatment and identify novel therapeutic opportunities, although further clinical validation 
-is required. 
+Using datasets from the CellHit study, this analysis evaluates camptothecin-response prediction from gene expression with the TabICL v2 tabular foundation model. The [Galaxy workflow](https://usegalaxy.eu/workflows/invocations/a979c1c5b1f22036) integrates data preparation, selection of 200 gene features, regression, and evaluation, with recorded analysis parameters and dataset provenance.
 
-Utilising datasets from the above study, the [Galaxy workflow](https://usegalaxy.eu/workflows/invocations/a979c1c5b1f22036) explores the drug-response prediction for **Camptothecin**, 
-combining expression profiles with measured drug responses, selecting 200 gene features, and applying the TabICL(v2) 
-tabular foundation model. Galaxy brings the preparation, prediction, and evaluation steps together in a browser-based analysis with recorded parameters and dataset provenance.
+## Materials and methods
 
-## Datasets: expression profiles and drug responses
+### Datasets and response variable
 
-The analysis combines two prepared tables and a short header file:
+The analysis uses two prepared data tables and a header file:
 
 | Input | Contents and role |
 | --- | --- |
@@ -40,43 +32,49 @@ The analysis combines two prepared tables and a short header file:
 | `gdsc_responses_long.tsv.gz` | A drug-response table containing drug identifiers and names, response values (`Y`), sample identifiers, and cancer annotations. The workflow uses the response as its regression target. |
 | `Pasted Entry` | A two-column header, `sample_id` and `LN_IC50`, used to label the aggregated response table. |
 
-The expression file contains CCLE features prepared with Celligner; the response file contains GDSC drug-sensitivity measurements. For background on these resources, see [Celligner on DepMap](https://depmap.org/portal/celligner/) and [Genomics of Drug Sensitivity in Cancer](https://www.cancerrxgene.org/).
+The expression file contains Cancer Cell Line Encyclopedia (CCLE) features prepared with Celligner; the response file contains GDSC drug-sensitivity measurements. For background on these resources, see [Celligner on DepMap](https://depmap.org/portal/celligner/) and [Genomics of Drug Sensitivity in Cancer](https://www.cancerrxgene.org/).
 
-The workflow filters the response table to **DrugID 1003 (camptothecin)**, averages response values for each `sample_id`, and joins them to the expression profiles using that identifier. It removes identifier columns before modelling, leaving gene expression as input and `LN_IC50` as the target. 
-This target represents the natural logarithm of the half-maximal inhibitory concentration: lower values indicate greater sensitivity to the drug
+The response table is filtered to **DrugID 1003 (camptothecin)**. Response values are averaged within each `sample_id` and joined to the expression profiles by sample identifier. Identifier columns are excluded from the predictor matrix. The regression target, `LN_IC50`, represents the natural logarithm of the half-maximal inhibitory concentration (IC50); lower values indicate greater drug sensitivity.
 
-## Feature selection before prediction
+### Data partitioning and feature selection
 
 The joined table is split into **75% training data and 25% test data**, with random seed **42**. Feature selection then runs on the training partition using Galaxy's **SelectKBest** tool with the **`f_regression`** scoring function, retaining **200 genes** from the original 18,174 features.
 
-This method scores each gene's individual linear association with the continuous response and retains the highest-scoring features. It reduces the number of inputs substantially, but does not directly score interactions between genes. The workflow extracts the same selected gene columns from the test table and assembles the training and test tables with their response values. Selecting genes using only the training partition keeps test responses out of the feature-ranking step.
+The `f_regression` function computes a univariate F-statistic for the linear association between each gene feature and the response. The 200 highest-scoring features are retained, and the same gene columns are extracted from the test partition. This procedure reduces input dimensionality without explicitly evaluating interactions between genes. Restricting feature ranking to the training partition prevents test-response information from influencing feature selection.
 
-## TabICL: a foundation model for tables
+### TabICL v2 regression and model explanation
 
-[TabICL(v2)](https://doi.org/10.48550/arXiv.2602.11139) supports both classification and regression through in-context learning. A pretrained model uses labelled examples as context to predict outcomes for new rows, without requiring a separately trained neural network for each dataset.
+[TabICL v2](https://doi.org/10.48550/arXiv.2602.11139) supports both classification and regression through in-context learning. The pretrained model conditions predictions for unobserved samples on labelled examples supplied as context, without dataset-specific optimisation of its neural network weights.
 
-Our [previous TabICL news item](https://galaxyproject.org/news/2026-10-14-tabicl/) demonstrated cancer-type classification from gene expression. This example extends the application to a continuous outcome: drug response. The Galaxy TabICL tool, version `2.2.0+galaxy0`, uses the pretrained **`tabicl-regressor-v2-20260212.ckpt`** checkpoint. The invocation also requests a SHAP beeswarm plot explaining predictions for up to 10 samples.
+The [previous TabICL news item](https://galaxyproject.org/news/2026-10-14-tabicl/) demonstrated cancer-type classification from gene expression. The present analysis applies the regression model to a continuous drug-response endpoint. The Galaxy TabICL tool, version `2.2.0+galaxy0`, uses the pretrained **`tabicl-regressor-v2-20260212.ckpt`** checkpoint. The invocation also requests a SHAP beeswarm plot explaining predictions for up to 10 samples.
 
 ## Results and interpretation
 
-Its downstream evaluation generates regression metrics and diagnostic plots comparing measured and predicted responses 
-using true versus predicted values visualised as scatter and density plots. The workflow produces a table of predictions for the test partition, which can be downloaded for further analysis.
+The figures and summary statistics below describe an earlier completed run in the same Galaxy history, comprising **172 test samples**. They should be distinguished from outputs of the linked workflow invocation until the correspondence between runs has been verified.
 
-![True vs. predicted drug responses.](./images/true-vs-predicted.png)
+### Regression performance
 
-![KDE density contours for true vs. predicted drug responses.](./images/true-vs-predicted-kde-density-contours.png)
+![Measured versus predicted LN_IC50 for 172 test samples; the dashed identity line indicates exact agreement.](./images/true-vs-predicted.png)
 
-The [test metrics](https://usegalaxy.eu/api/datasets/40160950115d555e705afa158ba0ec39/display) report:
+Each point represents a cell line, with measured `LN_IC50` on the horizontal axis and predicted `LN_IC50` on the vertical axis. The dashed identity line (`y = x`) represents exact agreement. Points above this line indicate overestimation of `LN_IC50` and therefore underestimation of drug sensitivity; points below the line indicate the converse.
+
+Measured and predicted responses exhibit a positive association (Pearson r = 0.674; Spearman ρ = 0.671), indicating partial recovery of response magnitude and relative ordering across cell lines. However, substantial deviations from the identity line remain. The predicted response range is narrower than the measured range, with underestimation particularly apparent at high measured `LN_IC50`.
+
+![Two-dimensional kernel density estimate of measured and predicted LN_IC50, with yellow indicating higher sample density and purple indicating lower density.](./images/true-vs-predicted-kde-density-contours.png)
+
+The two-dimensional kernel density estimate (KDE) summarises the joint distribution of measured and predicted responses. The principal density maximum occurs at measured `LN_IC50` values of approximately −3 to −2 and predicted values near −2. The positive orientation of the contours is consistent with the association observed in the scatter plot, while their dispersion relative to the identity line illustrates prediction discrepancies. These contours describe estimated sample density and do not represent confidence intervals or predictive uncertainty.
+
+The [test-metrics output](https://usegalaxy.eu/api/datasets/40160950115d555e705afa158ba0ec39/display) reports R² and RMSE; correlation coefficients and sample count are also displayed in the scatter plot.
 
 | Metric | Earlier completed run |
 | --- | ---: |
-| R² | 0.427 |
-| Pearson correlation | 0.674 |
-| Spearman correlation | 0.671 |
+| Coefficient of determination (R²) | 0.427 |
+| Pearson correlation (r) | 0.674 |
+| Spearman rank correlation (ρ) | 0.671 |
 | Root mean squared error (RMSE) | 1.33 |
-| Test samples in the prediction table | 172 |
+| Number of test samples | 172 |
 
-From the above table, R² indicates that the predictions account for approximately 43% of the variation in the held-out response values. RMSE measures prediction error in `LN_IC50` units, with lower values indicating smaller errors.
+An R² of 0.427 corresponds to an approximately 42.7% reduction in squared prediction error relative to assigning each test sample the mean measured response of the test set. RMSE quantifies prediction error in `LN_IC50` units. The scatter plot additionally reports a mean absolute error (MAE) of 1.07; RMSE gives greater weight to large residuals than MAE.
 
 ### SHAP interpretation and SLFN11-associated camptothecin sensitivity
 
@@ -90,13 +88,14 @@ This pattern is consistent with published evidence of a strong association betwe
 
 More recently, [Stanage et al. (2026), *RPA exhaustion activates SLFN11 to eliminate cells with heightened replication stress*](https://doi.org/10.1038/s41556-025-01852-1), published in *Nature Cell Biology*, identified replication protein A (RPA) exhaustion and exposure of single-stranded DNA as triggers of SLFN11 activation under heightened replication stress. In their eHAP cell model, camptothecin induced a strong SLFN11-dependent cell-death response (Fig. 6b and Extended Data Fig. 9c). These findings provide recent functional support for the relationship between SLFN11 and camptothecin sensitivity, consistent with the direction of the SHAP attribution observed here.
 
-The SHAP analysis was configured to explain at most **10 samples**.
+The SHAP analysis was configured to explain at most **10 samples**. The resulting feature ranking therefore characterises the explained subset and does not establish cohort-wide feature importance. SHAP values quantify contributions to model output; they do not provide an expression–response correlation coefficient, statistical significance, or evidence of causality in this dataset.
 
+## Discussion and conclusions
 
-## Conclusion
+This analysis demonstrates the use of feature selection and a pretrained tabular regression model for transcriptomic prediction of camptothecin response in cancer cell lines. The reported performance indicates a moderate association between measured and predicted responses, with substantial residual error and compression of the predicted response range. The prominent SLFN11 attribution is consistent with published experimental evidence linking this gene to camptothecin sensitivity.
 
-The workflow shows how Galaxy can connect high-dimensional expression data to drug-response regression using feature selection and a pretrained tabular model. Results from a single cell-line split describe performance within this dataset; testing independent data and comparing with baseline models would help establish how well the approach generalises.
+Evaluation on a single training/test partition does not establish robustness across alternative partitions, independent cohorts, or experimental conditions. Repeated evaluation, comparison with baseline regression models, and external validation are needed to assess generalisability. The cell-line results do not establish predictive performance in patient tumours or clinical treatment response.
 
-Explore the [workflow invocation](https://usegalaxy.eu/workflows/invocations/a979c1c5b1f22036) to inspect its steps and outputs, or open [TabICL on Galaxy Europe](https://usegalaxy.eu/?tool_id=tabicl) to apply the tool to your own tables.
+The workflow can also be adapted to other compounds represented in the response table, such as vinblastine or cisplatin, by selecting the corresponding drug identifier and repeating data preparation, feature selection, and evaluation. Predictive performance must be assessed separately for each compound.
 
-Moreover, other drugs such as Vinblastine or Cisplatin along with their respective response values available in the cancer cell line and response datasets can be analysed with using the same workflow, enabling broader drug-response prediction studies across different compounds.
+The [workflow invocation](https://usegalaxy.eu/workflows/invocations/a979c1c5b1f22036) provides access to analysis steps and outputs. The [TabICL tool on Galaxy Europe](https://usegalaxy.eu/?tool_id=tabicl) supports application of the model to additional tabular datasets.
