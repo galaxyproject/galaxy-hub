@@ -6,16 +6,32 @@ import Insert from '@/components/Insert.astro';
 import { isUpcomingEvent, isPastEvent } from '../../utils/dateUtils';
 
 const tag = 'community-call';
+const seriesPath = '/community/community-calls';
 const pageTitle = 'Galaxy Community Calls';
 const pageDescription = 'Regular community calls for Galaxy users and developers';
 
-// Get events with this tag
+/**
+ * The `community-call` tag is also used by domain-community calls that are not part of this
+ * series (the Galaxy Metabolomics Community Calls, for example), so the tag alone over-collects.
+ * An event belongs here when its `location.url` points at this page. A missing or empty
+ * `location.url` is treated as belonging, so a new call page that omits it still shows up rather
+ * than silently disappearing from the upcoming list.
+ */
+function belongsToSeries(location: unknown): boolean {
+  if (!location || typeof location !== 'object') return true;
+  const url = (location as Record<string, unknown>).url;
+  if (typeof url !== 'string' || url.trim() === '') return true;
+  return url.trim().replace(/\/+$/, '').toLowerCase() === seriesPath;
+}
+
+// Get events with this tag that belong to this series
 const allEvents = await getListedCollection('events');
 const taggedEvents = allEvents.filter((event) => {
   const tags = event.data.tags;
   if (!tags) return false;
   const tagArray = Array.isArray(tags) ? tags : [tags];
-  return tagArray.some((t) => t.toLowerCase().trim() === tag.toLowerCase());
+  if (!tagArray.some((t) => t.toLowerCase().trim() === tag.toLowerCase())) return false;
+  return belongsToSeries(event.data.location);
 });
 
 const now = new Date();

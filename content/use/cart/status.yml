@@ -1,0 +1,33 @@
+schema_version: 1
+platform_url: http://cart.embl.de/
+last_checked: "2026-12-16T01:18:43Z"
+last_success: null
+consecutive_failures: 1
+last_request:
+    ok: false
+    http_status: null
+    response_time_ms: null
+    error: "Connection error: HTTPConnectionPool(host='cart.embl.de', port=80): Max retries exceeded with url: /api/version (Caused by NameResolutionError(\"HTTPConnection(host='cart.embl.de…"
+observed:
+    status: unknown
+    since: "2026-12-16T01:18:43Z"
+public:
+    status: unknown
+    since: "2026-12-16T01:18:43Z"
+current_release: null
+counts:
+    tools: null
+    genomes: null
+steps:
+    version:
+        last_checked: "2026-12-16T01:18:43Z"
+    dns:
+        last_checked: "2026-12-16T01:18:43Z"
+transitions: []
+failures:
+    - time: "2026-12-16T01:18:43Z"
+      step: version
+      error: "Connection error: HTTPConnectionPool(host='cart.embl.de', port=80): Max retries exceeded with url: /api/version (Caused by NameResolutionError(\"HTTPConnection(host='cart.embl.de…"
+    - time: "2026-12-16T01:18:43Z"
+      step: dns
+      error: "DNS lookup failed: [Errno -2] Name or service not known"

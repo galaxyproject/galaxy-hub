@@ -1,0 +1,151 @@
+<!--
+The Laniakea section is currently deactivated, pending an update.
+This file collects the Laniakea material that used to live in separate disabled
+fragments of the /elixir-it homepage (lead, main2 card, main4, main5, lower2).
+
+The .off extension keeps it out of the build. To reuse a section, copy it into
+one of the homepage fragments (lead1, lead2, main1, main2, ...).
+Note: sections 3 and 4 were already wrapped in HTML comments in the originals.
+-->
+
+<!-- ===== 1. ELIXIR Italy + Laniakea logos (former homepage "lead"): originally lead.md.off ===== -->
+
+<div class="img-sizer" style="height: 100px">
+
+[![](https://raw.githubusercontent.com/Laniakea-elixir-it/resources/master/logos/elixir_italy_white_background.png)](https://www.elixir-italy.org)
+[![](https://github.com/Laniakea-elixir-it/branding/raw/master/laniakea/laniakea_logo_def_mod.png)](https://laniakea-elixir-it.github.io)
+
+</div>
+
+
+<!-- ===== 2. "Laniakea" card with Get access button (removed from main2.md): originally main2-laniakea-card.md.off ===== -->
+
+    <article class="flex min-h-full flex-col rounded-lg border border-galaxy-primary/10 bg-white p-4 shadow-sm">
+      <h3 class="text-xl font-bold text-galaxy-dark">Laniakea</h3>
+      <p class="mt-3 text-chicago-700">
+        Need to deploy your own Galaxy instance? Have a look to Laniakea.
+      </p>
+      <img src="https://raw.githubusercontent.com/Laniakea-elixir-it/branding/refs/heads/master/laniakea/laniakea_logo_def.png" alt="" class="mx-auto my-6 h-36 w-full max-w-52 object-contain" loading="lazy" />
+      <a href="https://laniakea-elixir-it.github.io/" class="mt-auto inline-flex min-h-11 items-center justify-center rounded-lg bg-galaxy-primary px-4 py-2 text-center font-semibold text-white transition-colors hover:bg-bay-of-many-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-galaxy-primary">Get access</a>
+    </article>
+
+
+<!-- ===== 3. "Laniakea@ReCaS" section (former main4): originally main4.md.off ===== -->
+
+---
+title: Galaxy Italy
+subtitle: Laniakea on-demand platform
+---
+
+<!--
+
+# Laniakea@ReCaS
+
+<div class="row">
+<div class="col-sm-6">
+
+The **Laniakea@ReCaS** service, based on Laniakea software stack, provides the possibility to automate the creation of Galaxy-based virtualized environments through an easy setup procedure, providing an on-demand workspace ready to be used by life scientists and bioinformaticians. At the end of the configuration process, the user gains access to a private, production-grade, fully customizable, Galaxy virtual instance. Laniakea features the deployment of a stand-alone or cluster-backed Galaxy instances, shared reference data volumes, encrypted data volumes and rapid development of novel Galaxy flavours for specific tasks.
+
+For more information about Laniakea, please subscribe to our <a href="http://srv00.area.ba.cnr.it/mailman/listinfo/galaxy.elixir-ita.cnr.it">mailing list</a>.
+
+<a href="https://laniakea-elixir-it.github.io/laniakea_at_recas" class="btn btn-primary trim-p">Get Access</a>
+
+</div>
+<div class="col-sm-6">
+
+![Laniakea@ReCaS home page](/images/screenshots/laniakea-release.png)
+
+</div>
+</div>
+
+-->
+
+
+<!-- ===== 4. "Communities: Laniakea's public servers" section (former main5): originally main5.md.off ===== -->
+
+---
+title: Galaxy Italy
+subtitle: Laniakea on-demand platform
+---
+
+<!--
+
+# Communities: Laniakea's public servers
+
+<div class="card-deck">
+  <div class="card border-secondary bg-light mb-1 mx-1" style="width: 18rem">
+    <div class="card-body">
+      <h2 class="card-title text-dark">Vinyl</h2>
+      <p class="card-text">VINYL (Variant prIoritizatioN bY survivaL analysis) integrates an innovative method for variant prioritization, along with a highly curated collection of databases and resources for the annotation of human genetic variants.</p>
+      <div class="text-center">
+          <br />
+          <img src="https://raw.githubusercontent.com/Laniakea-elixir-it/branding/refs/heads/master/vinyl/Vinyl_logo.png" alt="Vinyl" height="100" />
+          <br /><br /><br />
+          <a href="http://vinyl.cloud.ba.infn.it/galaxy" target="_top" class="btn btn-primary">Vinyl</a>
+      </div>
+    </div>
+  </div>
+  <div class="card border-secondary bg-light mb-1 mx-1" style="width: 18rem">
+    <div class="card-body">
+      <h2 class="card-title text-dark">CorGAT</h2>
+      <p class="card-text">CorGAT, the Coronavirus Genome Analysis Tool, is a novel, highly effective and user-friendly approach for the functional annotation of SARS-CoV-2 genomes based on Galaxy. </p>
+      <div class="text-center">
+        <br /><br />
+        <img src="https://raw.githubusercontent.com/Laniakea-elixir-it/branding/refs/heads/master/laniakea/laniakea_%40RECAS.png" alt="CorGAT" height="100" />
+        <br /><br /><br />
+          <a href="http://corgat.cloud.ba.infn.it/galaxy" target="_top" class="btn btn-primary">CorGAT</a>
+      </div>
+    </div>
+  </div>
+  <div class="card border-secondary bg-light mb-1 mx-1" style="width: 18rem">
+    <div class="card-body">
+      <h2 class="card-title text-dark">ITSoneWB</h2>
+      <p class="card-text">ITSoneWB (ITSone WorkBench) collects and integrates the high-quality ITS1 reference collection in ITSoneDB with DNA metabarcoding well-established analysis pipelines and new tools in an easy-to-use service addressing the eukaryotic domain of life.</p>
+      <div class="text-center">
+        <img src="https://raw.githubusercontent.com/Laniakea-elixir-it/branding/refs/heads/master/laniakea/laniakea_%40RECAS.png" alt="ITSoneWB" height="100" />
+        <br /><br /><br />
+          <a href="http://itsonewb.cloud.ba.infn.it/galaxy" target="_top" class="btn btn-primary">ITSoneWB</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card-deck">
+  <div class="card border-secondary bg-light mb-1 mx-1" style="width: 18rem">
+    <div class="card-body">
+      <h2 class="card-title text-dark">PIPE-T</h2>
+      <p class="card-text">PIPE-T is the first Galaxy tool for parsing, filtering, normalising, imputing, and analysing RT-qPCR data. PIPE-T integrates the functionalities implemented in various R packages, such as HTqPCR, impute, and RankProd, in a simple, transparent, accessible, reproducible, and user-friendly environment.</p>
+      <div class="text-center">
+          <br />
+          <img src="https://raw.githubusercontent.com/Laniakea-elixir-it/branding/refs/heads/master/laniakea/laniakea_%40RECAS.png" alt="Vinyl" height="100" />
+          <br /><br />
+          <a href="http://igg.cloud.ba.infn.it/galaxy" target="_top" class="btn btn-primary">Pipe-T</a>
+      </div>
+    </div>
+  </div>
+  <div class="card border-white mb-1 mx-1" style="width: 18rem">
+  </div>
+  <div class="card border-white mb-1 mx-1" style="width: 18rem">
+  </div>
+</div>
+
+-->
+
+
+<!-- ===== 5. "More on Laniakea" section (former lower2): originally lower2.md.off ===== -->
+
+More on Laniakea
+----------------
+
+Laniakea enables researchers to configure and deploy personal Galaxy instances, exploiting the INDIGO-DataCloud Cloud Stack. Each Galaxy instance is customizable in terms of virtual CPUs, RAM and storage through the web front-end, and deployable with different sets of pre installed tools. Each instance comes with reference data (e.g. genomic sequences) already available for many species, shared among all the instances.
+
+Each Galaxy instance can be provided with an encrypted external storage volume to protect users research data from any unauthorized access attempts and linked to a repository of standard reference data (e.g., genomic sequences).
+
+The service is scalable and both users and service providers can choose among a full range of different computational capabilities: from limited ones to serve e.g. small research groups, Galaxy developers or for didactic and training purposes, to instances with elasticity cluster support to deliver enough computational power.
+
+Laniakea can also be employed as a tool publishing platform. That is, tools developers can choose to publish and make new tools available embedding them in a personalized Galaxy instance. See for example [PIPE-T](http://igg.cloud.ba.infn.it/galaxy) and [VINYL](http://beaconlab.it/vinyl).
+
+The Laniakea@ReCaS service, based on Laniakea software stack, has been released for public use, starting on 10 February 2020. A scientific and technical evaluation board appointed by ELIXIR-Italy will assess the scientific soundness and technical feasibility of applications for the Laniakea@ReCaS call. Projects will be evaluated with a “first come, first served” policy until the total available resource annual budget will be assigned.
+
+The call is available [here](https://drive.google.com/file/d/13xAslyusLwbAxyl3Yef58NgEYI5-BoKQ/view?usp=sharing).
+
+All applications must be submitted using this [form](https://docs.google.com/forms/d/1OLa5mcRC1xlbYbZHctQdz_LNUSsi8P2WNZtIpGhRMEk/edit?usp=sharing).

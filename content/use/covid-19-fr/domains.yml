@@ -4,7 +4,7 @@ domains:
       version: IPv4
       asn: AS1303 Renater
       release:
-          version_major: "25.0"
+          version_major: "26.0"
           version_minor: 3.dev0
       location:
           city: Orsay
@@ -20,7 +20,7 @@ domains:
           timezone: Europe/Paris
           currency: EUR
       response:
-          time: "2025-11-25T19:40:00Z"
+          time: "2026-12-16T01:18:43Z"
           status_code: 200
-          response_time_ms: 0
+          response_time_ms: 693
           reason: OK
