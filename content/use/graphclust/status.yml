@@ -1,0 +1,34 @@
+schema_version: 1
+platform_url: https://graphclust.usegalaxy.eu/
+last_checked: "2026-12-16T01:18:43Z"
+last_success: "2026-12-16T01:18:43Z"
+consecutive_failures: 0
+last_request:
+    ok: true
+    http_status: 200
+    response_time_ms: 667
+    error: null
+observed:
+    status: up
+    since: "2025-11-25T19:42:51Z"
+public:
+    status: up
+    since: "2025-11-25T19:42:51Z"
+current_release: true
+counts:
+    tools: 1354
+    genomes: 1339
+steps:
+    version:
+        last_success: "2026-12-16T01:18:43Z"
+        last_checked: "2026-12-16T01:18:43Z"
+    tools:
+        last_checked: "2026-12-16T01:18:43Z"
+        last_success: "2026-12-16T01:18:43Z"
+        count: 1354
+    references:
+        last_checked: "2026-12-16T01:18:43Z"
+        last_success: "2026-12-16T01:18:43Z"
+        count: 1339
+transitions: []
+failures: []

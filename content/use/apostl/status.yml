@@ -1,0 +1,37 @@
+schema_version: 1
+platform_url: http://apostl.moffitt.org/
+last_checked: "2026-12-16T01:18:43Z"
+last_success: "2025-11-25T19:37:06Z"
+consecutive_failures: 1
+last_request:
+    ok: false
+    http_status: null
+    response_time_ms: null
+    error: "Connection error: HTTPConnectionPool(host='apostl.moffitt.org', port=80): Max retries exceeded with url: /api/version (Caused by NameResolutionError(\"HTTPConnection(host='apostl…"
+observed:
+    status: up
+    since: "2025-11-25T19:37:06Z"
+public:
+    status: checking
+    since: "2026-12-16T01:18:43Z"
+current_release: null
+counts:
+    tools: null
+    genomes: null
+steps:
+    version:
+        last_success: "2025-11-25T19:37:06Z"
+        last_checked: "2026-12-16T01:18:43Z"
+    dns:
+        last_checked: "2026-12-16T01:18:43Z"
+transitions:
+    - time: "2026-12-16T01:18:43Z"
+      from: up
+      to: checking
+failures:
+    - time: "2026-12-16T01:18:43Z"
+      step: version
+      error: "Connection error: HTTPConnectionPool(host='apostl.moffitt.org', port=80): Max retries exceeded with url: /api/version (Caused by NameResolutionError(\"HTTPConnection(host='apostl…"
+    - time: "2026-12-16T01:18:43Z"
+      step: dns
+      error: "DNS lookup failed: [Errno -2] Name or service not known"

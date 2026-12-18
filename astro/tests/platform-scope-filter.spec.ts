@@ -90,7 +90,7 @@ test.describe('Platform scope filter', () => {
   test('platform page scope link opens the directory filtered by that scope', async ({ page }) => {
     // Pick a tool-publishing platform from the directory rather than hardcoding a slug
     await page.goto('/use/?scope=tool-publishing');
-    const firstCard = page.locator('.platform-directory .grid > li h3 a').first();
+    const firstCard = page.locator('.platform-directory .grid > li > a').first();
     await expect(firstCard).toBeVisible();
     const platformHref = await firstCard.getAttribute('href');
     expect(platformHref).toMatch(/^\/[^?#]+\/$/);

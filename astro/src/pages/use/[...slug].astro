@@ -5,6 +5,9 @@
 import { getCollection, render } from 'astro:content';
 import PlatformLayout from '../../layouts/PlatformLayout.astro';
 import { isDraft } from '../../utils/publish-date.mjs';
+import { instanceRecordFor } from '../../utils/instances/registryData';
+import { buildInstanceDetails } from '../../utils/instances/registry';
+import { INSTANCE_METHODOLOGY_URL } from '../../utils/instances/statusView';
 
 // Import MDX components for embedded content
 import VegaEmbed from '../../components/mdx/VegaEmbed.astro';
@@ -53,6 +56,9 @@ const {
   tags,
 } = platform.data;
 
+// Instance details (BRD-041), built from the public record only, so no contact data reaches the page
+const details = buildInstanceDetails(instanceRecordFor(platform));
+
 // Normalize tags to array
 const tagList = Array.isArray(tags) ? tags : tags ? [tags] : [];
 
@@ -89,6 +95,8 @@ const components = {
   sponsors={sponsors}
   tags={tagList}
   sourceFile={sourceFile}
+  details={details}
+  methodologyUrl={INSTANCE_METHODOLOGY_URL}
 >
   <Content components={components} />
 </PlatformLayout>

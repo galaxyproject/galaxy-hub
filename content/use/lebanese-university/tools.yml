@@ -346,33 +346,27 @@ tools:
     - name: SpCLUST-EDNAFULL
       version: 1.1.0
       link: /tool_runner?tool_id=spclust-ednafull
-      description: Takes a FASTA file as input and gives back the gnomes grouping using
-          EDNAFULL
+      description: Takes a FASTA file as input and gives back the gnomes grouping using EDNAFULL
     - name: SpCLUST-EDNAFULL Fast
       version: 1.1.0
       link: /tool_runner?tool_id=spclust-fednafull
-      description: Takes a FASTA file as input and gives back the gnomes grouping using
-          fast alignment and EDNAFULL
+      description: Takes a FASTA file as input and gives back the gnomes grouping using fast alignment and EDNAFULL
     - name: SpCLUST-BLOSUM62
       version: 1.1.0
       link: /tool_runner?tool_id=spclust-b62
-      description: Takes a FASTA file as input and gives back the gnomes grouping using
-          BLOSUM62
+      description: Takes a FASTA file as input and gives back the gnomes grouping using BLOSUM62
     - name: SpCLUST-BLOSUM62 Fast
       version: 1.1.0
       link: /tool_runner?tool_id=spclust-fb62
-      description: Takes a FASTA file as input and gives back the gnomes grouping using
-          fast alignment and BLOSUM62
+      description: Takes a FASTA file as input and gives back the gnomes grouping using fast alignment and BLOSUM62
     - name: SpCLUST-PAM250
       version: 1.1.0
       link: /tool_runner?tool_id=spclust-p250
-      description: Takes a FASTA file as input and gives back the gnomes grouping using
-          PAM250
+      description: Takes a FASTA file as input and gives back the gnomes grouping using PAM250
     - name: SpCLUST-PAM250 Fast
       version: 1.1.0
       link: /tool_runner?tool_id=spclust-fp250
-      description: Takes a FASTA file as input and gives back the gnomes grouping using
-          fast alignment and PAM250
+      description: Takes a FASTA file as input and gives back the gnomes grouping using fast alignment and PAM250
     - name: SpCLUST-V3
       version: 3.0.0
       link: /tool_runner?tool_id=spclust-v3a

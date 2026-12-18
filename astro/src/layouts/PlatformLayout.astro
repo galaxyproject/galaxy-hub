@@ -9,6 +9,7 @@ import Icon from '../components/ui/Icon.astro';
 import EditOnGitHubLink from '../components/layout/EditOnGitHubLink.astro';
 import ReadingBreadcrumbs from '../components/layout/ReadingBreadcrumbs.astro';
 import { renderMarkdownInline } from '../utils/markdown';
+import type { DetailRow } from '../utils/instances/registry';
 
 interface PlatformInstance {
   platform_group?: string;
@@ -35,6 +36,10 @@ interface Props {
   sourceFile?: string;
   /** Ask search engines not to index the page (drafts). */
   noindex?: boolean;
+  /** Instance details rows (BRD-041); never contains contact data. */
+  details?: DetailRow[];
+  /** Page that explains each status field (BRD-042). */
+  methodologyUrl?: string;
 }
 
 const {
@@ -53,6 +58,8 @@ const {
   tags = [],
   sourceFile,
   noindex = false,
+  details = [],
+  methodologyUrl,
 } = Astro.props;
 
 const editUrl = sourceFile ? `https://github.com/galaxyproject/galaxy-hub/edit/main/content/${sourceFile}` : undefined;
@@ -181,6 +188,47 @@ const sections = [
         </tbody>
       </table>
     </div>}
+
+    <!-- Instance details block (BRD-041): status, freshness, version, tier, counts and public JOIN facts -->
+    {details.length > 0 && <section
+      class="mb-8"
+      aria-labelledby="instance-details-heading"
+      data-testid="instance-details"
+    >
+      <h2 id="instance-details-heading" class="text-xl font-semibold text-chicago-900 mb-3">Server details</h2>
+      <dl
+        class="grid grid-cols-1 sm:grid-cols-[12rem_1fr] border border-ebony-clay-100 rounded-md divide-y divide-ebony-clay-100 sm:divide-y-0 text-sm"
+      >
+        {details.map((row) => <div class="contents" data-detail={row.key}>
+          <dt
+            class="px-4 pt-3 sm:py-2.5 font-medium text-chicago-900 sm:border-t sm:border-ebony-clay-100 first:border-t-0"
+          >
+            {row.help ? (
+              <a href={row.help} class="text-inherit hover:underline" title="How this is measured">{row.label}</a>
+            ) : (
+              row.label
+            )}
+          </dt>
+          <dd
+            class:list={[
+              'm-0 px-4 pb-3 sm:py-2.5 sm:border-t sm:border-ebony-clay-100',
+              row.muted ? 'text-fg-meta' : 'text-chicago-700',
+            ]}
+          >
+            {row.href ? (
+              <a href={row.href} target="_blank" rel="noopener noreferrer" class="text-galaxy-primary hover:underline"
+                >{row.value}</a
+              >
+            ) : (
+              row.value
+            )}
+          </dd>
+        </div>)}
+      </dl>
+      {methodologyUrl && <p class="mt-2 text-meta text-fg-meta">
+        <a href={methodologyUrl} class="text-galaxy-primary hover:underline">How these details are measured</a>
+      </p>}
+    </section>}
 
     <!-- Platform Content -->
     <div class="prose prose-compact prose-galaxy prose-measure prose-measure-text-only max-w-none mb-8">

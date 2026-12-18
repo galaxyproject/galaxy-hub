@@ -1,9 +1,12 @@
 domains:
     - platform_url: http://codonharmonizer.systemsbiology.nl/
-      ip: 137.224.132.98
+      ip: 137.224.205.81
       version: IPv4
       asn: AS1103 SURF B.V.
       org: Wageningen Universiteit
+      release:
+          version_major: "23.1"
+          version_minor: rc1
       location:
           city: Wageningen
           region: Gelderland
@@ -12,13 +15,13 @@ domains:
           country_name: The Netherlands
           country_code: NL
           continent_code: EU
-          postal: "6709"
-          latitude: 51.9719
-          longitude: 5.6446
+          postal: "6707"
+          latitude: 51.9692
+          longitude: 5.66539
           timezone: Europe/Amsterdam
           currency: EUR
       response:
-          time: "2025-11-25T19:39:50Z"
+          time: "2026-12-16T01:18:43Z"
           status_code: 200
-          response_time_ms: 0
+          response_time_ms: 936
           reason: OK

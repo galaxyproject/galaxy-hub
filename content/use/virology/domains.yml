@@ -5,8 +5,8 @@ domains:
       asn: AS553 BelWue-Koordination
       org: UNI-FREIBURG
       release:
-          version_major: "25.0"
-          version_minor: 4.dev0
+          version_major: "26.1"
+          version_minor: 3.dev0
       location:
           city: Freiburg im Breisgau
           region: Baden-Wurttemberg
@@ -21,7 +21,7 @@ domains:
           timezone: Europe/Berlin
           currency: EUR
       response:
-          time: "2025-11-25T21:24:22Z"
+          time: "2026-12-16T01:18:43Z"
           status_code: 200
-          response_time_ms: 0
+          response_time_ms: 480
           reason: OK

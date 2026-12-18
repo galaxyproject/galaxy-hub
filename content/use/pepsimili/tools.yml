@@ -14,8 +14,7 @@ tools:
     - name: BioTranslator for Metagenomics
       version: 0.1.0
       link: /tool_runner?tool_id=biotranslator_metagenomics
-      description: Semantic interpretation of metagenomic data based on the UniProt-GO
-          annotation
+      description: Semantic interpretation of metagenomic data based on the UniProt-GO annotation
     - name: Upload File
       version: 1.1.7
       link: /tool_runner?tool_id=upload1
@@ -379,8 +378,7 @@ tools:
     - name: HUMAnN2
       version: 0.11.1.3
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fhumann2%2Fhumann2%2F0.11.1.3
-      description: to profile presence/absence and abundance of microbial pathways and
-          gene families
+      description: to profile presence/absence and abundance of microbial pathways and gene families
     - name: Kraken-report
       version: 1.3.1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fkraken_report%2Fkraken-report%2F1.3.1
@@ -428,8 +426,7 @@ tools:
     - name: HUMAnN3
       version: 3.6.0+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fthanhlv%2Fhumann3%2Fhumann3%2F3.6.0%2Bgalaxy0
-      description: to profile presence/absence and abundance of microbial pathways and
-          gene families
+      description: to profile presence/absence and abundance of microbial pathways and gene families
     - name: Prokka
       version: 1.14.6+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fcrs4%2Fprokka%2Fprokka%2F1.14.6%2Bgalaxy1
@@ -465,8 +462,7 @@ tools:
     - name: NCBI BLAST+ tblastx
       version: 2.14.1+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fncbi_blast_plus%2Fncbi_tblastx_wrapper%2F2.14.1%2Bgalaxy1
-      description: Search translated nucleotide database with translated nucleotide query
-          sequence(s)
+      description: Search translated nucleotide database with translated nucleotide query sequence(s)
     - name: NCBI BLAST+ dustmasker
       version: 2.14.1+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fncbi_blast_plus%2Fncbi_dustmasker_wrapper%2F2.14.1%2Bgalaxy1
@@ -490,8 +486,7 @@ tools:
     - name: NCBI BLAST+ convert2blastmask
       version: 2.14.1+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fncbi_blast_plus%2Fncbi_convert2blastmask_wrapper%2F2.14.1%2Bgalaxy1
-      description: Convert masking information in lower-case masked FASTA input to file
-          formats suitable for makeblastdb
+      description: Convert masking information in lower-case masked FASTA input to file formats suitable for makeblastdb
     - name: NCBI BLAST+ tblastn
       version: 2.14.1+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fncbi_blast_plus%2Fncbi_tblastn_wrapper%2F2.14.1%2Bgalaxy1
@@ -511,8 +506,7 @@ tools:
     - name: NCBI BLAST+ rpstblastn
       version: 2.14.1+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fncbi_blast_plus%2Fncbi_rpstblastn_wrapper%2F2.14.1%2Bgalaxy1
-      description: Search protein domain database (PSSMs) with translated nucleotide query
-          sequence(s)
+      description: Search protein domain database (PSSMs) with translated nucleotide query sequence(s)
     - name: FastQC
       version: 0.74+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Ffastqc%2Ffastqc%2F0.74%2Bgalaxy0

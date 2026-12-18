@@ -7,22 +7,34 @@ import MapToggle from './map/MapToggle.vue';
 import { prepareMapPlatformData } from './map/mapDataUtils';
 import { loadToolNames, loadReferenceNames } from '../../utils/platformDatasets';
 import { renderMarkdownInline } from '../../utils/markdown';
+import { loadStatus } from '../../utils/instances/status';
+import { instanceRecordFor } from '../../utils/instances/registryData';
+import { INSTANCE_METHODOLOGY_URL } from '../../utils/instances/statusView';
 
 // Get all platforms
 const platforms = await getListedCollection('platforms');
 
 // Transform platforms to the format expected by the Vue component
 const platformData = platforms
-  .map((p) => ({
-    slug: p.data.slug,
-    title: p.data.title || 'Galaxy Server',
-    url: p.data.url,
-    scope: p.data.scope,
-    summary: p.data.summary,
-    summaryHtml: renderMarkdownInline(p.data.summary),
-    platforms: p.data.platforms,
-    image: p.data.image,
-  }))
+  .map((p) => {
+    // Status, tier and version for the card icons (BRD-028). The island re-checks freshness in the browser.
+    const record = instanceRecordFor(p);
+    return {
+      slug: p.data.slug,
+      title: p.data.title || 'Galaxy Server',
+      url: p.data.url,
+      scope: p.data.scope,
+      summary: p.data.summary,
+      summaryHtml: renderMarkdownInline(p.data.summary),
+      platforms: p.data.platforms,
+      image: p.data.image,
+      operative: record.operative,
+      tier: record.tier,
+      tierLabel: record.tier_label,
+      galaxyVersion: record.galaxy_version,
+      status: loadStatus(p.data.slug),
+    };
+  })
   .sort((a, b) => {
     const titleA = a.title.toLowerCase();
     const titleB = b.title.toLowerCase();
@@ -239,7 +251,18 @@ for (const p of platforms) {
         platforms={platformData}
         toolIndex={toolIndex}
         referenceIndex={referenceIndex}
+        methodologyUrl={INSTANCE_METHODOLOGY_URL}
       />
+
+      <!-- Full public data download (BRD-045) and registry (BRD-005); not affected by the filters above -->
+      <p class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-meta text-fg-meta">
+        <a href="/use/instances.csv" download class="font-medium text-galaxy-primary hover:underline">
+          Download all data (CSV)
+        </a>
+        <a href="/use/instances.json" class="text-galaxy-primary hover:underline">instances.json</a>
+        <span>Every listed server, including inactive ones. Updated daily.</span>
+        <a href={INSTANCE_METHODOLOGY_URL} class="text-galaxy-primary hover:underline">How status icons work</a>
+      </p>
     </section>
 
     <!-- Additional Resources -->

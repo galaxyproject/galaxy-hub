@@ -5,8 +5,8 @@ domains:
       asn: AS2852 CESNET z.s.p.o.
       org: CESNET z.s.p.o
       release:
-          version_major: "25.0"
-          version_minor: 4.dev0
+          version_major: "26.1"
+          version_minor: 3.dev0
       location:
           city: Prague
           region: Prague
@@ -21,7 +21,7 @@ domains:
           timezone: Europe/Prague
           currency: CZK
       response:
-          time: "2025-11-25T21:23:06Z"
+          time: "2026-12-16T01:18:43Z"
           status_code: 200
-          response_time_ms: 0
+          response_time_ms: 789
           reason: OK

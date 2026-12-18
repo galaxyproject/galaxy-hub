@@ -5,8 +5,8 @@ domains:
       asn: AS2611 BELNET
       org: Ugent
       release:
-          version_major: "25.0"
-          version_minor: 4.dev0
+          version_major: "26.1"
+          version_minor: 2.dev0
       location:
           city: Yvoir
           region: Wallonia
@@ -21,7 +21,7 @@ domains:
           timezone: Europe/Brussels
           currency: EUR
       response:
-          time: "2025-11-25T21:23:05Z"
+          time: "2026-12-16T01:18:43Z"
           status_code: 200
-          response_time_ms: 0
+          response_time_ms: 604
           reason: OK
