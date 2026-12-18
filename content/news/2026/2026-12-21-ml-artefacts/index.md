@@ -40,14 +40,22 @@ Confusion matrices and precision–recall curves expose differences between clas
 
 ## Biological sequence foundation models
 
-The merged [DNA Foundation Models](https://usegalaxy.eu/?tool_id=dna_foundation_models), extends the work beyond tabular prediction by integrating DNABERT-2. Merged on 14 October 2026, it provides two execution modes:
+The [DNA Foundation Model](https://usegalaxy.eu/?tool_id=dna_foundation_models) tool extends the work beyond tabular prediction by integrating DNABERT-2 for analysing genomic sequences. Integrated in October 2026, it provides two execution modes:
 
 - **Embedding generation:** FASTA sequences are processed in batches to produce tabular sequence representations, with configurable CLS, mean or maximum pooling.
 - **Supervised fine-tuning:** separate training, validation and test tables containing sequences and labels support classification or regression, using full fine-tuning or Low-Rank Adaptation (LoRA).
 
-The wrapper exposes batch size, learning rate, epochs and other training controls. LoRA settings include rank, scaling, dropout and target modules. Outputs include evaluation metrics, predictions and trainer state, with an optional model archive. Optional attention visualisations provide another way to inspect sequence-model behaviour.
+The tool exposes batch size, learning rate, epochs and other training controls. LoRA settings include rank, scaling, dropout and target modules. Outputs include evaluation metrics, predictions and trainer state, with an optional model archive. Optional attention visualisations provide another way to inspect sequence-model behaviour.
 
-The implementation also addresses compatibility between the original model architecture and newer PyTorch environments through an updated MosaicBERT implementation. This contribution supplies a concrete foundation for sequence representation learning and task adaptation within Galaxy. Its merged status establishes inclusion in the tool repository; deployment depends on the target Galaxy instance and installed model resources.
+The implementation also addresses compatibility between the original model architecture and newer PyTorch environments through an updated MosaicBERT implementation. This contribution provides a concrete foundation for sequence representation learning and task adaptation within Galaxy.
+
+![Layer wise attention](./images/bert1.png)
+
+![Layer and attention head wise interactions](./images/bert2.png)
+
+
+![Measured versus predicted LN_IC50 for 172 test samples; the dashed identity line indicates exact agreement.](./images/true-vs-predicted.png)
+
 
 ## Galaxy-ML package modernisation
 
