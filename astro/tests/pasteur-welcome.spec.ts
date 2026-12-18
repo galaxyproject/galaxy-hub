@@ -122,7 +122,9 @@ test.describe('Galaxy@Pasteur hero on both pages', () => {
           };
           for (const sheet of Array.from(document.styleSheets)) walk(sheet.cssRules);
           const all = selectors.join('\n');
-          return names.filter((name) => !all.includes(`.${CSS.escape(name)}`));
+          const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          // Match whole class names only, so .text-fg-strong doesn't count as a rule for text-fg.
+          return names.filter((name) => !new RegExp(`\\.${escapeRegExp(CSS.escape(name))}(?![\\w\\\\-])`).test(all));
         },
         [...classes]
       );
