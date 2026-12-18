@@ -29,7 +29,7 @@ SPICA also inspired the GTN’s [first two spatial transcriptomics tutorials](ht
 
 ## 🔭 A wider field of view
 
-Galaxy now offers **more than 150 single-cell and spatial omics tools**, spanning the Python (Scanpy) and R (Seurat) ecosystems and supporting AnnData, MuData, SingleCellExperiment, Seurat, and SpatialData. [BellaVista](/news/2025-04-26-bellavista-it/) overlays transcripts and cell boundaries on tissue images, while [CELLxGENE-VIP](/news/2025-02-13-cellxgene-vip/) brings interactive exploration to single-cell, spatial, and multiome data.
+Galaxy now offers **more than 150 single-cell and spatial omics tools**, spanning the Python (Scanpy) and R (Seurat, Bioconductor) ecosystems and supporting AnnData, MuData, SingleCellExperiment, Seurat, and SpatialData. [BellaVista](/news/2025-04-26-bellavista-it/) overlays transcripts and cell boundaries on tissue images, while [CELLxGENE-VIP](/news/2025-02-13-cellxgene-vip/) brings interactive exploration to single-cell, spatial, and multiome data.
 
 The [GTN’s Single Cell community page](https://training.galaxyproject.org/training-material/topics/single-cell/community.html) lists **3 tutorials, 6 workflows, 2 events, and 2 news posts** for 2026. Besides the spatial pair, there’s a new [batch correction and integration tutorial](https://training.galaxyproject.org/training-material/topics/single-cell/tutorials/scrna_batch_correction/tutorial.html) with both Seurat and Scanpy routes. And this year’s [GalaxyLabs paper](https://training.galaxyproject.org/training-material/news/2026/06/16/galaxy_labs.html) shows how SPOC helped turn server-specific subdomains into one community-curated lab that any server can host.
 
