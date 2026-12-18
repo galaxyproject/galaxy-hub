@@ -5,15 +5,19 @@ components: true
 
 <slot name="/bare/it/usegalaxy/notices" />
 
-<slot name="/elixir-it/lead1" />
-<slot name="/elixir-it/lead2" />
+<slot name="/bare/it/usegalaxy/hero" />
 
-<slot name="/elixir-it/main1" />
-<slot name="/elixir-it/main2" />
+<slot name="/bare/it/usegalaxy/launch-notice" />
+
+<slot name="/bare/it/usegalaxy/coming-soon" />
+
+<slot name="/bare/it/usegalaxy/services" />
+
+<slot name="/bare/it/usegalaxy/help" />
 
 <slot name="/bare/it/usegalaxy/data-policy" />
 
-<LatestFeeds subsite="eu" />
+<LatestFeeds subsite="elixir-it" />
 
 <p></p>
 

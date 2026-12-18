@@ -9,10 +9,10 @@ subtitle: The homepage of the Italian Galaxy community
     <article class="flex min-h-full flex-col rounded-lg border border-galaxy-primary/10 bg-white p-4 shadow-sm">
       <h3 class="text-xl font-bold text-galaxy-dark">Contact</h3>
       <p class="mt-3 text-chicago-700">
-        Ask for help, tools, or temporary increase of quota on our support forum.
+        Can't find your favourite tool, or need help or more quota? Write to us.
       </p>
       <img src="/images/undraw-illustrations/questions.svg" alt="" class="mx-auto my-6 h-36 w-full max-w-52 object-contain" loading="lazy" />
-      <p class="mt-auto inline-flex min-h-11 items-center justify-center rounded-lg border border-galaxy-primary/15 bg-bay-of-many-50 px-4 py-2 text-center font-semibold text-galaxy-primary">usegalaxy-it [at] cnr [dot] it</p>
+      <a href="mailto:usegalaxy-it@cnr.it?subject=UseGalaxy.it%20tool%20request" class="mt-auto inline-flex min-h-11 items-center justify-center rounded-lg bg-galaxy-primary px-4 py-2 text-center font-semibold text-white transition-colors hover:bg-bay-of-many-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-galaxy-primary">Request a tool</a>
     </article>
     <article class="flex min-h-full flex-col rounded-lg border border-galaxy-primary/10 bg-white p-4 shadow-sm">
       <h3 class="text-xl font-bold text-galaxy-dark">Get information</h3>
@@ -20,15 +20,15 @@ subtitle: The homepage of the Italian Galaxy community
         Stay up to date with the Italian Galaxy community: join our mailing list for news, events and service announcements.
       </p>
       <img src="/images/undraw-illustrations/newsletter.svg" alt="" class="mx-auto my-6 h-36 w-full max-w-52 object-contain" loading="lazy" />
-      <a href="mailto:elixir-galaxy@cnr.it" class="mt-auto inline-flex min-h-11 items-center justify-center rounded-lg bg-galaxy-primary px-4 py-2 text-center font-semibold text-white transition-colors hover:bg-bay-of-many-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-galaxy-primary">Mailing List</a>
+      <a href="https://listmgr2.cnr.it/cgi-bin/wa?SUBED1=ELIXIR-GALAXY&amp;A=1" class="mt-auto inline-flex min-h-11 items-center justify-center rounded-lg bg-galaxy-primary px-4 py-2 text-center font-semibold text-white transition-colors hover:bg-bay-of-many-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-galaxy-primary">Subscribe to the mailing list</a>
     </article>
     <article class="flex min-h-full flex-col rounded-lg border border-galaxy-primary/10 bg-white p-4 shadow-sm">
       <h3 class="text-xl font-bold text-galaxy-dark">Citation</h3>
       <p class="mt-3 text-chicago-700">
-        Have you used the Italian Galaxy server for your data analysis?
+        Have you used the Italian Galaxy server for your data analysis? Cite it in your publications.
       </p>
       <img src="/images/undraw-illustrations/citations.svg" alt="" class="mx-auto my-6 h-36 w-full max-w-52 object-contain" loading="lazy" />
-      <a href="/elixir-it/cite" class="mt-auto inline-flex min-h-11 items-center justify-center rounded-lg bg-galaxy-primary px-4 py-2 text-center font-semibold text-white transition-colors hover:bg-bay-of-many-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-galaxy-primary">Cite us!</a>
+      <a href="/elixir-it/cite" class="mt-auto inline-flex min-h-11 items-center justify-center rounded-lg bg-galaxy-primary px-4 py-2 text-center font-semibold text-white transition-colors hover:bg-bay-of-many-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-galaxy-primary">Cite UseGalaxy.it</a>
     </article>
     <article class="flex min-h-full flex-col rounded-lg border border-galaxy-primary/10 bg-white p-4 shadow-sm">
       <h3 class="text-xl font-bold text-galaxy-dark">ELIXIR Italy</h3>
