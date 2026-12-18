@@ -9,7 +9,7 @@ tease: "A technical review of pretrained models, Galaxy-ML modernisation, model 
 contributions:
   authorship:
     - anuprulez
-    - ivoleist
+    - IvoLeist
   funding:
     - uni-freiburg
     - deNBI
@@ -129,6 +129,7 @@ The ongoing programme includes Optuna, protein foundation models, TabPFN fine-tu
 | Conformal prediction | Add prediction sets for classification and prediction intervals for regression at a chosen coverage level. | Separate calibration data and reporting of empirical coverage alongside set sizes or interval widths. |
 | BioAIrepo integration | Add the BioAIrepo integration to enable seamless access to the repository's resources and tools. | Evaluation of the integration's usability and performance in real-world scenarios for sharing AI models and artefacts. |
 | Skrub | Add the Skrub for data frame manipulation. | Useful for data preprocessing and feature engineering. |
+| GTN tutorials | Add the GTN tutorials using above tools for workshops. | For GTA and GCC 2027 and beyond. |
 
 
 Protein-model inference and fine-tuning were also highlighted in the [GCC 2026 ML community report](https://galaxyproject.org/news/2026-07-01-gcc-ml-2026/). The DNABERT-2 contribution provides an implemented sequence-model example from which related workflow patterns can be developed.
@@ -140,5 +141,6 @@ Further priorities include broader biomedical benchmark workflows, reusable prep
 ## Acknowledgements
 
 - Thanks to Aerda Saliko for working and integrating the DNABERT-2 foundation model.
+- Thanks to Arash Kadkhodaei (Freiburg Galaxy team) for his big help with the LangChain text splitter.
 - Additional thanks to the Galaxy-ML contributors, the Galaxy community and the Galaxy-ML SIG for their ongoing work and support. The development of machine learning capabilities in Galaxy is made possible through funding from [de.NBI](https://www.denbi.de/) and [University of Freiburg](https://www.uni-freiburg.de/).
 
