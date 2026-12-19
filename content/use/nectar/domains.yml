@@ -1,24 +1,24 @@
 domains:
     - platform_url: https://nectar.org.au/research-cloud/
-      ip: 172.67.154.248
+      ip: 104.21.6.58
       version: IPv4
       asn: AS13335 Cloudflare, Inc.
       org: Cloudflare, Inc.
       location:
-          city: Toronto
-          region: Ontario
-          region_code: "ON"
-          country: CA
-          country_name: Canada
-          country_code: CA
+          city: New York
+          region: New York
+          region_code: NY
+          country: US
+          country_name: United States
+          country_code: US
           continent_code: NA
-          postal: M5A
-          latitude: 43.6532
-          longitude: -79.3832
-          timezone: America/Toronto
-          currency: CAD
+          postal: "10123"
+          latitude: 40.7128
+          longitude: -74.006
+          timezone: America/New_York
+          currency: USD
       response:
-          time: "2026-12-16T01:18:43Z"
+          time: "2026-12-19T01:18:49Z"
           status_code: 200
-          response_time_ms: 409
+          response_time_ms: 646
           reason: OK

@@ -24,8 +24,8 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fsra_tools%2Fsam_dump%2F3.1.1%2Bgalaxy2
       description: format from NCBI SRA
     - name: Create Zipped File Link
-      version: 1.0.0+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fecology%2Fzip_bridge_tool%2Fzip_bridge_tool%2F1.0.0%2Bgalaxy1
+      version: 2.0.0+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fecology%2Fzip_bridge_tool%2Fzip_bridge_tool%2F2.0.0%2Bgalaxy1
       description: Generates a dynamic link to a renamed and zipped file
     - name: IMPC
       version: 0.10.0+galaxy0
@@ -892,17 +892,17 @@ tools:
       link: /tool_runner?tool_id=Grouping1
       description: data by a column and perform aggregate operation on other columns.
     - name: SPM to NeXus converter
-      version: 0.5.2+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fpynxtools_spm_converter%2Fpynxtools_spm_converter%2F0.5.2%2Bgalaxy0
+      version: 0.5.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fpynxtools_spm_converter%2Fpynxtools_spm_converter%2F0.5.3%2Bgalaxy0
       description: with pynxtools-spm
-    - name: ELN files
-      version: 0.5.2+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fpynxtools_spm_eln_files%2Fpynxtools_spm_eln_files%2F0.5.2%2Bgalaxy0
-      description: "of pynxtools-spm: ELN rules and instructions"
     - name: SPM raw file header
-      version: 0.5.2+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fspm_raw_header%2Fspm_raw_header%2F0.5.2%2Bgalaxy0
+      version: 0.5.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fspm_raw_header%2Fspm_raw_header%2F0.5.3%2Bgalaxy0
       description: as JSON, with gwyddionpy
+    - name: ELN files
+      version: 0.5.3+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fpynxtools_spm_eln_files%2Fpynxtools_spm_eln_files%2F0.5.3%2Bgalaxy0
+      description: "of pynxtools-spm: ELN rules and instructions"
     - name: Table to GeoJSON
       version: 1.2.1+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fgeopandas_table2geojson%2Fgeopandas_table2geojson%2F1.2.1%2Bgalaxy0
@@ -1247,6 +1247,10 @@ tools:
       version: 1.0.6
       link: /tool_runner?tool_id=liftOver1
       description: between assemblies and genomes
+    - name: "AdapterRemoval: remove adapter sequences"
+      version: 3.0.2+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fadapter_removal%2Fadapter_removal%2F3.0.2%2Bgalaxy1
+      description: from HTS data
     - name: Trimmomatic
       version: 0.42+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fpjbriggs%2Ftrimmomatic%2Ftrimmomatic%2F0.42%2Bgalaxy1
@@ -1751,10 +1755,6 @@ tools:
       version: 1.3.2+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Ffalco%2Ffalco%2F1.3.2%2Bgalaxy0
       description: An alternative, more performant implementation of FastQC for high throughput sequence quality control
-    - name: "AdapterRemoval: remove adapter sequences"
-      version: 3.0.2+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fadapter_removal%2Fadapter_removal%2F3.0.2%2Bgalaxy0
-      description: from HTS data
     - name: Pear
       version: 0.9.6.4
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fpear%2Fiuc_pear%2F0.9.6.4
@@ -1827,6 +1827,14 @@ tools:
       version: 0.7.1+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fmtnucratio%2Fmtnucratio%2F0.7.1%2Bgalaxy0
       description: Calculates Mitochondrial to Nuclear read ratio
+    - name: BamUtil diff
+      version: 1.0.15+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbamutil_diff%2Fbamutil_diff%2F1.0.15%2Bgalaxy2
+      description: two coordinate sorted SAM/BAM files
+    - name: BamUtil clipOverlap
+      version: 1.0.15+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbamutil_clip_overlap%2Fbamutil_clip_overlap%2F1.0.15%2Bgalaxy2
+      description: ""
     - name: mosdepth
       version: 0.3.14+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fmosdepth%2Fmosdepth%2F0.3.14%2Bgalaxy1
@@ -1975,10 +1983,6 @@ tools:
       version: 2.5.3+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbamtools_split_tag%2Fbamtools_split_tag%2F2.5.3%2Bgalaxy0
       description: into a dataset list collection
-    - name: BamUtil diff
-      version: 1.0.15+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbamutil_diff%2Fbamutil_diff%2F1.0.15%2Bgalaxy1
-      description: two coordinate sorted SAM/BAM files
     - name: Samtools ampliconclip
       version: 1.22+galaxy2
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fsamtools_ampliconclip%2Fsamtools_ampliconclip%2F1.22%2Bgalaxy2
@@ -1991,10 +1995,6 @@ tools:
       version: 2.5.2+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fbamtools_split%2Fbamtools_split%2F2.5.2%2Bgalaxy0
       description: BAM datasets on variety of attributes
-    - name: BamUtil clipOverlap
-      version: 1.0.15+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbamutil_clip_overlap%2Fbamutil_clip_overlap%2F1.0.15%2Bgalaxy1
-      description: ""
     - name: Panel Coverage Report
       version: 0.0.5+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcoverage_report%2FCoverageReport2%2F0.0.5%2Bgalaxy0
@@ -2355,6 +2355,10 @@ tools:
       version: 0.0.2+galaxy2
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbellavista_prepare%2Fbellavista_prepare%2F0.0.2%2Bgalaxy2
       description: Prepare large images for bellavista visualizer
+    - name: PyBANKSY
+      version: 1.3.5+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fpybanksy_cluster%2Fpybanksy_cluster%2F1.3.5%2Bgalaxy0
+      description: spatial clustering, feature embedding, and cluster refinement on AnnData
     - name: SnapATAC2 peaks and motif
       version: 2.8.0+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fsnapatac2_peaks_and_motif%2Fsnapatac2_peaks_and_motif%2F2.8.0%2Bgalaxy0
