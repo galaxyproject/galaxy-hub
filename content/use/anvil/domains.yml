@@ -1,6 +1,6 @@
 domains:
     - platform_url: https://anvilproject.org/
-      ip: 3.171.76.117
+      ip: 3.171.76.95
       version: IPv4
       asn: AS16509 Amazon.com, Inc.
       org: AWS CloudFront (GLOBAL)
@@ -18,7 +18,7 @@ domains:
           timezone: America/New_York
           currency: USD
       response:
-          time: "2025-11-25T19:37:05Z"
+          time: "2026-12-19T01:18:49Z"
           status_code: 200
-          response_time_ms: 0
+          response_time_ms: 185
           reason: OK

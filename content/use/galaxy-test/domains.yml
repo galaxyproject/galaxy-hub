@@ -5,7 +5,7 @@ domains:
       asn: AS32093 University of Texas at Austin
       org: The University of Texas at Austin Texas Advanced Computing Center
       release:
-          version_major: "26.0"
+          version_major: "27.0"
           version_minor: dev0
       location:
           city: Austin
@@ -21,7 +21,7 @@ domains:
           timezone: America/Chicago
           currency: USD
       response:
-          time: "2025-11-25T19:42:01Z"
+          time: "2026-12-19T01:18:49Z"
           status_code: 200
-          response_time_ms: 0
+          response_time_ms: 473
           reason: OK

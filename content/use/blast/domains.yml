@@ -18,7 +18,7 @@ domains:
           timezone: America/Toronto
           currency: CAD
       response:
-          time: "2026-12-16T01:18:43Z"
+          time: "2026-12-19T01:18:49Z"
           status_code: 200
-          response_time_ms: 551
+          response_time_ms: 454
           reason: OK

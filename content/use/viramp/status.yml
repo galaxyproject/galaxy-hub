@@ -1,28 +1,37 @@
 schema_version: 1
 platform_url: http://viramp.com/
-last_checked: "2026-12-16T01:18:43Z"
+last_checked: "2026-12-19T01:18:49Z"
 last_success: null
-consecutive_failures: 1
+consecutive_failures: 4
 last_request:
     ok: false
     http_status: 404
-    response_time_ms: 223
+    response_time_ms: 64
     error: HTTP 404
 observed:
-    status: unknown
-    since: "2026-12-16T01:18:43Z"
+    status: down
+    since: "2026-12-18T01:20:42Z"
 public:
     status: unknown
     since: "2026-12-16T01:18:43Z"
-current_release: null
+current_release: false
 counts:
     tools: null
     genomes: null
 steps:
     version:
-        last_checked: "2026-12-16T01:18:43Z"
+        last_checked: "2026-12-19T01:18:49Z"
 transitions: []
 failures:
+    - time: "2026-12-19T01:18:49Z"
+      step: version
+      error: HTTP 404
+    - time: "2026-12-18T01:20:42Z"
+      step: version
+      error: HTTP 404
+    - time: "2026-12-17T01:17:32Z"
+      step: version
+      error: HTTP 404
     - time: "2026-12-16T01:18:43Z"
       step: version
       error: HTTP 404

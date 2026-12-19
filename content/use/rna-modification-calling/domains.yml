@@ -1,6 +1,6 @@
 domains:
     - platform_url: https://github.com/HelmGroup/Galaxy_modification_calling
-      ip: 140.82.113.4
+      ip: 140.82.114.4
       version: IPv4
       asn: AS36459 GitHub, Inc.
       org: GitHub, Inc.
@@ -18,7 +18,7 @@ domains:
           timezone: America/Los_Angeles
           currency: USD
       response:
-          time: "2025-11-25T19:57:31Z"
+          time: "2026-12-19T01:18:49Z"
           status_code: 200
-          response_time_ms: 0
+          response_time_ms: 783
           reason: OK

@@ -1,34 +1,40 @@
 schema_version: 1
 platform_url: https://grappa.eecs.utk.edu/grappa/
-last_checked: "2026-12-16T01:18:43Z"
-last_success: "2026-12-16T01:18:43Z"
-consecutive_failures: 0
+last_checked: "2026-12-19T01:18:49Z"
+last_success: "2026-12-18T01:20:42Z"
+consecutive_failures: 1
 last_request:
-    ok: true
-    http_status: 200
-    response_time_ms: 279
-    error: null
+    ok: false
+    http_status: 503
+    response_time_ms: 241
+    error: HTTP 503
 observed:
     status: up
     since: "2025-11-25T19:42:52Z"
 public:
-    status: up
-    since: "2025-11-25T19:42:52Z"
+    status: checking
+    since: "2026-12-19T01:18:49Z"
 current_release: false
 counts:
     tools: 52
     genomes: 900
 steps:
     version:
-        last_success: "2026-12-16T01:18:43Z"
-        last_checked: "2026-12-16T01:18:43Z"
+        last_success: "2026-12-18T01:20:42Z"
+        last_checked: "2026-12-19T01:18:49Z"
     tools:
-        last_checked: "2026-12-16T01:18:43Z"
-        last_success: "2026-12-16T01:18:43Z"
+        last_checked: "2026-12-18T01:20:42Z"
+        last_success: "2026-12-18T01:20:42Z"
         count: 52
     references:
-        last_checked: "2026-12-16T01:18:43Z"
-        last_success: "2026-12-16T01:18:43Z"
+        last_checked: "2026-12-18T01:20:42Z"
+        last_success: "2026-12-18T01:20:42Z"
         count: 900
-transitions: []
-failures: []
+transitions:
+    - time: "2026-12-19T01:18:49Z"
+      from: up
+      to: checking
+failures:
+    - time: "2026-12-19T01:18:49Z"
+      step: version
+      error: HTTP 503
