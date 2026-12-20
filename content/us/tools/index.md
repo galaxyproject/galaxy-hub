@@ -2,7 +2,7 @@
 # THIS FILE IS AUTO-GENERATED. DO NOT EDIT MANUALLY.
 # To update, run: python3 scripts/update-tools.py --server https://usegalaxy.org --name "Galaxy US" --output content/us/tools/index.md
 title: Galaxy US Tools
-description: "2453 tools and counting"
+description: "2454 tools and counting"
 ---
 
 
@@ -2738,6 +2738,7 @@ description: "2453 tools and counting"
 <a href="https://usegalaxy.org/root?tool_id=reactome_gsa" target="_top" title="Perform a ReactomeGSA analysis">Reactome GSA Analysis</a>
 <a href="https://usegalaxy.org/root?tool_id=search_gui" target="_top" title="Perform protein identification using various search engines and prepare results for input to Peptide Shaker">Search GUI</a>
 <a href="https://usegalaxy.org/root?tool_id=encyclopedia_searchtolib" target="_top" title="Build a Chromatogram Library from Data-Independent Acquisition (DIA) MS/MS Data">SearchToLib</a>
+<a href="https://usegalaxy.org/root?tool_id=TargetedFileConverter" target="_top" title="Converts different transition files for targeted proteomics / metabolomics analysis">TargetedFileConverter</a>
 <a href="https://usegalaxy.org/root?tool_id=thermo_raw_file_converter" target="_top" title="RAW file converter">Thermo</a>
 <a href="https://usegalaxy.org/root?tool_id=validate_fasta_database" target="_top" title="">Validate FASTA Database</a>
 <a href="https://usegalaxy.org/root?tool_id=eggnog_mapper" target="_top" title="functional sequence annotation by orthology">eggNOG Mapper</a>
