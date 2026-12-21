@@ -5,7 +5,6 @@ tease: "Another orbit complete: SPOC charted new territory with the SPICA workfl
 tags: [community, single-cell, spatial-omics, training, hackathon, year-in-review]
 subsites: [all]
 main_subsite: global
-draft: true
 contributions:
   authorship:
     - pavanvidem
