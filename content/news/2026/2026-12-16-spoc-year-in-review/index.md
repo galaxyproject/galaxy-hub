@@ -3,9 +3,8 @@ title: "🚀 2026: A SPOC Odyssey 🌌"
 date: "2026-12-16"
 tease: "Another orbit complete: SPOC charted new territory with the SPICA workflow, Galaxy’s first Xenium and Visium tutorials, FAIR routes to Bioconductor and nf-core, and a benchmark-building BioHackathon. Buckle up, SPOC-nauts! 🖖🏾"
 tags: [community, single-cell, spatial-omics, training, hackathon, year-in-review]
-subsites: [all]
+subsites: [global, eu]
 main_subsite: global
-draft: true
 contributions:
   authorship:
     - pavanvidem
