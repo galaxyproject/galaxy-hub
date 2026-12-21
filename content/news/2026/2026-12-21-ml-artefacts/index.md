@@ -140,7 +140,7 @@ Further priorities include broader biomedical benchmark workflows, reusable prep
 
 ## Acknowledgements
 
-- Thanks to Aerda Saliko for working and integrating the DNABERT-2 foundation model.
-- Thanks to Arash Kadkhodaei (Freiburg Galaxy team) for his big help with the LangChain text splitter.
+- Thanks to [Aerda Saliko](https://github.com/aerdasaliko) for working and integrating the DNABERT-2 foundation model.
+- Thanks to [Arash Kadkhodaei](https://github.com/arash77) (Freiburg Galaxy team) for his big help with the LangChain text splitter.
 - Additional thanks to the Galaxy-ML contributors, the Galaxy community and the Galaxy-ML SIG for their ongoing work and support. The development of machine learning capabilities in Galaxy is made possible through funding from [de.NBI](https://www.denbi.de/) and [University of Freiburg](https://www.uni-freiburg.de/).
 
