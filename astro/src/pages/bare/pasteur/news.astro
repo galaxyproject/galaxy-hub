@@ -1,0 +1,29 @@
+---
+/**
+ * Bare Pasteur News Page
+ * Shows Pasteur-filtered news articles in a table layout
+ * Embedded in Galaxy@Pasteur interface
+ */
+import { getListedCollection } from '../../../utils/content';
+import BareArticleLayout from '../../../layouts/BareArticleLayout.astro';
+import NewsTable from '../../../components/bare/NewsTable.astro';
+import { contentMatchesSubsite } from '../../../utils/subsites';
+
+const allNews = await getListedCollection('news');
+const newsArticles = allNews
+  .filter((article) => {
+    return contentMatchesSubsite(article.data.subsites, 'pasteur');
+  })
+  .sort((a, b) => {
+    const dateA = a.data.date ? new Date(a.data.date) : new Date(0);
+    const dateB = b.data.date ? new Date(b.data.date) : new Date(0);
+    return dateB.getTime() - dateA.getTime();
+  })
+  .slice(0, 50);
+---
+
+<BareArticleLayout title="Galaxy@Pasteur News">
+  <h2>Galaxy@Pasteur News</h2>
+
+  {newsArticles.length > 0 ? <NewsTable articles={newsArticles} /> : <p>No news articles found.</p>}
+</BareArticleLayout>
