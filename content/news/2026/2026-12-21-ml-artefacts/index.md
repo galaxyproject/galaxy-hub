@@ -3,7 +3,7 @@ subsites:
 - eu
 - freiburg
 date: '2026-12-21'
-title: 'Machine learning in Galaxy: 2026 achievements and ongoing development'
+title: 'Machine Learning in Galaxy: 2026 Achievements and Ongoing Development'
 tags: [tools, workflow]
 tease: "A technical review of pretrained models, Galaxy-ML modernisation, model interpretation and visualisation, with ongoing work on optimisation, protein foundation models and uncertainty estimation."
 contributions:
