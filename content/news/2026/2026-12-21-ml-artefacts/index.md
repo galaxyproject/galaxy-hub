@@ -105,7 +105,7 @@ processing capabilities through automatic speech recognition, speaker diarisatio
 
 As presented in the [Digital Humanities SIG report from GCC 2026](https://galaxyproject.org/news/2026-06-30-gcc-ssh/), 
 the integration of spaCy and Stanford Stanza expands Galaxy's multilingual natural language processing capabilities.
-In additio, the integration of [LangChain Text Splitters](https://galaxyproject.org/news/2026-10-02-langchain-text-splitters/) 
+In addition, the integration of [LangChain Text Splitters](https://galaxyproject.org/news/2026-10-02-langchain-text-splitters/) 
 provides configurable document preprocessing strategies for large language model applications, including retrieval-augmented generation (RAG).
 
 ### Optical character recognition
