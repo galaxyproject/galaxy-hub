@@ -163,6 +163,8 @@ In June, the Galaxy community gathered in Clermont-Ferrand, France, for GCC2026.
   <img src="/images/events/gcc2026/CoFest-1.jpg" alt="Community members collaborating at CoFest" style="width: 47%; object-fit: contain;" />
 </div>
 
+*GCC2026 photographs by Bérénice Batut, shared under a [CC BY-SA 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/). Thank you, Bérénice, for capturing these moments!*
+
 [**Relive GCC2026**](https://galaxyproject.org/news/2026-07-06-gcc2026-recap/) | [Explore CoFest outcomes](https://galaxyproject.org/news/2026-07-20-gcc2026-cofest-outcomes/)
 
 Beyond GCC, community members connected through training events, workshops, conferences, and hackathons, including BioHackathon Europe and the Galaxy Tool Development Workshop. Thank you to everyone who organized, presented, taught, sponsored, or participated in these events.
