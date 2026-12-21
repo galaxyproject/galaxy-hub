@@ -95,7 +95,7 @@ side by [Ivo Leist](https://github.com/ivoleist) and [Anup Kumar](https://github
 
 The integration of [Montreal Forced Aligner and new-fave](https://galaxyproject.org/news/2026-12-03-mfa-new-fave/) 
 provides access to pretrained acoustic models, speech alignment, model adaptation and phonetic feature extraction. 
-Combined with Praat asan interactive Galaxy Tool, these tools enable workflows that connect automated speech processing 
+Combined with [Praat as an interactive Galaxy Tool](https://usegalaxy.eu/?tool_id=interactive_tool_praat), these tools enable workflows that connect automated speech processing 
 with manual validation.
 
 The integration of [WhisperX](https://galaxyproject.org/news/2026-11-23-whisperx/) further extends Galaxy's speech 
