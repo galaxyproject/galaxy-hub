@@ -48,6 +48,8 @@ Tools for segmenting and pre-processing the spatial transcriptomics data into Sp
 | <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/bgruening/vpt_extract/vpt_extract/1.3.0+galaxy4" target="_top" title="vpt_extract">vpt_extract</a>                       | Vizgen VPT - Extract image patches from the mosaic image at the specified coordinates and size |
 | <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/spapros_selection/spapros_selection/0.1.5+galaxy0" target="_top" title="spapros_selection">spapros_selection</a>     | Selection of marker genes with spapros                                                         |
 | <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/spapros_evaluation/spapros_evaluation/0.1.5+galaxy0" target="_top" title="spapros_evaluation">spapros_evaluation</a> | Evaluation of marker genes with spapros                                                        |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/pybanksy_cluster/pybanksy_cluster/1.3.5+galaxy1" target="_top" title="pybanksy_cluster">pybanksy_cluster</a> | Spatial clustering, feature embedding, and cluster refinement on AnnData                                                        |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/proseg/proseg/3.1.1+galaxy0" target="_top" title="proseg">proseg</a> | Probabilistic cell segmentation for spatial transcriptomics                                                        |
 
 
 ## Spatial Downstream Analysis
@@ -64,6 +66,11 @@ Tools for spatial transcriptomics downstream analysis:
 | <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/liana_multi/liana_multi/1.7.1+galaxy0" target="_top" title="liana_multi">liana_multi</a>                       | Liana multi-sample and multi-condition analysis                                                                                                                                               |
 | <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/liana_resource/liana_resource/1.7.1+galaxy0" target="_top" title="liana_resource">liana_resource</a>           | Liana Resource prior knowledge and ligand-receptor resources                                                                                                                                  |
 | <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/liana_utils/liana_utils/1.7.1+galaxy0" target="_top" title="liana_utils">liana_utils</a>                       | LIANA utility functions for data transformation and preprocessing                                                                                                                             |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/tissue/tissue/1.0.1+galaxy0" target="_top" title="tissue">tissue</a> | Predict spatial gene expression with calibrated uncertainty |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/tissue/tissue_downstream/1.0.1+galaxy0" target="_top" title="tissue_downstream">tissue_downstream</a> | Test differential expression, filter uncertain cells, or compute PCA |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/sccellfie_pipeline/sccellfie_pipeline/0.6.3+galaxy0" target="_top" title="sccellfie_pipeline">sccellfie_pipeline</a> | Infer metabolic task and reaction activities from single-cell/spatial data |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/sccellfie_analysis/sccellfie_analysis/0.6.3+galaxy0" target="_top" title="sccellfie_analysis">sccellfie_analysis</a> | Expression aggregation, cell-cell communication, and differential analysis |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/rectanglepy/rectanglepy/1.7.0+galaxy0" target="_top" title="rectanglepy">rectanglepy</a> | Single-cell-informed cell-type deconvolution of bulk and spatial transcriptomic data |
 
 ## Cell Annotation & Feature Selection
 
@@ -87,6 +94,7 @@ Tools for marker gene identification and cell-type annotation:
 | <a href="https://spatialomics.usegalaxy.eu/?tool_id=interactive_tool_napari" target="_top" title="interactive_tool_napari">interactive_tool_napari</a>                                                    | Interactive exploration and annotation of spatial omics data with napari                          |
 | <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/goeckslab/vitessce_spatial/vitessce_spatial/3.5.1+galaxy3" target="_top" title="vitessce_spatial">vitessce_spatial</a>   | Vitessce Visual Integration Tool for the Exploration of Spatial Single-Cell Experiments           |
 | <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/liana_plot/liana_plot/1.7.1+galaxy0" target="_top" title="liana_plot">liana_plot</a>                                 | Liana Plot visualize ligand-receptor interactions                                                 |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/sccellfie_plotting/sccellfie_plotting/0.6.3+galaxy0" target="_top" title="sccellfie_plotting">sccellfie_plotting</a> | Visualize differential analysis, metabolic task, and expression results |
 
 ## MCMICRO core tools
 
