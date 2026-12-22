@@ -139,9 +139,9 @@ Two workflows are currently available to process your samples using the MCMICRO 
 
 Lesson | Hands-on | Input dataset | Workflows
 --- | --- | --- | ---
-End-to-End Tissue Microarray Image Analysis with Galaxy-ME | [<i class="fa fa-laptop" aria-hidden="true"></i>](https://gxy.io/GTN:T00334){:target="_blank"} | [<i class="fa fa-files-o" aria-hidden="true"></i>](https://zenodo.org/record/7622545){:target="_blank"} | [<i class="fa fa-share-alt" aria-hidden="true"></i>](https://training.galaxyproject.org/training-material/topics/imaging/tutorials/multiplex-tissue-imaging-TMA/workflows/){:target="_blank"}
-Spatial transcriptomics analysis of a primary dermal melanoma section from Xenium | [<i class="fa fa-laptop" aria-hidden="true"></i>](https://gxy.io/GTN:T00592){:target="_blank"} | [<i class="fa fa-files-o" aria-hidden="true"></i>](https://zenodo.org/record/22078050){:target="_blank"} | [<i class="fa fa-share-alt" aria-hidden="true"></i>](https://galaxyproject.github.io/training-material/topics/single-cell/tutorials/spatial-melanoma-SPICA/workflows/){:target="_blank"}
-Spatial transcriptomics analysis of the breast cancer tumour microenvironment with Visium | [<i class="fa fa-laptop" aria-hidden="true"></i>](https://gxy.io/GTN:T00601){:target="_blank"} | [<i class="fa fa-files-o" aria-hidden="true"></i>](https://zenodo.org/records/24084413){:target="_blank"} | [<i class="fa fa-share-alt" aria-hidden="true"></i>](https://galaxyproject.github.io/training-material/topics/single-cell/tutorials/spatial-breast-cancer-tme-SPICA/workflows/){:target="_blank"}
+End-to-End Tissue Microarray Image Analysis with Galaxy-ME | [Start tutorial](https://gxy.io/GTN:T00334) | [View dataset](https://zenodo.org/record/7622545) | [View workflows](https://training.galaxyproject.org/training-material/topics/imaging/tutorials/multiplex-tissue-imaging-TMA/workflows/)
+Spatial transcriptomics analysis of a primary dermal melanoma section from Xenium | [Start tutorial](https://gxy.io/GTN:T00592) | [View dataset](https://zenodo.org/record/22078050) | [View workflows](https://galaxyproject.github.io/training-material/topics/single-cell/tutorials/spatial-melanoma-SPICA/workflows/)
+Spatial transcriptomics analysis of the breast cancer tumour microenvironment with Visium | [Start tutorial](https://gxy.io/GTN:T00601) | [View dataset](https://zenodo.org/records/24084413) | [View workflows](https://galaxyproject.github.io/training-material/topics/single-cell/tutorials/spatial-breast-cancer-tme-SPICA/workflows/)
 
 # Contributors
 
