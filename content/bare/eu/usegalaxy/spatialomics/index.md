@@ -23,63 +23,76 @@ Take [a guided tour](https://spatialomics.usegalaxy.eu/tours/core.galaxy_ui) thr
 
 Here, we outline all the Galaxy tools that are relevant in the context of spatial omics data analysis.
 
-## Spatial Datatypes and Utilities
+## Data Import and Utilities
 
-The `SpatialData` datatype and utilities for reading, writing, manipulating and plotting SpatialData objects.
+Tools for importing spatial omics data, manipulating SpatialData objects, and working with spatial coordinates and graphs.
 
-| Tool                                                                                                                                                                                                                  | Description                                        |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/seurat_create/seurat_create/5.4.0+galaxy3" target="_top" title="seurat_create">seurat_create</a>                                 | Create Seurat objects from Xenium spatial data     |
-| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/spatialdata_io/spatialdata_io/0.7.2+galaxy1" target="_top" title="spatialdata_io">spatialdata_io</a>                             | Load common spatial omics formats into SpatialData |
-| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/spatialdata_operation/spatialdata_operation/0.7.2+galaxy1" target="_top" title="spatialdata_operation">spatialdata_operation</a> | Perform operations on SpatialData objects          |
+| Tool | Description |
+| --- | --- |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/liana_utils/liana_utils/1.7.1+galaxy0" target="_top" title="liana_utils">liana_utils</a> | Build spatial graphs, query bandwidths, transform coordinates, or extract factors with LIANA |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/seurat_create/seurat_create/5.4.0+galaxy3" target="_top" title="seurat_create">seurat_create</a> | Create Seurat objects from Xenium spatial data |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/spatialdata_io/spatialdata_io/0.7.2+galaxy1" target="_top" title="spatialdata_io">spatialdata_io</a> | Load common spatial omics formats into SpatialData |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/spatialdata_operation/spatialdata_operation/0.7.2+galaxy1" target="_top" title="spatialdata_operation">spatialdata_operation</a> | Perform operations on SpatialData objects |
 
-## Segmentation and Preprocessing
+## Segmentation, Preprocessing, and Quality Control
 
-Tools for segmenting and pre-processing the spatial transcriptomics data into SpatialData objects.
+Tools for extracting image patches, segmenting cells, aggregating transcripts or image intensities per cell, and reporting segmentation quality.
 
-| Tool                                                                                                                                                                                                      | Description                                                                                    |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/proseg/proseg/3.1.1+galaxy0" target="_top" title="proseg">proseg</a> | Probabilistic cell segmentation for spatial transcriptomics                                                        |
-| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/pybanksy_cluster/pybanksy_cluster/1.3.5+galaxy1" target="_top" title="pybanksy_cluster">pybanksy_cluster</a> | Spatial clustering, feature embedding, and cluster refinement on AnnData                                                        |
-| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/sopa_aggregate/sopa_aggregate/2.2.8/galaxy0" target="_top" title="sopa_aggregate">sopa_aggregate</a>                 | SOPA Aggregate - Transcripts and/or channel intensities per cell                               |
-| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/sopa_patchify/sopa_patchify/2.2.8/galaxy0" target="_top" title="sopa_patchify">sopa_patchify</a>                     | SOPA Patchify - Generate patches for cell segmentation                                         |
-| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/sopa_report/sopa_report/2.2.8/galaxy0" target="_top" title="sopa_report">sopa_report</a>                             | SOPA Report - Generate HTML quality control report                                             |
-| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/sopa_resolve/sopa_resolve/2.2.8/galaxy0" target="_top" title="sopa_resolve">sopa_resolve</a>                         | SOPA Resolve - Patch conflicts in segmented data                                               |
-| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/sopa_segmentation/sopa_segmentation/2.2.8/galaxy0" target="_top" title="sopa_segmentation">sopa_segmentation</a>     | SOPA Segmentation - Perform cell segmentation on patches                                       |
-| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/spapros_evaluation/spapros_evaluation/0.1.5+galaxy0" target="_top" title="spapros_evaluation">spapros_evaluation</a> | Evaluation of marker genes with spapros                                                        |
-| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/spapros_selection/spapros_selection/0.1.5+galaxy0" target="_top" title="spapros_selection">spapros_selection</a>     | Selection of marker genes with spapros                                                         |
-| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/bgruening/vpt_extract/vpt_extract/1.3.0+galaxy4" target="_top" title="vpt_extract">vpt_extract</a>                       | Vizgen VPT - Extract image patches from the mosaic image at the specified coordinates and size |
-| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/bgruening/vpt_segment/vpt_segment/1.3.0+galaxy4" target="_top" title="vpt_segment">vpt_segment</a>                       | Vizgen VPT - Segment cells and refine MERSCOPE experiments                                     |
+| Tool | Description |
+| --- | --- |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/proseg/proseg/3.1.1+galaxy0" target="_top" title="proseg">proseg</a> | Probabilistic cell segmentation for spatial transcriptomics |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/sopa_aggregate/sopa_aggregate/2.2.8/galaxy0" target="_top" title="sopa_aggregate">sopa_aggregate</a> | SOPA Aggregate - Transcripts and/or channel intensities per cell |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/sopa_patchify/sopa_patchify/2.2.8/galaxy0" target="_top" title="sopa_patchify">sopa_patchify</a> | SOPA Patchify - Generate patches for cell segmentation |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/sopa_report/sopa_report/2.2.8/galaxy0" target="_top" title="sopa_report">sopa_report</a> | SOPA Report - Generate HTML quality control report |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/sopa_resolve/sopa_resolve/2.2.8/galaxy0" target="_top" title="sopa_resolve">sopa_resolve</a> | SOPA Resolve - Patch conflicts in segmented data |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/sopa_segmentation/sopa_segmentation/2.2.8/galaxy0" target="_top" title="sopa_segmentation">sopa_segmentation</a> | SOPA Segmentation - Perform cell segmentation on patches |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/bgruening/vpt_extract/vpt_extract/1.3.0+galaxy4" target="_top" title="vpt_extract">vpt_extract</a> | Vizgen VPT - Extract image patches from the mosaic image at the specified coordinates and size |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/bgruening/vpt_segment/vpt_segment/1.3.0+galaxy4" target="_top" title="vpt_segment">vpt_segment</a> | Vizgen VPT - Segment cells and refine MERSCOPE experiments |
 
+## Cell Typing, Deconvolution, and Marker Selection
 
-## Spatial Downstream Analysis
+Tools for annotating cells, estimating cell-type mixtures in spatial measurements, and identifying or evaluating marker genes.
 
-Tools for spatial transcriptomics downstream analysis:
-
-| Tool                                                                                                                                                                                                | Description                                                                                                                                                                                   |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/liana_methods/liana_methods/1.7.1+galaxy0" target="_top" title="liana_methods">liana_methods</a>               | Liana ligand_receptor inference and local bivariate spatial metrics for single-cell or spatial data                                                                                           |
-| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/liana_misty/liana_misty/1.7.1+galaxy0" target="_top" title="liana_misty">liana_misty</a>                       | Liana MISTy learn spatial relationships with multi-view modelling                                                                                                                             |
-| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/liana_multi/liana_multi/1.7.1+galaxy0" target="_top" title="liana_multi">liana_multi</a>                       | Liana multi-sample and multi-condition analysis                                                                                                                                               |
-| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/liana_resource/liana_resource/1.7.1+galaxy0" target="_top" title="liana_resource">liana_resource</a>           | Liana Resource prior knowledge and ligand-receptor resources                                                                                                                                  |
-| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/liana_utils/liana_utils/1.7.1+galaxy0" target="_top" title="liana_utils">liana_utils</a>                       | LIANA utility functions for data transformation and preprocessing                                                                                                                             |
+| Tool | Description |
+| --- | --- |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/celltypist/celltypist/1.7.1+galaxy0" target="_top" title="celltypist">celltypist</a> | CellTypist is an automated cell type annotation tool |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/cosg/cosg/1.0.1+galaxy0" target="_top" title="cosg">cosg</a> | COSG is a cosine similarity-based method for more accurate and scalable marker gene identification |
 | <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/rectanglepy/rectanglepy/1.7.0+galaxy0" target="_top" title="rectanglepy">rectanglepy</a> | Single-cell-informed cell-type deconvolution of bulk and spatial transcriptomic data |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/spacexr_rctd/spacexr_rctd/2.2.1+galaxy0" target="_top" title="spacexr_rctd">spacexr_rctd</a> | Robust Cell Type Decomposition, or RCTD, is a statistical method for learning cell types from spatial transcriptomics data |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/spapros_evaluation/spapros_evaluation/0.1.5+galaxy0" target="_top" title="spapros_evaluation">spapros_evaluation</a> | Evaluation of marker genes with spapros |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/spapros_selection/spapros_selection/0.1.5+galaxy0" target="_top" title="spapros_selection">spapros_selection</a> | Selection of marker genes with spapros |
+
+## Spatial Clustering and Statistics
+
+Tools for identifying spatial domains and analyzing neighborhoods, spatial patterns, and spatial gene expression variation.
+
+| Tool | Description |
+| --- | --- |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/pybanksy_cluster/pybanksy_cluster/1.3.5+galaxy1" target="_top" title="pybanksy_cluster">pybanksy_cluster</a> | Spatial clustering, feature embedding, and cluster refinement on AnnData |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/goeckslab/squidpy_spatial/squidpy_spatial/1.5.0+galaxy2" target="_top" title="squidpy_spatial">squidpy_spatial</a> | Build spatial neighbor graphs and test for neighborhood enrichment, spatial autocorrelation, or spatially variable genes |
+
+## Cell–Cell Communication and Metabolic Analysis
+
+Tools for studying ligand–receptor interactions, modeling spatial relationships, and inferring metabolic activity.
+
+| Tool | Description |
+| --- | --- |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/liana_methods/liana_methods/1.7.1+galaxy0" target="_top" title="liana_methods">liana_methods</a> | Liana ligand_receptor inference and local bivariate spatial metrics for single-cell or spatial data |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/liana_misty/liana_misty/1.7.1+galaxy0" target="_top" title="liana_misty">liana_misty</a> | Liana MISTy learn spatial relationships with multi-view modelling |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/liana_multi/liana_multi/1.7.1+galaxy0" target="_top" title="liana_multi">liana_multi</a> | Liana multi-sample and multi-condition analysis |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/liana_resource/liana_resource/1.7.1+galaxy0" target="_top" title="liana_resource">liana_resource</a> | Liana Resource prior knowledge and ligand-receptor resources |
 | <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/sccellfie_analysis/sccellfie_analysis/0.6.3+galaxy0" target="_top" title="sccellfie_analysis">sccellfie_analysis</a> | Expression aggregation, cell-cell communication, and differential analysis |
 | <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/sccellfie_pipeline/sccellfie_pipeline/0.6.3+galaxy0" target="_top" title="sccellfie_pipeline">sccellfie_pipeline</a> | Infer metabolic task and reaction activities from single-cell/spatial data |
-| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/spacexr_cside/spacexr_cside/2.2.1+galaxy0" target="_top" title="spacexr_cside">spacexr_cside</a>               | Cell type-Specific Inference of Differential Expression, or CSIDE, is part of the spacexr R package for learning cell type-specific differential expression from spatial transcriptomics data |
-| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/spacexr_rctd/spacexr_rctd/2.2.1+galaxy0" target="_top" title="spacexr_rctd">spacexr_rctd</a>                   | Robust Cell Type Decomposition, or RCTD, is a statistical method for learning cell types from spatial transcriptomics data                                                                    |
-| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/goeckslab/squidpy_spatial/squidpy_spatial/1.5.0+galaxy2" target="_top" title="squidpy_spatial">squidpy_spatial</a> | Analyze and visualize spatial multi-omics data with Squidpy                                                                                                                                   |
+
+## Spatial Gene Expression Modeling
+
+Tools for predicting spatial gene expression and testing for differential expression with cell-type or prediction-uncertainty information.
+
+| Tool | Description |
+| --- | --- |
+| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/spacexr_cside/spacexr_cside/2.2.1+galaxy0" target="_top" title="spacexr_cside">spacexr_cside</a> | Cell type-Specific Inference of Differential Expression, or CSIDE, is part of the spacexr R package for learning cell type-specific differential expression from spatial transcriptomics data |
 | <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/tissue/tissue/1.0.1+galaxy0" target="_top" title="tissue">tissue</a> | Predict spatial gene expression with calibrated uncertainty |
 | <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/tissue/tissue_downstream/1.0.1+galaxy0" target="_top" title="tissue_downstream">tissue_downstream</a> | Test differential expression, filter uncertain cells, or compute PCA |
-
-## Cell Annotation & Feature Selection
-
-Tools for marker gene identification and cell-type annotation:
-
-| Tool                                                                                                                                                                      | Description                                                                                        |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/celltypist/celltypist/1.7.1+galaxy0" target="_top" title="celltypist">celltypist</a> | CellTypist is an automated cell type annotation tool                                               |
-| <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/cosg/cosg/1.0.1+galaxy0" target="_top" title="cosg">cosg</a>                         | COSG is a cosine similarity-based method for more accurate and scalable marker gene identification |
 
 ## Plotting and Visualization
 
@@ -97,6 +110,8 @@ Tools for marker gene identification and cell-type annotation:
 | <a href="https://spatialomics.usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu/repos/goeckslab/vitessce_spatial/vitessce_spatial/3.5.1+galaxy3" target="_top" title="vitessce_spatial">vitessce_spatial</a>   | Vitessce Visual Integration Tool for the Exploration of Spatial Single-Cell Experiments           |
 
 ## MCMICRO core tools
+
+The MCMICRO components are grouped together as a multiplexed tissue imaging pipeline, from illumination correction and registration through cell segmentation and feature quantification.
 
 All of the Galaxy tools for MCMICRO have been developed by the [Goecks lab](https://www.ohsu.edu/people/jeremy-goecks-phd) at the [Oregon Health and Science University Computational Biology](https://github.com/ohsu-comp-bio).
 
