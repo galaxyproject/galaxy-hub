@@ -3,7 +3,7 @@ title: "Sustainable Research Computing with Galaxy – Workshop in Madrid"
 date: '2026-12-23'
 tease: "Our partners at Euro-BioImaging report on the ESG4Stars workshop on sustainable research computing in Madrid."
 hide_tease: false
-tags: [environmental, esg4stars, esg4stars-s1]
+tags: [environmental, esg4stars, esg4stars-s1, workshop]
 subsites: [global, all-eu, freiburg]
 contributions:
   authorship:
