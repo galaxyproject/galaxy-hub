@@ -87,7 +87,7 @@ The workshop provided an early opportunity to introduce the project, exchange kn
 
 ## Building connections across research infrastructures
 
-Sustainability is a shared challenge across European research infrastructures. ESG4Stars has started exchanging ideas with its sister project [ENSURE](https://www.ensure-ri.eu/), exploring complementary activities, particularly in the area of sustainability metrics.
+Our sister project [ENSURE](https://www.ensure-ri.eu/) also addresses sustainability in European research infrastructures. With their complementary approaches, both projects contribute to the shared goal of making research infrastructures more sustainable. 
 
 The consortium is also exploring the potential of existing initiatives such as [Wattnet](https://wattnet.eu/), which provides environmental indicators related to electricity generation and consumption. An exchange with Wattnet is planned to better understand how such information could support more environmentally informed computing decisions.
 
@@ -95,7 +95,7 @@ The consortium is also exploring the potential of existing initiatives such as [
 
 The first quarter also saw the launch of the ESG4Stars project website and logo. The website provides a central entry point for information about the project, its objectives, partners, events and developments.
 
-Partners can also [embed ESG4Stars news and events](https://galaxyproject.org/projects/esg4stars/embed/) on their own websites, helping to increase the visibility of project activities across different communities.
+Project partners can also [embed selected sections of the ESG4Stars website](https://galaxyproject.org/projects/esg4stars/embed/), including the latest news and upcoming events, directly into their own websites. The embedded content is automatically kept up to date, helping to increase the visibility of project activities across different communities.
 
 Visit our [ESG4Stars project website](https://gxy.io/esg4stars).
 
