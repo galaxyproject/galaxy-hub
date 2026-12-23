@@ -1,5 +1,5 @@
 ---
-title: "ESG4Stars Update - From Project Launch to First Steps"
+title: "ESG4Stars - From Project Launch to First Steps"
 date: '2027-01-11'
 tease: "A look back at the first three months of ESG4Stars, highlighting project collaboration, technical progress and community engagement."
 hide_tease: false
@@ -36,32 +36,28 @@ Shared documentation, dedicated communication channels, a GitHub repository and 
 Building on the achievements of EuroScienceGateway, ESG4Stars addresses sustainability across the scientific computing lifecycle through five key objectives:
 
 - **Track smarter** – Make energy and resource consumption visible and measurable.
-
 - **Transfer less** – Reduce unnecessary data movement.
-
 - **Store less** – Improve the efficiency of data storage.
-
 - **Compute less** – Avoid redundant computations and improve resource allocation.
-
 - **Drive change** – Raise awareness and support the adoption of sustainable practices across research infrastructures.
 
 Together, these objectives aim to make sustainability an integral part of scientific workflows.
 
 ## Progress across our three streams
 
-### Stream 1 – Community: Engaging researchers and identifying opportunities for optimisation
+### Stream 1 – Community: Engaging researchers and identifying opportunities for optimization
 
 Understanding the needs and practices of scientific communities is essential for developing effective sustainability solutions.
 
-A key activity in the first quarter has been the development of a *Hotspots Catalogue*, drawing on resource usage data from multiple Galaxy instances. The catalogue aims to identify resource-intensive tools and opportunities for optimisation. An initial combined dataset is available for further assessment.
+A key activity in the first quarter has been the development of a *Hotspots Catalogue*, drawing on resource usage data from multiple Galaxy instances. The catalogue aims to identify resource-intensive tools and opportunities for optimization. An initial combined dataset is available for further assessment.
 
-Community experts are being invited to contribute their knowledge, identify known inefficiencies and suggest possible alternatives. Throughout the project, ESG4Stars aims to optimise 100 tools from the catalogue.
+The next step is to involve community experts in reviewing the catalogue, identifying known inefficiencies and suggesting possible alternatives. Throughout the project, ESG4Stars aims to optimize 100 tools from the catalogue.
 
 ### Stream 2 – Data: Reducing unnecessary storage and data transfer
 
 Efficient data storage and transfer are important components of sustainable scientific computing.
 
-Temporary storage, also known as scratch storage, is already available on Galaxy Main and Galaxy Europe. The configuration for Galaxy Belgium is ready and undergoing testing. The consortium is also exploring shared recommendations for data retention and approaches to measuring storage savings.
+Building on existing temporary storage capabilities on Galaxy Main and Galaxy Europe, ESG4Stars is working towards making scratch storage more widely available across Galaxy instances. The configuration for Galaxy Belgium is ready and undergoing testing. The consortium is also exploring shared recommendations for data retention and approaches to measuring storage savings.
 
 Further activities focus on deferred data access, which allows datasets to be retrieved only when needed, and content-aware uploads, which can help avoid unnecessary data transfers. Initial discussions have also started on caching data at remote computing endpoints.
 
@@ -71,29 +67,27 @@ These developments aim to reduce unnecessary data movement and long-term storage
 
 Measuring computational resource usage is a key prerequisite for improving efficiency.
 
-Tool resource usage data have been collected from five Galaxy environments. These datasets are being aggregated and analysed to better understand resource consumption patterns and support the identification of optimisation opportunities.
+Tool resource usage data have been collected from five Galaxy instances (Galaxy Main, Europe, France, Belgium and Czech Republic). These datasets are being aggregated and analyzed to better understand resource consumption patterns and support the identification of optimization opportunities.
 
 The Galaxy Europe tool usage statistics dashboard has been updated, and a new compute cluster dashboard provides insights into power consumption.
 
-Beyond individual tool optimisation, the consortium is exploring broader approaches to sustainable computing, including powering down idle compute nodes and investigating how environmental indicators could inform the allocation of computational jobs.
+Beyond individual tool optimization, the consortium is exploring broader approaches to sustainable computing, including powering down idle compute nodes and investigating how environmental indicators could inform the allocation of computational jobs.
 
 ## Connecting with the research community
 
 In November, Euro-BioImaging ERIC and Universidad Carlos III de Madrid organised a [workshop on sustainable research computing with Galaxy](https://www.eurobioimaging.eu/news/sustainable-research-computing-with-galaxy-connecting-sustainability-workflows-and-practice-in-madrid/) in Madrid.
 
-The event brought together around 25 participants and combined a presentation of ESG4Stars with practical Galaxy training. Positive feedback from participants, including representatives from universities and local clinics, highlighted the relevance of sustainable computing across different research communities.
-
-The workshop provided an early opportunity to introduce the project, exchange knowledge and engage with potential users of sustainable research computing approaches.
+The event brought together around 25 participants and combined a presentation of ESG4Stars with practical Galaxy training. The workshop provided an early opportunity to introduce the project, exchange knowledge and engage with different research communities.
 
 ## Building connections across research infrastructures
 
-Our sister project [ENSURE](https://www.ensure-ri.eu/) also addresses sustainability in European research infrastructures. With their complementary approaches, both projects contribute to the shared goal of making research infrastructures more sustainable. 
+Our sister project [ENSURE](https://www.ensure-ri.eu/) also addresses sustainability in European research infrastructures. Both projects pursue complementary approaches to reducing their environmental impact.
 
 The consortium is also exploring the potential of existing initiatives such as [Wattnet](https://wattnet.eu/), which provides environmental indicators related to electricity generation and consumption. An exchange with Wattnet is planned to better understand how such information could support more environmentally informed computing decisions.
 
 ## Building our project identity
 
-The first quarter also saw the launch of the ESG4Stars project website and logo. The website provides a central entry point for information about the project, its objectives, partners, events and developments.
+The first quarter also saw the development of the ESG4Stars project logo and the launch of the project website. The website provides a central entry point for information about the project, its objectives, partners, events and developments.
 
 Project partners can also [embed selected sections of the ESG4Stars website](https://galaxyproject.org/projects/esg4stars/embed/), including the latest news and upcoming events, directly into their own websites. The embedded content is automatically kept up to date, helping to increase the visibility of project activities across different communities.
 
@@ -101,7 +95,7 @@ Visit our [ESG4Stars project website](https://gxy.io/esg4stars).
 
 ## Looking ahead: January–March 2027
 
-During the next quarter, the consortium will focus on:
+Key priorities for the coming months include:
 
 - Further developing and reviewing the Hotspots Catalogue with input from community experts.
 
@@ -119,7 +113,7 @@ During the next quarter, the consortium will focus on:
 
 ## Stay connected
 
-This is the first in a series of quarterly ESG4Stars updates. Through these updates, we will share project highlights, technical progress, community activities, upcoming events and emerging results.
+Throughout the project, we will share updates on our progress, technical developments, community activities, upcoming events and emerging results on the ESG4Stars website.
 
 Thank you to all our partners and contributors for their commitment and collaboration during the first months of ESG4Stars.
 
