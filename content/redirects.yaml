@@ -311,5 +311,13 @@ redirects:
   /bare/eu/usegalaxy/index-plants/: /bare/eu/usegalaxy/plants/
   /bare/eu/usegalaxy/index-streetscience/: /bare/eu/usegalaxy/streetscience/
   /news/2021-11-ghelp-stats/: /news/2021-11-25-ghelp-stats/
-  # Orbit lived under /tools/ from June 2026 until the /agents/ section was added
+  # Legacy /tools/ agent URLs before consolidation under /agents/
   /tools/orbit/: /agents/orbit/
+  /tools/ai-agents/: /agents/
+  /tools/ai-agents/api-key/: /agents/
+  /tools/ai-agents/claude-code/: /agents/#guide-claude-code
+  /tools/ai-agents/codex/: /agents/#guide-codex
+  /tools/ai-agents/antigravity/: /agents/#guide-antigravity
+  /tools/ai-agents/pi/: /agents/#guide-pi
+  /tools/ai-agents/claude-desktop/: /agents/#guide-claude-desktop
+  /tools/agentic-stack/: /agents/stack/

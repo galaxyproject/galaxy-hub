@@ -117,8 +117,8 @@ describe('navbar utilities', () => {
       ['Publications', '/freiburg/publications/'],
       ['Services', '/freiburg/services/'],
     ]);
-    // A region navbar has no global top links: the global group falls back to the global News and Events
-    expect(groups.global.topLinks.map((link) => link.href)).toEqual(['/news/', '/events/']);
+    // A region navbar has no global top links: the global group falls back to the global News, Events and Agents
+    expect(groups.global.topLinks.map((link) => link.href)).toEqual(['/news/', '/events/', '/agents/']);
     expect(groups.global.sections).toEqual([
       { title: 'About', items: [{ label: 'Jobs', href: '/careers/', external: false, scope: 'global' }] },
     ]);
