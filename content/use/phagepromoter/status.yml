@@ -1,32 +1,70 @@
 schema_version: 1
 platform_url: https://galaxy.bio.di.uminho.pt/
-last_checked: "2026-12-16T01:18:43Z"
-last_success: "2025-11-25T19:56:42Z"
-consecutive_failures: 1
+last_checked: "2026-12-26T01:17:36Z"
+last_success: "2026-12-26T01:17:36Z"
+consecutive_failures: 0
 last_request:
-    ok: false
-    http_status: 503
-    response_time_ms: 1682
-    error: HTTP 503
+    ok: true
+    http_status: 200
+    response_time_ms: 1282
+    error: null
 observed:
     status: up
-    since: "2025-11-25T19:56:42Z"
+    since: "2026-12-19T01:18:49Z"
 public:
-    status: checking
-    since: "2026-12-16T01:18:43Z"
-current_release: null
+    status: up
+    since: "2026-12-25T01:17:43Z"
+current_release: false
 counts:
-    tools: null
-    genomes: null
+    tools: 123
+    genomes: 900
 steps:
     version:
-        last_success: "2025-11-25T19:56:42Z"
-        last_checked: "2026-12-16T01:18:43Z"
+        last_success: "2026-12-26T01:17:36Z"
+        last_checked: "2026-12-26T01:17:36Z"
+    tools:
+        last_checked: "2026-12-26T01:17:36Z"
+        last_success: "2026-12-26T01:17:36Z"
+        count: 123
+    references:
+        last_checked: "2026-12-26T01:17:36Z"
+        last_success: "2026-12-26T01:17:36Z"
+        count: 900
 transitions:
+    - time: "2026-12-25T01:17:43Z"
+      from: checking
+      to: up
+    - time: "2026-12-23T01:18:16Z"
+      from: up
+      to: checking
+    - time: "2026-12-21T01:23:21Z"
+      from: checking
+      to: up
+    - time: "2026-12-20T01:18:01Z"
+      from: up
+      to: checking
+    - time: "2026-12-19T01:18:49Z"
+      from: checking
+      to: up
     - time: "2026-12-16T01:18:43Z"
       from: up
       to: checking
 failures:
+    - time: "2026-12-24T01:18:25Z"
+      step: version
+      error: Timeout after 30s
+    - time: "2026-12-23T01:18:16Z"
+      step: version
+      error: Timeout after 30s
+    - time: "2026-12-20T01:18:01Z"
+      step: version
+      error: Timeout after 30s
+    - time: "2026-12-18T01:20:42Z"
+      step: version
+      error: Timeout after 30s
+    - time: "2026-12-17T01:17:32Z"
+      step: version
+      error: Timeout after 30s
     - time: "2026-12-16T01:18:43Z"
       step: version
       error: HTTP 503

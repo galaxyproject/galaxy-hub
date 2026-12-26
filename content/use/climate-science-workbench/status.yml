@@ -1,12 +1,12 @@
 schema_version: 1
 platform_url: https://climate.usegalaxy.eu/
-last_checked: "2026-12-16T01:18:43Z"
-last_success: "2026-12-16T01:18:43Z"
+last_checked: "2026-12-26T01:17:36Z"
+last_success: "2026-12-26T01:17:36Z"
 consecutive_failures: 0
 last_request:
     ok: true
     http_status: 200
-    response_time_ms: 1233
+    response_time_ms: 859
     error: null
 observed:
     status: up
@@ -16,19 +16,19 @@ public:
     since: "2025-11-25T19:39:45Z"
 current_release: true
 counts:
-    tools: 784
-    genomes: 1339
+    tools: 793
+    genomes: 1340
 steps:
     version:
-        last_success: "2026-12-16T01:18:43Z"
-        last_checked: "2026-12-16T01:18:43Z"
+        last_success: "2026-12-26T01:17:36Z"
+        last_checked: "2026-12-26T01:17:36Z"
     tools:
-        last_checked: "2026-12-16T01:18:43Z"
-        last_success: "2026-12-16T01:18:43Z"
-        count: 784
+        last_checked: "2026-12-26T01:17:36Z"
+        last_success: "2026-12-26T01:17:36Z"
+        count: 793
     references:
-        last_checked: "2026-12-16T01:18:43Z"
-        last_success: "2026-12-16T01:18:43Z"
-        count: 1339
+        last_checked: "2026-12-26T01:17:36Z"
+        last_success: "2026-12-26T01:17:36Z"
+        count: 1340
 transitions: []
 failures: []

@@ -20,7 +20,7 @@ domains:
           timezone: Europe/Paris
           currency: EUR
       response:
-          time: "2026-12-16T01:18:43Z"
+          time: "2026-12-26T01:17:36Z"
           status_code: 200
-          response_time_ms: 687
+          response_time_ms: 534
           reason: OK

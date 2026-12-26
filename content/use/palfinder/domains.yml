@@ -21,7 +21,7 @@ domains:
           timezone: Europe/London
           currency: GBP
       response:
-          time: "2026-12-16T01:18:43Z"
+          time: "2026-12-26T01:17:36Z"
           status_code: 200
-          response_time_ms: 869
+          response_time_ms: 581
           reason: OK

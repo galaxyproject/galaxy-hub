@@ -1,6 +1,6 @@
 domains:
     - platform_url: https://terra.bio/
-      ip: 141.193.213.11
+      ip: 141.193.213.10
       version: IPv4
       asn: AS209242 Cloudflare London, LLC
       org: WPEngine, Inc.
@@ -18,7 +18,7 @@ domains:
           timezone: America/Chicago
           currency: USD
       response:
-          time: "2026-12-16T01:18:43Z"
+          time: "2026-12-26T01:17:36Z"
           status_code: 200
-          response_time_ms: 250
+          response_time_ms: 295
           reason: OK

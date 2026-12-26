@@ -1,34 +1,46 @@
 schema_version: 1
 platform_url: https://usegalaxy.ca/
-last_checked: "2026-12-16T01:18:43Z"
-last_success: "2026-12-16T01:18:43Z"
-consecutive_failures: 0
+last_checked: "2026-12-26T01:17:36Z"
+last_success: "2026-12-23T01:18:16Z"
+consecutive_failures: 3
 last_request:
-    ok: true
-    http_status: 200
-    response_time_ms: 248
-    error: null
+    ok: false
+    http_status: 404
+    response_time_ms: 119
+    error: HTTP 404
 observed:
-    status: up
-    since: "2026-12-16T01:18:43Z"
+    status: down
+    since: "2026-12-26T01:17:36Z"
 public:
-    status: up
-    since: "2026-12-16T01:18:43Z"
+    status: checking
+    since: "2026-12-24T01:18:25Z"
 current_release: true
 counts:
     tools: 4160
     genomes: 1217
 steps:
     version:
-        last_checked: "2026-12-16T01:18:43Z"
-        last_success: "2026-12-16T01:18:43Z"
+        last_checked: "2026-12-26T01:17:36Z"
+        last_success: "2026-12-23T01:18:16Z"
     tools:
-        last_checked: "2026-12-16T01:18:43Z"
-        last_success: "2026-12-16T01:18:43Z"
+        last_checked: "2026-12-23T01:18:16Z"
+        last_success: "2026-12-23T01:18:16Z"
         count: 4160
     references:
-        last_checked: "2026-12-16T01:18:43Z"
-        last_success: "2026-12-16T01:18:43Z"
+        last_checked: "2026-12-23T01:18:16Z"
+        last_success: "2026-12-23T01:18:16Z"
         count: 1217
-transitions: []
-failures: []
+transitions:
+    - time: "2026-12-24T01:18:25Z"
+      from: up
+      to: checking
+failures:
+    - time: "2026-12-26T01:17:36Z"
+      step: version
+      error: HTTP 404
+    - time: "2026-12-25T01:17:43Z"
+      step: version
+      error: HTTP 404
+    - time: "2026-12-24T01:18:25Z"
+      step: version
+      error: HTTP 404

@@ -18,7 +18,7 @@ domains:
           timezone: America/New_York
           currency: USD
       response:
-          time: "2026-12-16T01:18:43Z"
+          time: "2026-12-26T01:17:36Z"
           status_code: 404
-          response_time_ms: 223
+          response_time_ms: 73
           reason: Not Found

@@ -1,28 +1,61 @@
 schema_version: 1
 platform_url: http://smile.hku.hk/SARGs
-last_checked: "2026-12-16T01:18:43Z"
+last_checked: "2026-12-26T01:17:36Z"
 last_success: null
-consecutive_failures: 1
+consecutive_failures: 11
 last_request:
     ok: false
     http_status: 502
-    response_time_ms: 1056
+    response_time_ms: 1369
     error: HTTP 502
 observed:
-    status: unknown
-    since: "2026-12-16T01:18:43Z"
+    status: down
+    since: "2026-12-18T01:20:42Z"
 public:
-    status: unknown
-    since: "2026-12-16T01:18:43Z"
-current_release: null
+    status: down
+    since: "2026-12-26T01:17:36Z"
+current_release: false
 counts:
     tools: null
     genomes: null
 steps:
     version:
-        last_checked: "2026-12-16T01:18:43Z"
-transitions: []
+        last_checked: "2026-12-26T01:17:36Z"
+transitions:
+    - time: "2026-12-26T01:17:36Z"
+      from: unknown
+      to: down
 failures:
+    - time: "2026-12-26T01:17:36Z"
+      step: version
+      error: HTTP 502
+    - time: "2026-12-25T01:17:43Z"
+      step: version
+      error: HTTP 502
+    - time: "2026-12-24T01:18:25Z"
+      step: version
+      error: HTTP 502
+    - time: "2026-12-23T01:18:16Z"
+      step: version
+      error: HTTP 502
+    - time: "2026-12-22T01:19:22Z"
+      step: version
+      error: HTTP 502
+    - time: "2026-12-21T01:23:21Z"
+      step: version
+      error: HTTP 502
+    - time: "2026-12-20T01:18:01Z"
+      step: version
+      error: HTTP 403
+    - time: "2026-12-19T01:18:49Z"
+      step: version
+      error: HTTP 502
+    - time: "2026-12-18T01:20:42Z"
+      step: version
+      error: HTTP 502
+    - time: "2026-12-17T01:17:32Z"
+      step: version
+      error: HTTP 502
     - time: "2026-12-16T01:18:43Z"
       step: version
       error: HTTP 502
