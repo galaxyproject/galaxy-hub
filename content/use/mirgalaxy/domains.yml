@@ -18,7 +18,7 @@ domains:
           timezone: America/New_York
           currency: USD
       response:
-          time: "2025-11-25T19:45:33Z"
+          time: "2026-12-26T01:17:36Z"
           status_code: 200
-          response_time_ms: 0
+          response_time_ms: 500
           reason: OK

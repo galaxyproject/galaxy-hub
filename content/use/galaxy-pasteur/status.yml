@@ -1,34 +1,61 @@
 schema_version: 1
 platform_url: https://galaxy.pasteur.fr/
-last_checked: "2026-12-16T01:18:43Z"
-last_success: "2026-12-16T01:18:43Z"
-consecutive_failures: 0
+last_checked: "2026-12-26T01:17:36Z"
+last_success: "2026-12-18T01:20:42Z"
+consecutive_failures: 8
 last_request:
-    ok: true
+    ok: false
     http_status: 200
-    response_time_ms: 695
-    error: null
+    response_time_ms: 1089
+    error: Response was not JSON
 observed:
-    status: up
-    since: "2025-11-25T19:40:56Z"
+    status: down
+    since: "2026-12-21T01:23:21Z"
 public:
-    status: up
-    since: "2025-11-25T19:40:56Z"
+    status: checking
+    since: "2026-12-19T01:18:49Z"
 current_release: true
 counts:
-    tools: 678
+    tools: 677
     genomes: 901
 steps:
     version:
-        last_success: "2026-12-16T01:18:43Z"
-        last_checked: "2026-12-16T01:18:43Z"
+        last_success: "2026-12-18T01:20:42Z"
+        last_checked: "2026-12-26T01:17:36Z"
     tools:
-        last_checked: "2026-12-16T01:18:43Z"
-        last_success: "2026-12-16T01:18:43Z"
-        count: 678
+        last_checked: "2026-12-18T01:20:42Z"
+        last_success: "2026-12-18T01:20:42Z"
+        count: 677
     references:
-        last_checked: "2026-12-16T01:18:43Z"
-        last_success: "2026-12-16T01:18:43Z"
+        last_checked: "2026-12-18T01:20:42Z"
+        last_success: "2026-12-18T01:20:42Z"
         count: 901
-transitions: []
-failures: []
+transitions:
+    - time: "2026-12-19T01:18:49Z"
+      from: up
+      to: checking
+failures:
+    - time: "2026-12-26T01:17:36Z"
+      step: version
+      error: Response was not JSON
+    - time: "2026-12-25T01:17:43Z"
+      step: version
+      error: Response was not JSON
+    - time: "2026-12-24T01:18:25Z"
+      step: version
+      error: Response was not JSON
+    - time: "2026-12-23T01:18:16Z"
+      step: version
+      error: Response was not JSON
+    - time: "2026-12-22T01:19:22Z"
+      step: version
+      error: Response was not JSON
+    - time: "2026-12-21T01:23:21Z"
+      step: version
+      error: Response was not JSON
+    - time: "2026-12-20T01:18:01Z"
+      step: version
+      error: Response was not JSON
+    - time: "2026-12-19T01:18:49Z"
+      step: version
+      error: Response was not JSON

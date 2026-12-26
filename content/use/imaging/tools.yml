@@ -4,12 +4,12 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fncbi_acc_download%2Fncbi_acc_download%2F0.2.9%2Bgalaxy0
       description: Download sequences from GenBank/RefSeq by accession through the NCBI ENTREZ API
     - name: NCBI Datasets Gene
-      version: 18.42.0+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fncbi_datasets%2Fdatasets_download_gene%2F18.42.0%2Bgalaxy0
+      version: 18.44.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fncbi_datasets%2Fdatasets_download_gene%2F18.44.1%2Bgalaxy0
       description: download gene sequences and metadata
     - name: NCBI Datasets Genomes
-      version: 18.42.0+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fncbi_datasets%2Fdatasets_download_genome%2F18.42.0%2Bgalaxy0
+      version: 18.44.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fncbi_datasets%2Fdatasets_download_genome%2F18.44.1%2Bgalaxy0
       description: download genome sequence, annotation and metadata
     - name: Faster Download and Extract Reads in FASTQ
       version: 3.1.1+galaxy2
@@ -24,8 +24,8 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fsra_tools%2Fsam_dump%2F3.1.1%2Bgalaxy2
       description: format from NCBI SRA
     - name: Create Zipped File Link
-      version: 1.0.0+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fecology%2Fzip_bridge_tool%2Fzip_bridge_tool%2F1.0.0%2Bgalaxy1
+      version: 2.0.0+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fecology%2Fzip_bridge_tool%2Fzip_bridge_tool%2F2.0.0%2Bgalaxy1
       description: Generates a dynamic link to a renamed and zipped file
     - name: IMPC
       version: 0.10.0+galaxy0
@@ -467,6 +467,10 @@ tools:
       version: 0.1.0
       link: /tool_runner?tool_id=param_value_from_file
       description: from dataset
+    - name: yq
+      version: 4.55.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fyq%2Fyq%2F4.55.1%2Bgalaxy0
+      description: Process YAML, JSON, XML, CSV, TSV, TOML and properties files
     - name: Remove columns
       version: 1.0+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcolumn_remove_by_header%2Fcolumn_remove_by_header%2F1.0%2Bgalaxy1
@@ -775,10 +779,6 @@ tools:
       version: 1.0.0+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fnlp_geocode_entities%2Fnlp_geocode_entities%2F1.0.0%2Bgalaxy0
       description: ""
-    - name: yq
-      version: 4.54.3+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fyq%2Fyq%2F4.54.3%2Bgalaxy0
-      description: Process YAML, JSON, XML, CSV, TSV, TOML and properties files
     - name: fixed2tab
       version: 0.1.0+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Ffixed2tab%2Ffixed2tab%2F0.1.0%2Bgalaxy0
@@ -892,16 +892,16 @@ tools:
       link: /tool_runner?tool_id=Grouping1
       description: data by a column and perform aggregate operation on other columns.
     - name: SPM to NeXus converter
-      version: 0.5.2+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fpynxtools_spm_converter%2Fpynxtools_spm_converter%2F0.5.2%2Bgalaxy0
+      version: 0.5.4+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fpynxtools_spm_converter%2Fpynxtools_spm_converter%2F0.5.4%2Bgalaxy0
       description: with pynxtools-spm
     - name: ELN files
-      version: 0.5.2+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fpynxtools_spm_eln_files%2Fpynxtools_spm_eln_files%2F0.5.2%2Bgalaxy0
+      version: 0.5.4+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fpynxtools_spm_eln_files%2Fpynxtools_spm_eln_files%2F0.5.4%2Bgalaxy0
       description: "of pynxtools-spm: ELN rules and instructions"
     - name: SPM raw file header
-      version: 0.5.2+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fspm_raw_header%2Fspm_raw_header%2F0.5.2%2Bgalaxy0
+      version: 0.5.4+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fspm_raw_header%2Fspm_raw_header%2F0.5.4%2Bgalaxy0
       description: as JSON, with gwyddionpy
     - name: Table to GeoJSON
       version: 1.2.1+galaxy0
@@ -1247,10 +1247,102 @@ tools:
       version: 1.0.6
       link: /tool_runner?tool_id=liftOver1
       description: between assemblies and genomes
+    - name: Proteinortho summary
+      version: 6.3.9+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fproteinortho_summary%2Fproteinortho_summary%2F6.3.9%2Bgalaxy0
+      description: summaries the orthology-pairs/RBH files
+    - name: Proteinortho grab proteins
+      version: 6.3.9+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fproteinortho_grab_proteins%2Fproteinortho_grab_proteins%2F6.3.9%2Bgalaxy0
+      description: finds genes/proteins in a given fasta file
+    - name: Proteinortho clustering
+      version: 6.3.9+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fproteinortho_clustering%2Fproteinortho_clustering%2F6.3.9%2Bgalaxy0
+      description: Spectral partitioning algorithm
+    - name: Proteinortho
+      version: 6.3.9+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fproteinortho%2Fproteinortho%2F6.3.9%2Bgalaxy0
+      description: detects orthologous proteins/genes within different species
+    - name: MS2Rescore
+      version: 4.0.2+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fms2rescore%2Fms2rescore%2F4.0.2%2Bgalaxy1
+      description: rescore peptide-spectrum matches using predicted features
+    - name: IsobaricWorkflow
+      version: 3.6+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fopenms_isobaricworkflow%2FIsobaricWorkflow%2F3.6%2Bgalaxy1
+      description: Calculates isobaric quantitative values for peptides
+    - name: PyProphet merge
+      version: 2.1.4.1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fpyprophet_merge%2Fpyprophet_merge%2F2.1.4.1
+      description: Merge multiple osw files
+    - name: PyProphet peptide
+      version: 2.1.4.1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fpyprophet_peptide%2Fpyprophet_peptide%2F2.1.4.1
+      description: Peptide error-rate estimation
+    - name: PyProphet protein
+      version: 2.1.4.1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fpyprophet_protein%2Fpyprophet_protein%2F2.1.4.1
+      description: Protein error-rate estimation
+    - name: PyProphet score
+      version: 2.1.4.3
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fpyprophet_score%2Fpyprophet_score%2F2.1.4.3
+      description: Error-rate estimation for MS1, MS2 and transition-level data
+    - name: PyProphet subsample
+      version: 2.1.4.1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fpyprophet_subsample%2Fpyprophet_subsample%2F2.1.4.1
+      description: Subsample OpenSWATH file
+    - name: PyProphet export
+      version: 2.1.4.2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fpyprophet_export%2Fpyprophet_export%2F2.1.4.2
+      description: Export tabular files, optional swath2stats export
+    - name: DIAlignR
+      version: 1.2.0+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fdialignr%2Fdialignr%2F1.2.0%2Bgalaxy2
+      description: for retention time alignment of targeted mass spectrometric data
+    - name: mhcquant CometAdapter
+      version: 3.5.0+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fmhcquant_cometadapter%2Fmhcquant_cometadapter%2F3.5.0%2Bgalaxy1
+      description: Annotates MS/MS spectra using Comet (OpenMS 3.5.0 pin for nf-core/mhcquant)
     - name: quantms-rescoring msrescore2feature
-      version: 0.0.25+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fquantmsrescoring_msrescore2feature%2Fquantmsrescoring_msrescore2feature%2F0.0.25%2Bgalaxy0
+      version: 0.0.25+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fquantmsrescoring_msrescore2feature%2Fquantmsrescoring_msrescore2feature%2F0.0.25%2Bgalaxy1
       description: annotate PSMs with predicted and observed rescoring features
+    - name: summarize_results
+      version: 3.4.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fsummarize_results%2Fsummarize_results%2F3.4.1%2Bgalaxy0
+      description: Summarize OpenMS TextExporter peptide TSV for MultiQC custom content
+    - name: chromatogram_extractor
+      version: 3.4.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fchromatogram_extractor%2Fchromatogram_extractor%2F3.4.1%2Bgalaxy0
+      description: Extract MS1 total ion current chromatogram from an mzML file
+    - name: MS2Rescore idXML
+      version: 3.1.5+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fms2rescore_idxml%2Fms2rescore_idxml%2F3.1.5%2Bgalaxy1
+      description: add MS2Rescore rescoring features to idXML peptide-spectrum matches (idXML in, idXML out)
+    - name: mhcquant MultiQC
+      version: 1.35+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fmhcquant_multiqc%2Fmhcquant_multiqc%2F1.35%2Bgalaxy0
+      description: Build the nf-core/mhcquant MultiQC report from summarizer, chromatogram and Percolator outputs
+    - name: mhcquant feature names to extra
+      version: 0.1.0+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fmhcquant_feature_names_to_extra%2Fmhcquant_feature_names_to_extra%2F0.1.0%2Bgalaxy0
+      description: Convert MS2Rescore feature_names.tsv into PSMFeatureExtractor -extra feature names
+    - name: mhcquant Comet xcorr alias
+      version: 0.1.0+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fmhcquant_comet_xcorr_alias%2Fmhcquant_comet_xcorr_alias%2F0.1.0%2Bgalaxy0
+      description: Restore COMET:xcorr alias from MS:1002252 in OpenMS idXML
+    - name: IDMassAccuracy
+      version: 3.4.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fopenms_idmassaccuracy%2FIDMassAccuracy%2F3.4.1%2Bgalaxy0
+      description: Calculates a distribution of the mass error from given mass spectra and IDs
+    - name: PSMFeatureExtractor
+      version: 3.6+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fopenms_psmfeatureextractor%2FPSMFeatureExtractor%2F3.6%2Bgalaxy2
+      description: Computes extra features for each input PSM
+    - name: IDFilter
+      version: 3.6+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fopenms_idfilter%2FIDFilter%2F3.6%2Bgalaxy1
+      description: Filters results from protein or peptide identification engines based on different criteria
     - name: quantms-rescoring psm_feature_clean
       version: 0.0.25+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fquantmsrescoring_psm_feature_clean%2Fquantmsrescoring_psm_feature_clean%2F0.0.25%2Bgalaxy0
@@ -1275,18 +1367,6 @@ tools:
       version: 0.1.59+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Feasypqp_library%2Feasypqp_library%2F0.1.59%2Bgalaxy0
       description: Build an OpenSWATH spectral library from EasyPQP pickles
-    - name: Proteinortho summary
-      version: 6.3.8+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fproteinortho_summary%2Fproteinortho_summary%2F6.3.8%2Bgalaxy0
-      description: summaries the orthology-pairs/RBH files
-    - name: Proteinortho clustering
-      version: 6.3.8+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fproteinortho_clustering%2Fproteinortho_clustering%2F6.3.8%2Bgalaxy0
-      description: Spectral partitioning algorithm
-    - name: Proteinortho
-      version: 6.3.8+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fproteinortho%2Fproteinortho%2F6.3.8%2Bgalaxy0
-      description: detects orthologous proteins/genes within different species
     - name: epicore
       version: 0.1.7+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fepicore%2Fepicore%2F0.1.7%2Bgalaxy0
@@ -1311,14 +1391,6 @@ tools:
       version: 3.6+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fopenms_fileconverter%2FFileConverter%2F3.6%2Bgalaxy1
       description: Converts between different MS file formats
-    - name: PSMFeatureExtractor
-      version: 3.6+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fopenms_psmfeatureextractor%2FPSMFeatureExtractor%2F3.6%2Bgalaxy1
-      description: Computes extra features for each input PSM
-    - name: DIAlignR
-      version: 1.2.0+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fdialignr%2Fdialignr%2F1.2.0%2Bgalaxy1
-      description: for retention time alignment of targeted mass spectrometric data
     - name: Colabfold MSA
       version: 1.5.5+galaxy2
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcolabfold_msa%2Fcolabfold_msa%2F1.5.5%2Bgalaxy2
@@ -1327,10 +1399,6 @@ tools:
       version: 4.9.0+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fthyra%2Fthyra%2F4.9.0%2Bgalaxy0
       description: converts imaging mass spectrometry data to the open SpatialData format
-    - name: MS2Rescore
-      version: 4.0.2+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fms2rescore%2Fms2rescore%2F4.0.2%2Bgalaxy0
-      description: rescore peptide-spectrum matches using predicted features
     - name: sdrf-pipelines convert-msstats
       version: 0.1.7+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fsdrfpipelines_convert_msstats%2Fsdrfpipelines_convert_msstats%2F0.1.7%2Bgalaxy0
@@ -1419,10 +1487,6 @@ tools:
       version: 3.6+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fopenms_ms1labeledworkflow%2FMS1LabeledWorkflow%2F3.6%2Bgalaxy0
       description: Quantification workflow for MS1-labeled (SILAC, Dimethyl, ...) LC-MS/MS experiments
-    - name: IsobaricWorkflow
-      version: 3.6+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fopenms_isobaricworkflow%2FIsobaricWorkflow%2F3.6%2Bgalaxy0
-      description: Calculates isobaric quantitative values for peptides
     - name: IonMobilityBinning
       version: 3.6+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fopenms_ionmobilitybinning%2FIonMobilityBinning%2F3.6%2Bgalaxy0
@@ -1887,10 +1951,6 @@ tools:
       version: 2.0.2+galaxy3
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fpepquery2%2Fpepquery2%2F2.0.2%2Bgalaxy3
       description: Peptide-centric search engine for novel peptide identification and validation.
-    - name: Proteinortho grab proteins
-      version: 6.3.8+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fproteinortho_grab_proteins%2Fproteinortho_grab_proteins%2F6.3.8%2Bgalaxy0
-      description: finds genes/proteins in a given fasta file
     - name: 3D-Beacons API
       version: 1.0.0+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2F3dbeacons_api%2F3dbeacons_api%2F1.0.0%2Bgalaxy1
@@ -2063,10 +2123,6 @@ tools:
       version: 3.1+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fopenms_xtandemadapter%2FXTandemAdapter%2F3.1%2Bgalaxy0
       description: Annotates MS/MS spectra using X! Tandem
-    - name: IDMassAccuracy
-      version: 3.1+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fopenms_idmassaccuracy%2FIDMassAccuracy%2F3.1%2Bgalaxy0
-      description: Calculates a distribution of the mass error from given mass spectra and IDs
     - name: ERPairFinder
       version: 3.1+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fopenms_erpairfinder%2FERPairFinder%2F3.1%2Bgalaxy0
@@ -2155,10 +2211,6 @@ tools:
       version: 3.1+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fopenms_spectrafilterparentpeakmower%2FSpectraFilterParentPeakMower%2F3.1%2Bgalaxy0
       description: Applies thresholdfilter to peak spectra
-    - name: IDFilter
-      version: 3.6+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fopenms_idfilter%2FIDFilter%2F3.6%2Bgalaxy0
-      description: Filters results from protein or peptide identification engines based on different criteria
     - name: NucleicAcidSearchEngine
       version: 3.6+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fopenms_nucleicacidsearchengine%2FNucleicAcidSearchEngine%2F3.6%2Bgalaxy0
@@ -2327,10 +2379,6 @@ tools:
       version: 3.0.21142.0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fidpassemble%2Fidpassemble%2F3.0.21142.0
       description: Merge IDPicker databases from single files into a merged database, and filters the result at PSM/spectrum/peptide/protein/gene levels.
-    - name: PyProphet export
-      version: 2.1.4.1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fpyprophet_export%2Fpyprophet_export%2F2.1.4.1
-      description: Export tabular files, optional swath2stats export
     - name: moFF
       version: 2.0.3.0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fproteomics_moff%2Fproteomics_moff%2F2.0.3.0
@@ -2343,10 +2391,6 @@ tools:
       version: 1.22.0.0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fmaldi_quant_peak_detection%2Fmaldi_quant_peak_detection%2F1.22.0.0
       description: Peak detection, binning and filtering for mass-spectrometry imaging data
-    - name: PyProphet score
-      version: 2.1.4.2
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fpyprophet_score%2Fpyprophet_score%2F2.1.4.2
-      description: Error-rate estimation for MS1, MS2 and transition-level data
     - name: Kronik
       version: 2.20+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fhardklor%2Fkronik%2F2.20%2Bgalaxy1
@@ -2359,22 +2403,6 @@ tools:
       version: 0.3.5.0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fdiapysef%2Fdiapysef%2F0.3.5.0
       description: generates spectral library for DIA analysis
-    - name: PyProphet merge
-      version: 2.1.4.0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fpyprophet_merge%2Fpyprophet_merge%2F2.1.4.0
-      description: Merge multiple osw files
-    - name: PyProphet peptide
-      version: 2.1.4.0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fpyprophet_peptide%2Fpyprophet_peptide%2F2.1.4.0
-      description: Peptide error-rate estimation
-    - name: PyProphet protein
-      version: 2.1.4.0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fpyprophet_protein%2Fpyprophet_protein%2F2.1.4.0
-      description: Protein error-rate estimation
-    - name: PyProphet subsample
-      version: 2.1.4.0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fpyprophet_subsample%2Fpyprophet_subsample%2F2.1.4.0
-      description: Subsample OpenSWATH file
     - name: FlashLFQ
       version: 1.0.3.0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgalaxyp%2Fflashlfq%2Fflashlfq%2F1.0.3.0
@@ -3155,6 +3183,14 @@ tools:
       version: 2.7.1+galaxy1.0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fcleanlab%2Fcleanlab_issue_handler%2F2.7.1%2Bgalaxy1.0
       description: Detect and optionally clean data issues using Cleanlab
+    - name: Filter label map by rules
+      version: 0.7.3+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fimgteam%2F2d_filter_segmentation_by_features%2Fip_2d_filter_segmentation_by_features%2F0.7.3%2Bgalaxy2
+      description: with giatools
+    - name: Perform histogram equalization
+      version: 0.25.2+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fimgteam%2F2d_histogram_equalization%2Fip_histogram_equalization%2F0.25.2%2Bgalaxy2
+      description: with scikit-image
     - name: Normalize H&E stain
       version: 1.4.1+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fimgteam%2Ftorchstain_normalize%2Ftorchstain_normalize%2F1.4.1%2Bgalaxy0
@@ -3503,10 +3539,6 @@ tools:
       version: 0.3-2
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fimgteam%2Fdetection_viz%2Fip_detection_viz%2F0.3-2
       description: ""
-    - name: Perform histogram equalization
-      version: 0.25.2+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fimgteam%2F2d_histogram_equalization%2Fip_histogram_equalization%2F0.25.2%2Bgalaxy1
-      description: with scikit-image
     - name: Convert image format
       version: 8.0.0+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fimgteam%2Fbfconvert%2Fip_convertimage%2F8.0.0%2Bgalaxy0
@@ -3538,10 +3570,6 @@ tools:
     - name: Convert binary image to label map
       version: 0.7.3+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fimgteam%2Fbinary2labelimage%2Fip_binary_to_labelimage%2F0.7.3%2Bgalaxy0
-      description: with giatools
-    - name: Filter label map by rules
-      version: 0.7.3+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fimgteam%2F2d_filter_segmentation_by_features%2Fip_2d_filter_segmentation_by_features%2F0.7.3%2Bgalaxy1
       description: with giatools
     - name: Apply anisotropic diffusion
       version: 0.4.0+galaxy1

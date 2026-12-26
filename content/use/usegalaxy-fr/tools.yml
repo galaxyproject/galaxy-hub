@@ -143,14 +143,14 @@ tools:
       version: 0.2.0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fpick_value%2Fpick_value%2F0.2.0
       description: ""
+    - name: Column join
+      version: 0.0.3+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcollection_column_join%2Fcollection_column_join%2F0.0.3%2Bgalaxy1
+      description: on multiple datasets
     - name: Collapse Collection
       version: 5.1.0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnml%2Fcollapse_collections%2Fcollapse_dataset%2F5.1.0
       description: into single dataset in order of the collection
-    - name: Column join
-      version: 0.0.3
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcollection_column_join%2Fcollection_column_join%2F0.0.3
-      description: on multiple datasets
     - name: Unzip collection
       version: 1.0.0
       link: /tool_runner?tool_id=__UNZIP_COLLECTION__
@@ -215,6 +215,10 @@ tools:
       version: 0.1.0
       link: /tool_runner?tool_id=param_value_from_file
       description: from dataset
+    - name: Remove columns
+      version: 1.0+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcolumn_remove_by_header%2Fcolumn_remove_by_header%2F1.0%2Bgalaxy1
+      description: by heading
     - name: xmlstarlet
       version: 1.6.1+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fecology%2Fxmlstarlet%2Fxmlstarlet%2F1.6.1%2Bgalaxy1
@@ -232,84 +236,84 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fjoin%2Fgops_join_1%2F1.0.0
       description: the intervals of two datasets side-by-side
     - name: Create text file
-      version: 9.11+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_text_file_with_recurring_lines%2F9.11%2Bgalaxy0
+      version: 9.12+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_text_file_with_recurring_lines%2F9.12%2Bgalaxy0
       description: with recurring lines
     - name: Select last
-      version: 9.11+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_tail_tool%2F9.11%2Bgalaxy0
+      version: 9.12+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_tail_tool%2F9.12%2Bgalaxy0
       description: lines from a dataset (tail)
     - name: Replace Text
-      version: 9.11+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_replace_in_column%2F9.11%2Bgalaxy0
+      version: 9.12+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_replace_in_column%2F9.12%2Bgalaxy0
       description: in a specific column
     - name: Text transformation
-      version: 9.11+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_sed_tool%2F9.11%2Bgalaxy0
+      version: 9.12+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_sed_tool%2F9.12%2Bgalaxy0
       description: with sed
     - name: Unique
-      version: 9.11+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_sorted_uniq%2F9.11%2Bgalaxy0
+      version: 9.12+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_sorted_uniq%2F9.12%2Bgalaxy0
       description: occurrences of each record
     - name: Concatenate datasets
-      version: 9.11+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_cat%2F9.11%2Bgalaxy0
+      version: 9.12+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_cat%2F9.12%2Bgalaxy0
       description: tail-to-head (cat)
     - name: Sort
-      version: 9.11+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_sort_header_tool%2F9.11%2Bgalaxy0
+      version: 9.12+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_sort_header_tool%2F9.12%2Bgalaxy0
       description: data in ascending or descending order
     - name: Sort a row
-      version: 9.11+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_sort_rows%2F9.11%2Bgalaxy0
+      version: 9.12+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_sort_rows%2F9.12%2Bgalaxy0
       description: according to their columns
     - name: Multi-Join
-      version: 9.11+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_multijoin_tool%2F9.11%2Bgalaxy0
+      version: 9.12+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_multijoin_tool%2F9.12%2Bgalaxy0
       description: (combine multiple files)
     - name: Join
-      version: 9.11+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_easyjoin_tool%2F9.11%2Bgalaxy0
+      version: 9.12+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_easyjoin_tool%2F9.12%2Bgalaxy0
       description: two files
     - name: Select first
-      version: 9.11+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_head_tool%2F9.11%2Bgalaxy0
+      version: 9.12+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_head_tool%2F9.12%2Bgalaxy0
       description: lines from a dataset (head)
     - name: Advanced Cut
-      version: 9.11+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_cut_tool%2F9.11%2Bgalaxy0
+      version: 9.12+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_cut_tool%2F9.12%2Bgalaxy0
       description: columns from a table (cut)
     - name: Number lines
-      version: 9.11+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Fnl%2F9.11%2Bgalaxy0
+      version: 9.12+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Fnl%2F9.12%2Bgalaxy0
       description: ""
     - name: Text reformatting
-      version: 9.11+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_awk_tool%2F9.11%2Bgalaxy0
+      version: 9.12+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_awk_tool%2F9.12%2Bgalaxy0
       description: with awk
     - name: tac
-      version: 9.11+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_tac%2F9.11%2Bgalaxy0
+      version: 9.12+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_tac%2F9.12%2Bgalaxy0
       description: reverse a file (reverse cat)
     - name: Unfold
-      version: 9.11+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_unfold_column_tool%2F9.11%2Bgalaxy0
+      version: 9.12+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_unfold_column_tool%2F9.12%2Bgalaxy0
       description: columns from a table
     - name: Unique lines
-      version: 9.11+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_uniq_tool%2F9.11%2Bgalaxy0
+      version: 9.12+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_uniq_tool%2F9.12%2Bgalaxy0
       description: assuming sorted input file
     - name: Replace Text
-      version: 9.11+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_replace_in_line%2F9.11%2Bgalaxy0
+      version: 9.12+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_replace_in_line%2F9.12%2Bgalaxy0
       description: in entire line
     - name: Search in textfiles
-      version: 9.11+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_grep_tool%2F9.11%2Bgalaxy0
+      version: 9.12+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_grep_tool%2F9.12%2Bgalaxy0
       description: (grep)
     - name: Replace
-      version: 9.11+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_find_and_replace%2F9.11%2Bgalaxy0
+      version: 9.12+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ftext_processing%2Ftp_find_and_replace%2F9.12%2Bgalaxy0
       description: parts of text
     - name: Add input name as column
       version: 0.3.0
@@ -331,10 +335,6 @@ tools:
       version: 1.16.0-0.0.1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fmetagenomeseq_normalization%2Fmetagenomeseq_normalizaton%2F1.16.0-0.0.1
       description: Cumulative sum scaling
-    - name: Remove columns
-      version: "1.0"
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcolumn_remove_by_header%2Fcolumn_remove_by_header%2F1.0
-      description: by heading
     - name: Sort Column Order
       version: 0.0.1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcolumn_order_header_sort%2Fcolumn_order_header_sort%2F0.0.1
@@ -376,8 +376,8 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fsplit_file_on_column%2Ftp_split_on_column%2F0.6
       description: ""
     - name: PRINSEQ
-      version: 0.20.4+galaxy2
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fprinseq%2Fprinseq%2F0.20.4%2Bgalaxy2
+      version: 0.20.4+galaxy3
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fprinseq%2Fprinseq%2F0.20.4%2Bgalaxy3
       description: to process quality of sequences
     - name: Query Tabular
       version: 3.3.2
@@ -604,8 +604,8 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Ffastq_to_tabular%2Ffastq_to_tabular%2F1.1.5%2Bgalaxy2
       description: converter
     - name: Tabular to FASTQ
-      version: 1.1.5+galaxy2
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Ftabular_to_fastq%2Ftabular_to_fastq%2F1.1.5%2Bgalaxy2
+      version: 1.2+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Ftabular_to_fastq%2Ftabular_to_fastq%2F1.2%2Bgalaxy1
       description: converter
     - name: Beacon2 PXF2BFF
       version: 2.0.0+galaxy0
@@ -1616,28 +1616,28 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fcpat%2Fcpat%2F3.0.5%2Bgalaxy2
       description: coding potential assessment
     - name: NCBI EGAPx prepare input
-      version: 1.0.1+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Frichard-burhans%2Fncbi_egapx%2Fncbi_egapx_prepare_input%2F1.0.1%2Bgalaxy1
-      description: annotates eukaryotic genomes
+      version: 1.0.1+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Frichard-burhans%2Fncbi_egapx%2Fncbi_egapx_prepare_input%2F1.0.1%2Bgalaxy2
+      description: downloads support data and inputs into a local cache
     - name: NCBI EGAPx
-      version: 1.0.1+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Frichard-burhans%2Fncbi_egapx%2Fncbi_egapx%2F1.0.1%2Bgalaxy1
+      version: 1.0.1+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Frichard-burhans%2Fncbi_egapx%2Fncbi_egapx%2F1.0.1%2Bgalaxy2
       description: annotates eukaryotic genomes
     - name: NCBI EGAPx execute
-      version: 1.0.1+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Frichard-burhans%2Fncbi_egapx%2Fncbi_egapx_execute%2F1.0.1%2Bgalaxy1
-      description: annotates eukaryotic genomes
+      version: 1.0.1+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Frichard-burhans%2Fncbi_egapx%2Fncbi_egapx_execute%2F1.0.1%2Bgalaxy2
+      description: annotates eukaryotic genomes from a local cache
     - name: Resistance Gene Identifier (RGI)
       version: 5.2.1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fcard%2Frgi%2Frgi%2F5.2.1
       description: This tool predicts resistome(s) from protein or nucleotide data based on homology and SNP models.
     - name: Helixer
-      version: 0.3.7+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgenouest%2Fhelixer%2Fhelixer%2F0.3.7%2Bgalaxy0
+      version: 0.3.8+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fgenouest%2Fhelixer%2Fhelixer%2F0.3.8%2Bgalaxy0
       description: gene calling
     - name: Busco
-      version: 6.1.0+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbusco%2Fbusco%2F6.1.0%2Bgalaxy0
+      version: 6.1.0+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbusco%2Fbusco%2F6.1.0%2Bgalaxy2
       description: Assess genome assembly and annotation completeness
     - name: ABRicate
       version: 1.4.0+galaxy1
@@ -1660,8 +1660,8 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fpsauron%2Fpsauron%2F1.1.3%2Bgalaxy0
       description: Machine learning model for rapid assessment of protein coding gene annotation
     - name: staramr
-      version: 0.12.3+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fstaramr%2Fstaramr_search%2F0.12.3%2Bgalaxy0
+      version: 0.12.3+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fstaramr%2Fstaramr_search%2F0.12.3%2Bgalaxy1
       description: Scans genome assemblies against the ResFinder, PlasmidFinder, and PointFinder databases searching for AMR genes
     - name: AEGeAn CanonGFF3
       version: 0.16.0+galaxy2
@@ -1676,20 +1676,20 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fcrs4%2Fblat%2Fblat_wrapper%2F0.3
       description: ""
     - name: mosdepth
-      version: 0.3.14+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fmosdepth%2Fmosdepth%2F0.3.14%2Bgalaxy0
+      version: 0.3.14+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fmosdepth%2Fmosdepth%2F0.3.14%2Bgalaxy1
       description: "- fast and flexible depth coverage calculation"
     - name: Integron Finder
       version: 2.0.5+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fintegron_finder%2Fintegron_finder%2F2.0.5%2Bgalaxy1
       description: is a program that detects integrons in DNA sequences
     - name: PlasmidFinder
-      version: 2.1.6+galaxy2
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fplasmidfinder%2Fplasmidfinder%2F2.1.6%2Bgalaxy2
+      version: 3.0.3+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fplasmidfinder%2Fplasmidfinder%2F3.0.3%2Bgalaxy1
       description: Plasmid identification in bacteria.
     - name: CoreProfiler allele_calling
-      version: 2.0.0+galaxy2
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcoreprofiler_allele_calling%2Fcoreprofiler_allele_calling%2F2.0.0%2Bgalaxy2
+      version: 2.1.0+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcoreprofiler_allele_calling%2Fcoreprofiler_allele_calling%2F2.1.0%2Bgalaxy0
       description: Calls cgMLST alleles from a bacterial genome using a reference scheme
     - name: MITOS2
       version: 2.1.10+galaxy0
@@ -1724,12 +1724,12 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Ffunannotate_annotate%2Ffunannotate_annotate%2F1.8.17%2Bgalaxy5
       description: annotation
     - name: Train Augustus
-      version: 3.5.0+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Faugustus_training%2Faugustus_training%2F3.5.0%2Bgalaxy0
+      version: 3.5.0+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Faugustus_training%2Faugustus_training%2F3.5.0%2Bgalaxy1
       description: ab-initio gene predictor
     - name: Augustus
-      version: 3.5.0+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Faugustus%2Faugustus%2F3.5.0%2Bgalaxy0
+      version: 3.5.0+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Faugustus%2Faugustus%2F3.5.0%2Bgalaxy1
       description: gene prediction for prokaryotic and eukaryotic genomes
     - name: Funannotate compare
       version: 1.8.17+galaxy0
@@ -1748,8 +1748,8 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Ftbprofiler%2Ftb_profiler_profile%2F6.6.4%2Bgalaxy0
       description: Infer strain types and drug resistance markers from sequences
     - name: Proteinortho
-      version: 6.3.6+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fproteinortho%2Fproteinortho%2F6.3.6%2Bgalaxy0
+      version: 6.3.8+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fproteinortho%2Fproteinortho%2F6.3.8%2Bgalaxy0
       description: detects orthologous proteins/genes within different species
     - name: geNomad
       version: 1.12.0+galaxy0
@@ -1768,8 +1768,8 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Ftb_variant_filter%2Ftb_variant_filter%2F0.4.0%2Bgalaxy0
       description: M. tuberculosis H37Rv VCF filter
     - name: argNorm
-      version: 1.0.0+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fargnorm%2Fargnorm%2F1.0.0%2Bgalaxy0
+      version: 1.1.0+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fargnorm%2Fargnorm%2F1.1.0%2Bgalaxy0
       description: a tool to normalize antibiotic resistance genes (ARGs) by mapping them to the antibiotic resistance ontology (ARO)
     - name: Bakta
       version: 1.9.4+galaxy2
@@ -1812,8 +1812,8 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fgffread%2Fgffread%2F2.2.1.4%2Bgalaxy0
       description: Filters and/or converts GFF3/GTF2 records
     - name: Prokka
-      version: 1.14.6+galaxy2
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fcrs4%2Fprokka%2Fprokka%2F1.14.6%2Bgalaxy2
+      version: 1.15.6+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fcrs4%2Fprokka%2Fprokka%2F1.15.6%2Bgalaxy0
       description: Prokaryotic genome annotation
     - name: Genome annotation statistics
       version: 0.8.4
@@ -1848,12 +1848,12 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fkofamscan%2Fkofamscan%2F1.3.0%2Bgalaxy4
       description: gene function annotation based on KEGG orthology and HMM
     - name: Roary
-      version: 3.13.0+galaxy3
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Froary%2Froary%2F3.13.0%2Bgalaxy3
+      version: 3.13.0+galaxy5
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Froary%2Froary%2F3.13.0%2Bgalaxy5
       description: the pangenome pipeline - Quickly generate a core gene alignment from gff3 files
     - name: OrthoFinder
-      version: 2.5.5+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Forthofinder_onlygroups%2Forthofinder_onlygroups%2F2.5.5%2Bgalaxy1
+      version: 2.5.5+galaxy3
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Forthofinder_onlygroups%2Forthofinder_onlygroups%2F2.5.5%2Bgalaxy3
       description: finds orthogroups in a set of proteomes
     - name: Genbank to GFF3
       version: "1.1"
@@ -1900,8 +1900,8 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Ftbl2gff3%2Ftbl2gff3%2F1.2
       description: ""
     - name: AGAT
-      version: 1.7.0+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fagat%2Fagat%2F1.7.0%2Bgalaxy0
+      version: 1.7.0+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fagat%2Fagat%2F1.7.0%2Bgalaxy2
       description: GTF/GFF analysis toolkit
     - name: OMArk
       version: 0.3.1+galaxy1
@@ -2016,8 +2016,8 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbvalot%2Fpymlst%2Fwgmlst_create_wrapper%2F2.1.5%2Bgalaxy0
       description: ""
     - name: Proteinortho summary
-      version: 6.3.6+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fproteinortho_summary%2Fproteinortho_summary%2F6.3.6%2Bgalaxy0
+      version: 6.3.8+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fproteinortho_summary%2Fproteinortho_summary%2F6.3.8%2Bgalaxy0
       description: summaries the orthology-pairs/RBH files
     - name: Sequences of cg/wgMLST database
       version: 2.1.5+galaxy0
@@ -2044,8 +2044,8 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Ffargene%2Ffargene%2F0.1%2Bgalaxy1
       description: Fragmented antibiotic resistance gene identifier
     - name: Proteinortho grab proteins
-      version: 6.3.6+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fproteinortho_grab_proteins%2Fproteinortho_grab_proteins%2F6.3.6%2Bgalaxy0
+      version: 6.3.8+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fproteinortho_grab_proteins%2Fproteinortho_grab_proteins%2F6.3.8%2Bgalaxy0
       description: finds genes/proteins in a given fasta file
     - name: Detect circular sequences
       version: 1.0+galaxy0
@@ -2055,13 +2055,21 @@ tools:
       version: 0.9.3.5+galaxy2
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fecology%2Fsanntis_marine%2Fsanntis_marine%2F0.9.3.5%2Bgalaxy2
       description: in genomic and metagenomic data
+    - name: MLST List
+      version: 2.35.0+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fmlst%2Fmlst_list%2F2.35.0%2Bgalaxy1
+      description: Lists available schemes for the MLST tool
+    - name: MLST
+      version: 2.35.0+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fmlst%2Fmlst%2F2.35.0%2Bgalaxy1
+      description: Scans genomes against PubMLST schemes
     - name: verkko
-      version: 1.3.1+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fverkko%2Fverkko%2F1.3.1%2Bgalaxy0
+      version: 2.3.2+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fverkko%2Fverkko%2F2.3.2%2Bgalaxy0
       description: hybrid genome assembly pipeline
     - name: Pretext Snapshot
-      version: 0.0.9+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fpretext_snapshot%2Fpretext_snapshot%2F0.0.9%2Bgalaxy0
+      version: 0.2.0+galaxy3
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fpretext_snapshot%2Fpretext_snapshot%2F0.2.0%2Bgalaxy3
       description: image generator for Pretext contact maps
     - name: BlobToolKit
       version: 4.5.5+galaxy0
@@ -2072,8 +2080,8 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcoverm_genome%2Fcoverm_genome%2F0.8.0%2Bgalaxy1
       description: Calculate coverage of individual genomes
     - name: Polypolish
-      version: 0.7.1+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fpolypolish%2Fpolypolish%2F0.7.1%2Bgalaxy0
+      version: 0.7.1+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fpolypolish%2Fpolypolish%2F0.7.1%2Bgalaxy1
       description: Short-read polishing of long-read bacterial genome assemblies
     - name: rnaSPAdes
       version: 4.3.0+galaxy2
@@ -2084,8 +2092,8 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fconcoct_cut_up_fasta%2Fconcoct_cut_up_fasta%2F1.1.0%2Bgalaxy3
       description: in non-overlapping or overlapping parts of equal length
     - name: PretextMap
-      version: 0.2.4+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fpretext_map%2Fpretext_map%2F0.2.4%2Bgalaxy1
+      version: 1.1.0+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fpretext_map%2Fpretext_map%2F1.1.0%2Bgalaxy1
       description: converts SAM or BAM files into genome contact maps
     - name: MetaBAT2
       version: 2.18.23+galaxy0
@@ -2100,68 +2108,68 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fshovill%2Fshovill%2F1.4.2%2Bgalaxy1
       description: Faster SPAdes assembly of Illumina reads
     - name: CheckM tree
-      version: 1.2.5+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcheckm_tree%2Fcheckm_tree%2F1.2.5%2Bgalaxy0
+      version: 1.3.0+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcheckm_tree%2Fcheckm_tree%2F1.3.0%2Bgalaxy0
       description: Place bins in the genome tree
     - name: CheckM qa
-      version: 1.2.5+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcheckm_qa%2Fcheckm_qa%2F1.2.5%2Bgalaxy0
+      version: 1.3.0+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcheckm_qa%2Fcheckm_qa%2F1.3.0%2Bgalaxy0
       description: Assess bins for contamination and completeness
     - name: CheckM plot
-      version: 1.2.5+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcheckm_plot%2Fcheckm_plot%2F1.2.5%2Bgalaxy0
+      version: 1.3.0+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcheckm_plot%2Fcheckm_plot%2F1.3.0%2Bgalaxy0
       description: for assessing the quality of genome bins
     - name: CheckM analyze
-      version: 1.2.5+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcheckm_analyze%2Fcheckm_analyze%2F1.2.5%2Bgalaxy0
+      version: 1.3.0+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcheckm_analyze%2Fcheckm_analyze%2F1.3.0%2Bgalaxy0
       description: Identify marker genes in bins and calculate genome statistics
     - name: Hifiasm
-      version: 0.25.0+galaxy3
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fhifiasm%2Fhifiasm%2F0.25.0%2Bgalaxy3
-      description: haplotype-resolved de novo assembler for PacBio Hifi reads
+      version: 0.25.0+galaxy4
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fhifiasm%2Fhifiasm%2F0.25.0%2Bgalaxy4
+      description: haplotype-resolved de novo assembler for PacBio Hifi and ONT reads
     - name: ABySS
       version: 2.3.10+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fabyss%2Fabyss-pe%2F2.3.10%2Bgalaxy1
       description: de novo sequence assembler
     - name: Binette
-      version: 1.2.1+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbinette%2Fbinette%2F1.2.1%2Bgalaxy0
+      version: 1.4.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbinette%2Fbinette%2F1.4.1%2Bgalaxy0
       description: Binning refinement tool
     - name: checkm2
       version: 1.1.0+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcheckm2%2Fcheckm2%2F1.1.0%2Bgalaxy1
       description: Rapid assessment of genome bin quality using machine learning
     - name: Quast
-      version: 5.3.0+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fquast%2Fquast%2F5.3.0%2Bgalaxy1
+      version: 5.3.0+galaxy3
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fquast%2Fquast%2F5.3.0%2Bgalaxy3
       description: Genome assembly Quality
     - name: COMEBin
       version: 1.1.0+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcomebin%2Fcomebin%2F1.1.0%2Bgalaxy1
       description: Binning of metagenomic contigs using COntrastive Multi-viEw representation learning
     - name: CheckM tree_qa
-      version: 1.2.5+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcheckm_tree_qa%2Fcheckm_tree_qa%2F1.2.5%2Bgalaxy0
+      version: 1.3.0+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcheckm_tree_qa%2Fcheckm_tree_qa%2F1.3.0%2Bgalaxy0
       description: Assess phylogenetic markers in the genome tree
     - name: CheckM tetra
-      version: 1.2.5+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcheckm_tetra%2Fcheckm_tetra%2F1.2.5%2Bgalaxy0
+      version: 1.3.0+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcheckm_tetra%2Fcheckm_tetra%2F1.3.0%2Bgalaxy0
       description: Calculate tetranucleotide signature of sequences
     - name: CheckM taxonomy_wf
-      version: 1.2.5+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcheckm_taxonomy_wf%2Fcheckm_taxonomy_wf%2F1.2.5%2Bgalaxy0
+      version: 1.3.0+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcheckm_taxonomy_wf%2Fcheckm_taxonomy_wf%2F1.3.0%2Bgalaxy0
       description: Analyze all genome bins with the same marker set
     - name: CheckM taxon_set
-      version: 1.2.5+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcheckm_taxon_set%2Fcheckm_taxon_set%2F1.2.5%2Bgalaxy0
+      version: 1.3.0+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcheckm_taxon_set%2Fcheckm_taxon_set%2F1.3.0%2Bgalaxy0
       description: Generate taxonomic-specific marker set
     - name: CheckM lineage_set
-      version: 1.2.5+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcheckm_lineage_set%2Fcheckm_lineage_set%2F1.2.5%2Bgalaxy0
+      version: 1.3.0+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcheckm_lineage_set%2Fcheckm_lineage_set%2F1.3.0%2Bgalaxy0
       description: Infer lineage-specific marker sets for each bin
     - name: SemiBin
-      version: 2.1.0+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fsemibin%2Fsemibin%2F2.1.0%2Bgalaxy1
+      version: 2.6.2+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fsemibin%2Fsemibin%2F2.6.2%2Bgalaxy0
       description: for Semi-supervised Metagenomic Binning
     - name: Canu assembler
       version: 2.3+galaxy0
@@ -2192,8 +2200,8 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fnml%2Fspades%2Fspades%2F4.3.0%2Bgalaxy2
       description: genome assembler for genomes of regular and single-cell projects
     - name: Flye
-      version: 2.9.6+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fflye%2Fflye%2F2.9.6%2Bgalaxy0
+      version: 2.9.7+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fflye%2Fflye%2F2.9.7%2Bgalaxy1
       description: de novo assembler for single molecule sequencing reads
     - name: Hapo-G
       version: 1.3.8+galaxy0
@@ -2236,8 +2244,8 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fracon%2Fracon%2F1.5.0%2Bgalaxy1
       description: Consensus module for raw de novo DNA assembly of long uncorrected reads
     - name: pilon
-      version: 1.20.1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fpilon%2Fpilon%2F1.20.1
+      version: 1.24+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fpilon%2Fpilon%2F1.24%2Bgalaxy1
       description: An automated genome assembly improvement and variant detection tool
     - name: FastANI
       version: "1.3"
@@ -2256,12 +2264,12 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fchromeister%2Fchromeister%2F1.5.a%2Bgalaxy1
       description: ultra-fast pairwise genome comparisons
     - name: Create assemblies with Unicycler
-      version: 0.5.1+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Funicycler%2Funicycler%2F0.5.1%2Bgalaxy0
+      version: 0.5.1+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Funicycler%2Funicycler%2F0.5.1%2Bgalaxy1
       description: pipeline for bacterial genomes
     - name: RagTag
-      version: 2.1.0+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fragtag%2Fragtag%2F2.1.0%2Bgalaxy1
+      version: 2.1.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fragtag%2Fragtag%2F2.1.1%2Bgalaxy0
       description: reference-guided scaffolding of draft genomes
     - name: Consensus sequence from aligned FASTA
       version: 1.0.0+galaxy1
@@ -2288,8 +2296,8 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Fvelvet%2Fvelvetg%2F1.2.10.3
       description: Velvet sequence assembler for very short reads
     - name: MEGAHIT
-      version: 1.2.9+galaxy2
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fmegahit%2Fmegahit%2F1.2.9%2Bgalaxy2
+      version: 1.2.9+galaxy3
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fmegahit%2Fmegahit%2F1.2.9%2Bgalaxy3
       description: for metagenomics assembly
     - name: miniasm
       version: 0.3_r179+galaxy1
@@ -2308,8 +2316,8 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fidba_ud%2Fidba_ud%2F1.1.3%2Bgalaxy1
       description: Iterative de Bruijn Graph Assembler for data with highly uneven depth
     - name: MaxBin2
-      version: 2.2.7+galaxy6
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fmbernt%2Fmaxbin2%2Fmaxbin2%2F2.2.7%2Bgalaxy6
+      version: 2.2.7+galaxy7
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fmbernt%2Fmaxbin2%2Fmaxbin2%2F2.2.7%2Bgalaxy7
       description: clusters metagenomic contigs into bins
     - name: CONCOCT
       version: 1.1.0+galaxy3
@@ -2340,8 +2348,8 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Ffasta_to_contig2bin%2FFasta_to_Contig2Bin%2F1.1.7%2Bgalaxy1
       description: to scaffolds-to-bin table
     - name: CheckM lineage_wf
-      version: 1.2.5+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcheckm_lineage_wf%2Fcheckm_lineage_wf%2F1.2.5%2Bgalaxy0
+      version: 1.3.0+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcheckm_lineage_wf%2Fcheckm_lineage_wf%2F1.3.0%2Bgalaxy0
       description: Assessing the completeness and contamination of genome bins using lineage-specific marker sets
     - name: CoverM contig
       version: 0.8.0+galaxy1
@@ -2356,24 +2364,24 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fraven%2Fraven%2F1.8.3%2Bgalaxy0
       description: De novo assembly of Oxford Nanopore Technologies data
     - name: Trycycler subsample
-      version: 0.5.5
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Ftrycycler_subsample%2Ftrycycler_subsample%2F0.5.5
+      version: 0.5.6+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Ftrycycler_subsample%2Ftrycycler_subsample%2F0.5.6%2Bgalaxy1
       description: make a maximally-independent read subsets of an appropiate depth for your genome
     - name: Trycycler reconcile/msa
-      version: 0.5.5
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Ftrycycler_reconcile_msa%2Ftrycycler_reconcile_msa%2F0.5.5
+      version: 0.5.6+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Ftrycycler_reconcile_msa%2Ftrycycler_reconcile_msa%2F0.5.6%2Bgalaxy1
       description: reconcile the contigs within each cluster and perform a multiple sequence alignment
     - name: Trycycler cluster
-      version: 0.5.5
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Ftrycycler_cluster%2Ftrycycler_cluster%2F0.5.5
+      version: 0.5.6+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Ftrycycler_cluster%2Ftrycycler_cluster%2F0.5.6%2Bgalaxy1
       description: cluster the contigs of your input assemblies into per-replicon groups
     - name: Trycycler consensus
       version: 0.5.5
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Ftrycycler_consensus%2Ftrycycler_consensus%2F0.5.5
       description: generate a consensus contig sequence for each cluster
     - name: Trycycler partition
-      version: 0.5.5
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Ftrycycler_partition%2Ftrycycler_partition%2F0.5.5
+      version: 0.5.6+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Ftrycycler_partition%2Ftrycycler_partition%2F0.5.6%2Bgalaxy1
       description: assign the reads to the clusters
     - name: megahit contig2fastg
       version: 1.1.3+galaxy1
@@ -2396,21 +2404,21 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fmeryl_groups_kmers%2Fmeryl_groups_kmers%2F1.4.1%2Bgalaxy0
       description: apply operations on k-mer databases
     - name: WindowMasker ustat
-      version: "1.0"
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fwindowmasker%2Fwindowmasker_ustat%2F1.0
+      version: 2.17.0+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fwindowmasker%2Fwindowmasker_ustat%2F2.17.0%2Bgalaxy0
       description: Mask sequences using a WindowMasker unit counts table
     - name: WindowMasker mkcounts
-      version: "1.0"
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fwindowmasker%2Fwindowmasker_mkcounts%2F1.0
+      version: 2.17.0+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fwindowmasker%2Fwindowmasker_mkcounts%2F2.17.0%2Bgalaxy0
       description: Construct WindowMasker unit counts table
     - name: MitoHiFi
       version: 3.2.3+galaxy2
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fmitohifi%2Fmitohifi%2F3.2.3%2Bgalaxy2
       description: Assemble mitogenomes from Pacbio HiFi reads
     - name: ERGA Assembly Reporting Tool (EAR)
-      version: 24.10.15+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ferga_ear%2Fmake_ear%2F24.10.15%2Bgalaxy0
-      description: A tool to compile assembly reports and statistics from assembly pipeline
+      version: 26.11.16+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Ferga_ear%2Fmake_ear%2F26.11.16%2Bgalaxy0
+      description: compile assembly statistics into an ERGA Assembly Report (PDF)
     - name: oatk
       version: 1.0+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Foatk%2Foatk%2F1.0%2Bgalaxy0
@@ -6632,8 +6640,8 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fyguitton%2Fwithinvariation%2Fmixomics_multilevel%2F0.5.0
       description: "Data transformation: Within matrix decomposition for repeated measurements (cross-over design) with mixOmics package"
     - name: Intensity Check
-      version: 2.0.1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fmelpetera%2Fintensity_checks%2Fintens_check%2F2.0.1
+      version: 2.0.2+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fmelpetera%2Fintensity_checks%2Fintens_check%2F2.0.2%2Bgalaxy0
       description: Statistical measures, number of missing values and mean fold change
     - name: Univariate
       version: 2.2.4
@@ -6731,10 +6739,6 @@ tools:
       version: 2.0.0+galaxy3
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fmarie-tremblay-metatoul%2F2dnmrannotation%2F2DNmrAnnotation%2F2.0.0%2Bgalaxy3
       description: Annotation of complex mixture bidimensional NMR spectra
-    - name: SIRIUS CSI:FingerID
-      version: 6.5.4+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fcomputational-metabolomics%2Fsirius_csifingerid%2Fsirius_csifingerid%2F6.5.4%2Bgalaxy0
-      description: molecular formula, structure and compound class annotation from MS/MS
     - name: msPurity.purityA
       version: 1.28.0+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fcomputational-metabolomics%2Fmspurity_puritya%2Fmspurity_puritya%2F1.28.0%2Bgalaxy1
@@ -6763,6 +6767,10 @@ tools:
       version: 1.28.0+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fcomputational-metabolomics%2Fmspurity_createmsp%2Fmspurity_createmsp%2F1.28.0%2Bgalaxy1
       description: Create MSP files from msPurity processed data
+    - name: SIRIUS CSI:FingerID
+      version: 6.5.4+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fcomputational-metabolomics%2Fsirius_csifingerid%2Fsirius_csifingerid%2F6.5.4%2Bgalaxy0
+      description: molecular formula, structure and compound class annotation from MS/MS
     - name: msPurity.combineAnnotations
       version: 1.28.0+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fcomputational-metabolomics%2Fmspurity_combineannotations%2Fmspurity_combineannotations%2F1.28.0%2Bgalaxy1
@@ -7696,12 +7704,12 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fecology%2Fvigiechiro_bilanenrichipf%2Fvigiechiro_bilanenrichipf%2F0.1.1%2Bgalaxy1
       description: from Animal Detection on Acoustic Recordings
     - name: IVR
-      version: 0.0.0+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fecology%2Fcb_ivr%2Fcb_ivr%2F0.0.0%2Bgalaxy1
+      version: 0.1.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fecology%2Fcb_ivr%2Fcb_ivr%2F0.1.1%2Bgalaxy0
       description: indicator
     - name: QECB-Dissimilarity
-      version: 0.0.0+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fecology%2Fcb_dissim%2Fcb_dissim%2F0.0.0%2Bgalaxy1
+      version: 0.1.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fecology%2Fcb_dissim%2Fcb_dissim%2F0.1.1%2Bgalaxy0
       description: indicator
     - name: Presence-absence and abundance
       version: 0.0.0+galaxy1
@@ -7728,8 +7736,8 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fecology%2Ftool_anonymization%2Ftool_anonymization%2F0.0.0%2Bgalaxy1
       description: without loss of the spatial relationships
     - name: Diversity
-      version: 0.0.0+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fecology%2Fcb_div%2Fcb_div%2F0.0.0%2Bgalaxy1
+      version: 0.1.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fecology%2Fcb_div%2Fcb_div%2F0.1.1%2Bgalaxy0
       description: indicators
     - name: Ocean biodiversity indicators
       version: 0.0.2+galaxy1
@@ -7892,8 +7900,8 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fdevteam%2Ft_test_two_samples%2Ft_test_two_samples%2F1.0.1
       description: ""
     - name: Heatmap
-      version: 2.2.2+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fethevenot%2Fheatmap%2FHeatmap%2F2.2.2%2Bgalaxy1
+      version: 2.2.2+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fethevenot%2Fheatmap%2FHeatmap%2F2.2.2%2Bgalaxy2
       description: Heatmap of the dataMatrix
     - name: Generate A Matrix
       version: 1.0.0
@@ -7987,6 +7995,10 @@ tools:
       version: 5.4_29Oct24.c8e+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbeagle%2Fbeagle%2F5.4_29Oct24.c8e%2Bgalaxy1
       description: phasing genotypes and imputing ungenotyped markers
+    - name: Histogram with ggplot2
+      version: 3.5.1+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fggplot2_histogram%2Fggplot2_histogram%2F3.5.1%2Bgalaxy2
+      description: ""
     - name: Plot actual vs predicted curves and residual plots
       version: "0.1"
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fplotly_regression_performance_plots%2Fplotly_regression_performance_plots%2F0.1
@@ -8003,21 +8015,17 @@ tools:
       version: 3.7.0+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Ffubar%2Fjbrowse2%2Fjbrowse2%2F3.7.0%2Bgalaxy1
       description: genome browser
-    - name: Histogram with ggplot2
-      version: 3.5.1+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fggplot2_histogram%2Fggplot2_histogram%2F3.5.1%2Bgalaxy1
-      description: ""
     - name: "Circos: Interval to Circos Text Labels"
       version: 0.69.8+galaxy12
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcircos%2Fcircos_interval_to_text%2F0.69.8%2Bgalaxy12
       description: reformats interval files to prepare for Circos text labels
     - name: Scatterplot with ggplot2
-      version: 3.5.1+galaxy2
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fggplot2_point%2Fggplot2_point%2F3.5.1%2Bgalaxy2
+      version: 3.5.1+galaxy4
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fggplot2_point%2Fggplot2_point%2F3.5.1%2Bgalaxy4
       description: ""
     - name: Violin plot w ggplot2
-      version: 3.5.1+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fggplot2_violin%2Fggplot2_violin%2F3.5.1%2Bgalaxy1
+      version: 3.5.1+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fggplot2_violin%2Fggplot2_violin%2F3.5.1%2Bgalaxy2
       description: ""
     - name: PCA plot w ggplot2
       version: 3.5.1+galaxy1
@@ -8088,8 +8096,8 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcircos%2Fcircos_binlinks%2F0.69.8%2Bgalaxy12
       description: reduce links to a density plot
     - name: Heatmap w ggplot
-      version: 3.5.1+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fggplot2_heatmap%2Fggplot2_heatmap%2F3.5.1%2Bgalaxy1
+      version: 3.5.1+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fggplot2_heatmap%2Fggplot2_heatmap%2F3.5.1%2Bgalaxy2
       description: ""
     - name: Bandage Info
       version: 2022.09+galaxy2
@@ -8399,6 +8407,14 @@ tools:
       version: 0.0.2+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fecology%2Fpampa_communitymetrics%2Fpampa_communitymetrics%2F0.0.2%2Bgalaxy1
       description: calculate community metrics from abundance data
+    - name: Feature Selection
+      version: 1.0.12.2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fsklearn_feature_selection%2Fsklearn_feature_selection%2F1.0.12.2
+      description: module, including univariate filter selection methods and recursive feature elimination algorithm
+    - name: Evaluate pairwise distances
+      version: 1.0.12.2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fsklearn_pairwise_metrics%2Fsklearn_pairwise_metrics%2F1.0.12.2
+      description: or compute affinity or kernel for sets of samples
     - name: Calculate metrics
       version: 1.0.11.3
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fsklearn_clf_metrics%2Fsklearn_clf_metrics%2F1.0.11.3
@@ -8416,13 +8432,9 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fsklearn_numeric_clustering%2Fsklearn_numeric_clustering%2F1.0.11.3
       description: ""
     - name: Nearest Neighbors Classification
-      version: 1.0.11.3
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fsklearn_nn_classifier%2Fsklearn_nn_classifier%2F1.0.11.3
+      version: 1.0.12.2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fsklearn_nn_classifier%2Fsklearn_nn_classifier%2F1.0.12.2
       description: ""
-    - name: Evaluate pairwise distances
-      version: 1.0.11.3
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fsklearn_pairwise_metrics%2Fsklearn_pairwise_metrics%2F1.0.11.3
-      description: or compute affinity or kernel for sets of samples
     - name: Pipeline Builder
       version: 1.0.11.3
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fsklearn_build_pipeline%2Fsklearn_build_pipeline%2F1.0.11.3
@@ -8459,10 +8471,6 @@ tools:
       version: 1.0.11.3
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fsklearn_regression_metrics%2Fsklearn_regression_metrics%2F1.0.11.3
       description: for regression performance
-    - name: Feature Selection
-      version: 1.0.11.2
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fsklearn_feature_selection%2Fsklearn_feature_selection%2F1.0.11.2
-      description: module, including univariate filter selection methods and recursive feature elimination algorithm
     - name: Hyperparameter Search
       version: 1.0.11.3
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fsklearn_searchcv%2Fsklearn_searchcv%2F1.0.11.3
@@ -8679,45 +8687,97 @@ tools:
       version: 2.2.4+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fbeacon2_sequence%2Fbeacon2_sequence%2F2.2.4%2Bgalaxy0
       description: َQuery for the existence of a specified sequence at a given genomic position
-    - name: Convert gz compressed file to uncompressed.
-      version: 1.0.0
-      link: /tool_runner?tool_id=CONVERTER_gz_to_uncompressed
-      description: ""
-    - name: OpenBabel converter for molecular formats
-      version: 2.4.1
-      link: /tool_runner?tool_id=CONVERTER_molecules
-      description: ""
-    - name: Convert Interval to BGZIP
-      version: 1.0.3
-      link: /tool_runner?tool_id=CONVERTER_interval_to_bgzip_0
-      description: ""
-    - name: Convert bz2 compressed file to uncompressed.
-      version: 1.0.1
-      link: /tool_runner?tool_id=CONVERTER_bz2_to_uncompressed
-      description: ""
-    - name: Convert XTC, DCD, and TRR
-      version: 1.0.0
-      link: /tool_runner?tool_id=CONVERTER_mdconvert
-      description: ""
-    - name: Convert uncompressed file to compressed
-      version: 1.16+galaxy0
-      link: /tool_runner?tool_id=CONVERTER_uncompressed_to_gz
-      description: ""
-    - name: Convert Interval to tabix
+    - name: Convert BAM to BigWig
       version: 1.0.2
-      link: /tool_runner?tool_id=CONVERTER_interval_to_tabix_0
+      link: /tool_runner?tool_id=CONVERTER_bam_to_bigwig_0
       description: ""
     - name: Convert GFF to Interval Index
       version: 1.0.1
       link: /tool_runner?tool_id=CONVERTER_gff_to_interval_index_0
       description: ""
-    - name: Convert FASTQ files to seek locations
+    - name: Convert BAM to queryname-sorted BAM
       version: 1.0.1
-      link: /tool_runner?tool_id=CONVERTER_fastq_to_fqtoc0
+      link: /tool_runner?tool_id=CONVERTER_bam_to_qname_sorted_bam
+      description: ""
+    - name: OpenBabel converter for molecular formats
+      version: 2.4.1
+      link: /tool_runner?tool_id=CONVERTER_molecules
+      description: ""
+    - name: Convert FASTA to fai file
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_fasta_to_fai
+      description: ""
+    - name: Convert bz2 compressed file to uncompressed.
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_bz2_to_uncompressed
       description: ""
     - name: Convert BED, GFF, or VCF to BigWig
       version: 1.0.1
       link: /tool_runner?tool_id=CONVERTER_bed_gff_or_vcf_to_bigwig_0
+      description: ""
+    - name: Convert SAM to BigWig
+      version: 1.0.3
+      link: /tool_runner?tool_id=CONVERTER_sam_to_bigwig_0
+      description: ""
+    - name: Convert uncompressed file to compressed
+      version: 1.16+galaxy0
+      link: /tool_runner?tool_id=CONVERTER_uncompressed_to_gz
+      description: ""
+    - name: Convert GFF to Feature Location Index
+      version: 1.0.0
+      link: /tool_runner?tool_id=CONVERTER_gff_to_fli_0
+      description: ""
+    - name: Convert tabular to dbnsfp
+      version: 1.0.2
+      link: /tool_runner?tool_id=tabular_to_dbnsfp
+      description: ""
+    - name: Convert gz compressed file to uncompressed.
+      version: 1.0.0
+      link: /tool_runner?tool_id=CONVERTER_gz_to_uncompressed
+      description: ""
+    - name: Convert SMILES to MOL
+      version: 2.4.1
+      link: /tool_runner?tool_id=CONVERTER_SMILES_to_MOL
+      description: ""
+    - name: Convert BAM to coordinate-sorted BAM
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_bam_to_coodinate_sorted_bam
+      description: ""
+    - name: Convert Interval to BGZIP
+      version: 1.0.3
+      link: /tool_runner?tool_id=CONVERTER_interval_to_bgzip_0
+      description: ""
+    - name: Convert tabular to CSV
+      version: 1.0.0
+      link: /tool_runner?tool_id=tabular_to_csv
+      description: ""
+    - name: Convert PDB to GRO
+      version: 1.0.0
+      link: /tool_runner?tool_id=CONVERTER_Pdb_to_Gro_0
+      description: ""
+    - name: Convert Interval to tabix
+      version: 1.0.2
+      link: /tool_runner?tool_id=CONVERTER_interval_to_tabix_0
+      description: ""
+    - name: Convert XTC, DCD, and TRR
+      version: 1.0.0
+      link: /tool_runner?tool_id=CONVERTER_mdconvert
+      description: ""
+    - name: Convert FASTQ files to seek locations
+      version: 1.0.1
+      link: /tool_runner?tool_id=CONVERTER_fastq_to_fqtoc0
+      description: ""
+    - name: SMILES to SMILES
+      version: 2.4.1
+      link: /tool_runner?tool_id=CONVERTER_smiles_to_smiles
+      description: ""
+    - name: Convert CRAM to BAM
+      version: 1.0.2
+      link: /tool_runner?tool_id=CONVERTER_cram_to_bam_0
+      description: ""
+    - name: Convert BED to GFF
+      version: 2.0.1
+      link: /tool_runner?tool_id=CONVERTER_bed_to_gff_0
       description: ""
     - name: Convert MAF to Fasta
       version: 1.0.2
@@ -8823,14 +8883,6 @@ tools:
       version: "0.02"
       link: /tool_runner?tool_id=pbed2lpedconvert
       description: ""
-    - name: Convert BED to GFF
-      version: 2.0.1
-      link: /tool_runner?tool_id=CONVERTER_bed_to_gff_0
-      description: ""
-    - name: Convert tabular to CSV
-      version: 1.0.0
-      link: /tool_runner?tool_id=tabular_to_csv
-      description: ""
     - name: Unpack archive to directory
       version: 1.0.0
       link: /tool_runner?tool_id=CONVERTER_archive_to_directory
@@ -8875,10 +8927,6 @@ tools:
       version: 1.0.1
       link: /tool_runner?tool_id=CONVERTER_gff_to_bed_0
       description: ""
-    - name: Convert BAM to coordinate-sorted BAM
-      version: 1.0.1
-      link: /tool_runner?tool_id=CONVERTER_bam_to_coodinate_sorted_bam
-      description: ""
     - name: Convert CML to SMILES
       version: 2.4.1
       link: /tool_runner?tool_id=CONVERTER_cml_to_smiles
@@ -8886,46 +8934,6 @@ tools:
     - name: Convert FASTA to len file
       version: 1.0.1
       link: /tool_runner?tool_id=CONVERTER_fasta_to_len
-      description: ""
-    - name: Convert BAM to BigWig
-      version: 1.0.2
-      link: /tool_runner?tool_id=CONVERTER_bam_to_bigwig_0
-      description: ""
-    - name: Convert BAM to queryname-sorted BAM
-      version: 1.0.1
-      link: /tool_runner?tool_id=CONVERTER_bam_to_qname_sorted_bam
-      description: ""
-    - name: Convert FASTA to fai file
-      version: 1.0.1
-      link: /tool_runner?tool_id=CONVERTER_fasta_to_fai
-      description: ""
-    - name: Convert SAM to BigWig
-      version: 1.0.3
-      link: /tool_runner?tool_id=CONVERTER_sam_to_bigwig_0
-      description: ""
-    - name: Convert GFF to Feature Location Index
-      version: 1.0.0
-      link: /tool_runner?tool_id=CONVERTER_gff_to_fli_0
-      description: ""
-    - name: Convert tabular to dbnsfp
-      version: 1.0.2
-      link: /tool_runner?tool_id=tabular_to_dbnsfp
-      description: ""
-    - name: Convert SMILES to MOL
-      version: 2.4.1
-      link: /tool_runner?tool_id=CONVERTER_SMILES_to_MOL
-      description: ""
-    - name: Convert PDB to GRO
-      version: 1.0.0
-      link: /tool_runner?tool_id=CONVERTER_Pdb_to_Gro_0
-      description: ""
-    - name: SMILES to SMILES
-      version: 2.4.1
-      link: /tool_runner?tool_id=CONVERTER_smiles_to_smiles
-      description: ""
-    - name: Convert CRAM to BAM
-      version: 1.0.2
-      link: /tool_runner?tool_id=CONVERTER_cram_to_bam_0
       description: ""
     - name: Canyon-B
       version: 0.9.3+galaxy1

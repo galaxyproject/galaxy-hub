@@ -1,12 +1,12 @@
 schema_version: 1
 platform_url: https://covid19.usegalaxy.fr/
-last_checked: "2026-12-16T01:18:43Z"
-last_success: "2026-12-16T01:18:43Z"
+last_checked: "2026-12-26T01:17:36Z"
+last_success: "2026-12-26T01:17:36Z"
 consecutive_failures: 0
 last_request:
     ok: true
     http_status: 200
-    response_time_ms: 693
+    response_time_ms: 460
     error: null
 observed:
     status: up
@@ -20,15 +20,15 @@ counts:
     genomes: 1214
 steps:
     version:
-        last_success: "2026-12-16T01:18:43Z"
-        last_checked: "2026-12-16T01:18:43Z"
+        last_success: "2026-12-26T01:17:36Z"
+        last_checked: "2026-12-26T01:17:36Z"
     tools:
-        last_checked: "2026-12-16T01:18:43Z"
-        last_success: "2026-12-16T01:18:43Z"
+        last_checked: "2026-12-26T01:17:36Z"
+        last_success: "2026-12-26T01:17:36Z"
         count: 85
     references:
-        last_checked: "2026-12-16T01:18:43Z"
-        last_success: "2026-12-16T01:18:43Z"
+        last_checked: "2026-12-26T01:17:36Z"
+        last_success: "2026-12-26T01:17:36Z"
         count: 1214
 transitions: []
 failures: []

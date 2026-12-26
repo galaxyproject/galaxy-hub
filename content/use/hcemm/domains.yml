@@ -20,7 +20,7 @@ domains:
           longitude: 20.101
           timezone: Europe/Budapest
       response:
-          time: "2026-12-16T01:18:43Z"
+          time: "2026-12-26T01:17:36Z"
           status_code: 200
-          response_time_ms: 901
+          response_time_ms: 611
           reason: OK

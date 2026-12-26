@@ -4,12 +4,12 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fncbi_acc_download%2Fncbi_acc_download%2F0.2.9%2Bgalaxy0
       description: Download sequences from GenBank/RefSeq by accession through the NCBI ENTREZ API
     - name: NCBI Datasets Gene
-      version: 18.42.0+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fncbi_datasets%2Fdatasets_download_gene%2F18.42.0%2Bgalaxy0
+      version: 18.44.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fncbi_datasets%2Fdatasets_download_gene%2F18.44.1%2Bgalaxy0
       description: download gene sequences and metadata
     - name: NCBI Datasets Genomes
-      version: 18.42.0+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fncbi_datasets%2Fdatasets_download_genome%2F18.42.0%2Bgalaxy0
+      version: 18.44.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fncbi_datasets%2Fdatasets_download_genome%2F18.44.1%2Bgalaxy0
       description: download genome sequence, annotation and metadata
     - name: Faster Download and Extract Reads in FASTQ
       version: 3.1.1+galaxy2
@@ -24,8 +24,8 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fsra_tools%2Fsam_dump%2F3.1.1%2Bgalaxy2
       description: format from NCBI SRA
     - name: Create Zipped File Link
-      version: 1.0.0+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fecology%2Fzip_bridge_tool%2Fzip_bridge_tool%2F1.0.0%2Bgalaxy1
+      version: 2.0.0+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fecology%2Fzip_bridge_tool%2Fzip_bridge_tool%2F2.0.0%2Bgalaxy1
       description: Generates a dynamic link to a renamed and zipped file
     - name: IMPC
       version: 0.10.0+galaxy0
@@ -467,6 +467,10 @@ tools:
       version: 0.1.0
       link: /tool_runner?tool_id=param_value_from_file
       description: from dataset
+    - name: yq
+      version: 4.55.1+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fyq%2Fyq%2F4.55.1%2Bgalaxy0
+      description: Process YAML, JSON, XML, CSV, TSV, TOML and properties files
     - name: Remove columns
       version: 1.0+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fcolumn_remove_by_header%2Fcolumn_remove_by_header%2F1.0%2Bgalaxy1
@@ -775,10 +779,6 @@ tools:
       version: 1.0.0+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fnlp_geocode_entities%2Fnlp_geocode_entities%2F1.0.0%2Bgalaxy0
       description: ""
-    - name: yq
-      version: 4.54.3+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fyq%2Fyq%2F4.54.3%2Bgalaxy0
-      description: Process YAML, JSON, XML, CSV, TSV, TOML and properties files
     - name: fixed2tab
       version: 0.1.0+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Ffixed2tab%2Ffixed2tab%2F0.1.0%2Bgalaxy0
@@ -892,16 +892,16 @@ tools:
       link: /tool_runner?tool_id=Grouping1
       description: data by a column and perform aggregate operation on other columns.
     - name: SPM to NeXus converter
-      version: 0.5.2+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fpynxtools_spm_converter%2Fpynxtools_spm_converter%2F0.5.2%2Bgalaxy0
+      version: 0.5.4+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fpynxtools_spm_converter%2Fpynxtools_spm_converter%2F0.5.4%2Bgalaxy0
       description: with pynxtools-spm
     - name: ELN files
-      version: 0.5.2+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fpynxtools_spm_eln_files%2Fpynxtools_spm_eln_files%2F0.5.2%2Bgalaxy0
+      version: 0.5.4+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fpynxtools_spm_eln_files%2Fpynxtools_spm_eln_files%2F0.5.4%2Bgalaxy0
       description: "of pynxtools-spm: ELN rules and instructions"
     - name: SPM raw file header
-      version: 0.5.2+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fspm_raw_header%2Fspm_raw_header%2F0.5.2%2Bgalaxy0
+      version: 0.5.4+galaxy0
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fbgruening%2Fspm_raw_header%2Fspm_raw_header%2F0.5.4%2Bgalaxy0
       description: as JSON, with gwyddionpy
     - name: Table to GeoJSON
       version: 1.2.1+galaxy0
@@ -1247,6 +1247,26 @@ tools:
       version: 1.0.6
       link: /tool_runner?tool_id=liftOver1
       description: between assemblies and genomes
+    - name: xcms plot eic
+      version: 4.4.0+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fworkflow4metabolomics%2Fxcms_plot_eic%2Fxcms_plot_eic%2F4.4.0%2Bgalaxy1
+      description: Plot the extracted ion chromatogram (EIC) from mzML file
+    - name: RECETOX MsFinder
+      version: v3.5.2+galaxy7
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Frecetox%2Frecetox_msfinder%2Frecetox_msfinder%2Fv3.5.2%2Bgalaxy7
+      description: Annotation of fragment peaks in mass spectral libraries.
+    - name: mztab-m validate
+      version: 1.0.8+galaxy1
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Frecetox%2Fmztabm_validate%2Fmztabm_validate%2F1.0.8%2Bgalaxy1
+      description: validate mztab-m files
+    - name: Heatmap
+      version: 2.2.2+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fethevenot%2Fheatmap%2FHeatmap%2F2.2.2%2Bgalaxy2
+      description: Heatmap of the dataMatrix
+    - name: bioconductor-msnbase smooth chromatogram
+      version: 2.36.0+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Frecetox%2Fbioconductor_msnbase_smooth_chromatogram%2Fbioconductor_msnbase_smooth_chromatogram%2F2.36.0%2Bgalaxy2
+      description: smooth consecutive spectra using a moving window filter (combineSpectraMovingWindow)
     - name: isolib
       version: 2.8+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Frecetox%2Fisolib%2Fisolib%2F2.8%2Bgalaxy0
@@ -1259,10 +1279,6 @@ tools:
       version: 3.0.20230403+galaxy8
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Frecetox%2Fbiotransformer%2Fbiotransformer%2F3.0.20230403%2Bgalaxy8
       description: Generate biotransformation products for molecules.
-    - name: mztab-m validate
-      version: 1.0.8+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Frecetox%2Fmztabm_validate%2Fmztabm_validate%2F1.0.8%2Bgalaxy0
-      description: validate mztab-m files
     - name: dimet bivariate analysis
       version: 0.2.4+galaxy5
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fdimet_bivariate_analysis%2Fdimet_bivariate_analysis%2F0.2.4%2Bgalaxy5
@@ -1295,10 +1311,6 @@ tools:
       version: 1.0.0+galaxy1
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Frecetox%2Frename_annotated_feature%2Frename_annotated_feature%2F1.0.0%2Bgalaxy1
       description: Rename columns in abundance table based on annotations table
-    - name: RECETOX MsFinder
-      version: v3.5.2+galaxy6
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Frecetox%2Frecetox_msfinder%2Frecetox_msfinder%2Fv3.5.2%2Bgalaxy6
-      description: Annotation of fragment peaks in mass spectral libraries.
     - name: recetox-xMSannotator
       version: 0.10.0+galaxy2
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Frecetox%2Frecetox_xmsannotator_advanced%2Frecetox_xmsannotator_advanced%2F0.10.0%2Bgalaxy2
@@ -1356,16 +1368,12 @@ tools:
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Frecetox%2Ftable_pandas_rename_column%2Ftable_pandas_rename_column%2F3.0.2%2Bgalaxy1
       description: of a table
     - name: bioconductor-msnbase centroid
-      version: 2.36.0+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Frecetox%2Fbioconductor_msnbase_centroid%2Fbioconductor_msnbase_centroid%2F2.36.0%2Bgalaxy1
+      version: 2.36.0+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Frecetox%2Fbioconductor_msnbase_centroid%2Fbioconductor_msnbase_centroid%2F2.36.0%2Bgalaxy2
       description: centroid raw profile-mode MS data
-    - name: bioconductor-msnbase smooth chromatogram
-      version: 2.36.0+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Frecetox%2Fbioconductor_msnbase_smooth_chromatogram%2Fbioconductor_msnbase_smooth_chromatogram%2F2.36.0%2Bgalaxy1
-      description: smooth consecutive spectra using a moving window filter (combineSpectraMovingWindow)
     - name: bioconductor-msnbase smooth mz
-      version: 2.36.0+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Frecetox%2Fbioconductor_msnbase_smooth_mz%2Fbioconductor_msnbase_smooth_mz%2F2.36.0%2Bgalaxy1
+      version: 2.36.0+galaxy2
+      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Frecetox%2Fbioconductor_msnbase_smooth_mz%2Fbioconductor_msnbase_smooth_mz%2F2.36.0%2Bgalaxy2
       description: smooth raw MS data in mass-to-charge ratio domain
     - name: MFAssignR FindRecalSeries
       version: 1.1.2+galaxy2
@@ -1487,10 +1495,6 @@ tools:
       version: 0.1.0+camera1.48.0-galaxy3
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fworkflow4metabolomics%2Fcamera_groupfwhm%2FCAMERA_groupFWHM%2F0.1.0%2Bcamera1.48.0-galaxy3
       description: Group peaks into pseudospectra-groups
-    - name: Heatmap
-      version: 2.2.2+galaxy1
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fethevenot%2Fheatmap%2FHeatmap%2F2.2.2%2Bgalaxy1
-      description: Heatmap of the dataMatrix
     - name: bioconductor-mzR convert
       version: 2.44.0+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Frecetox%2Fbioconductor_mzr%2Fbioconductor_mzr_convert%2F2.44.0%2Bgalaxy0
@@ -1779,10 +1783,6 @@ tools:
       version: 4.4.0+galaxy0
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fworkflow4metabolomics%2Fxcms_plot_raw%2Fxcms_plot_raw%2F4.4.0%2Bgalaxy0
       description: Plot raw data filtered by m/z range and retention time (RT) range
-    - name: xcms plot eic
-      version: 4.4.0+galaxy0
-      link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fworkflow4metabolomics%2Fxcms_plot_eic%2Fxcms_plot_eic%2F4.4.0%2Bgalaxy0
-      description: Plot the extracted ion chromatogram (EIC) from mzML file
     - name: xcms refineChromPeaks (refine)
       version: 3.12.0+galaxy3
       link: /tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fworkflow4metabolomics%2Fxcms_refine%2Fabims_xcms_refine%2F3.12.0%2Bgalaxy3

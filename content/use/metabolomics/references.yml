@@ -1204,6 +1204,7 @@ references:
           - name: Ecoli-O157-H7-Sakai
           - name: Salm-enterica-Newport
           - name: SARS-CoV-2 isolate Wuhan-Hu-1, complete genome (NC_045512)
+          - name: Oncorhynchus mykiss (ASM5762802v1)
           - name: Salmonella enterica (NC_016810.1)
           - name: S.enterica_NC_016810.1
           - name: Arabidopsis thaliana

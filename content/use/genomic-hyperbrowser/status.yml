@@ -1,32 +1,65 @@
 schema_version: 1
 platform_url: http://hyperbrowser.uio.no/hb/
-last_checked: "2026-12-16T01:18:43Z"
+last_checked: "2026-12-26T01:17:36Z"
 last_success: "2025-11-25T19:42:16Z"
-consecutive_failures: 1
+consecutive_failures: 11
 last_request:
     ok: false
     http_status: 503
-    response_time_ms: 1167
+    response_time_ms: 1170
     error: HTTP 503
 observed:
-    status: up
-    since: "2025-11-25T19:42:16Z"
+    status: down
+    since: "2026-12-18T01:20:42Z"
 public:
-    status: checking
-    since: "2026-12-16T01:18:43Z"
-current_release: null
+    status: down
+    since: "2026-12-26T01:17:36Z"
+current_release: false
 counts:
     tools: null
     genomes: null
 steps:
     version:
         last_success: "2025-11-25T19:42:16Z"
-        last_checked: "2026-12-16T01:18:43Z"
+        last_checked: "2026-12-26T01:17:36Z"
 transitions:
+    - time: "2026-12-26T01:17:36Z"
+      from: checking
+      to: down
     - time: "2026-12-16T01:18:43Z"
       from: up
       to: checking
 failures:
+    - time: "2026-12-26T01:17:36Z"
+      step: version
+      error: HTTP 503
+    - time: "2026-12-25T01:17:43Z"
+      step: version
+      error: HTTP 503
+    - time: "2026-12-24T01:18:25Z"
+      step: version
+      error: HTTP 503
+    - time: "2026-12-23T01:18:16Z"
+      step: version
+      error: HTTP 503
+    - time: "2026-12-22T01:19:22Z"
+      step: version
+      error: HTTP 503
+    - time: "2026-12-21T01:23:21Z"
+      step: version
+      error: HTTP 503
+    - time: "2026-12-20T01:18:01Z"
+      step: version
+      error: HTTP 503
+    - time: "2026-12-19T01:18:49Z"
+      step: version
+      error: HTTP 503
+    - time: "2026-12-18T01:20:42Z"
+      step: version
+      error: HTTP 503
+    - time: "2026-12-17T01:17:32Z"
+      step: version
+      error: HTTP 503
     - time: "2026-12-16T01:18:43Z"
       step: version
       error: HTTP 503

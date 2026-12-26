@@ -1,12 +1,12 @@
 schema_version: 1
 platform_url: https://galaxy.hcemm.eu
-last_checked: "2026-12-16T01:18:43Z"
-last_success: "2026-12-16T01:18:43Z"
+last_checked: "2026-12-26T01:17:36Z"
+last_success: "2026-12-26T01:17:36Z"
 consecutive_failures: 0
 last_request:
     ok: true
     http_status: 200
-    response_time_ms: 901
+    response_time_ms: 611
     error: null
 observed:
     status: up
@@ -20,15 +20,15 @@ counts:
     genomes: 7458
 steps:
     version:
-        last_checked: "2026-12-16T01:18:43Z"
-        last_success: "2026-12-16T01:18:43Z"
+        last_checked: "2026-12-26T01:17:36Z"
+        last_success: "2026-12-26T01:17:36Z"
     tools:
-        last_checked: "2026-12-16T01:18:43Z"
-        last_success: "2026-12-16T01:18:43Z"
+        last_checked: "2026-12-26T01:17:36Z"
+        last_success: "2026-12-26T01:17:36Z"
         count: 333
     references:
-        last_checked: "2026-12-16T01:18:43Z"
-        last_success: "2026-12-16T01:18:43Z"
+        last_checked: "2026-12-26T01:17:36Z"
+        last_success: "2026-12-26T01:17:36Z"
         count: 7458
 transitions: []
 failures: []
