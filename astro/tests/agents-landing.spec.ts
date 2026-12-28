@@ -1,8 +1,8 @@
 import { test, expect, type Page } from '@playwright/test';
 
 /**
- * /agents/ -- unified, zero-distraction setup page: compact header, 6 harness
- * tabs immediately above the fold (Claude Code, Codex CLI, Antigravity, Orbit,
+ * /agents/ -- the hosted connection first (hero with an example chat, setup per
+ * app, supported sites), then the guides for running it locally: 6 harness tabs (Claude Code, Codex CLI, Antigravity, Orbit,
  * Claude Desktop, Pi / Cursor / Other), each rendering a self-contained
  * Step A -> Step B -> Step C checklist, followed by the plugin summary and
  * modest footer cards (/agents/stack/, /tools/user-defined-tools/, /agents/orbit/).
@@ -16,7 +16,7 @@ const selectedGuide = (page: Page) => page.locator('[data-harness-guides] [data-
 const visiblePanels = (page: Page) => page.locator('[data-harness-guides] [data-guide-panel]:not([hidden])');
 
 test.describe('Agents setup page (/agents/)', () => {
-  test('renders compact header, 6 harness tabs above the fold, self-contained A/B/C steps, and footer links', async ({
+  test('renders the hosted setup, then 6 harness tabs, self-contained A/B/C steps, and footer links', async ({
     page,
   }) => {
     const errors: string[] = [];
@@ -26,7 +26,11 @@ test.describe('Agents setup page (/agents/)', () => {
     expect(response?.status()).toBe(200);
 
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('h1')).toContainText('AI agent');
+    await expect(page.locator('h1')).toContainText('Your Galaxy analyses, in conversation');
+    const [connectTop, localTop] = await page
+      .locator('#connect, #local')
+      .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
+    expect(connectTop).toBeLessThan(localTop);
     await expect(page.locator('.page-header')).toHaveCount(0);
     await expect(page.locator('[data-agent-shells]')).toHaveCount(0);
     await expect(page.locator('#table-of-contents')).toHaveCount(0);
@@ -64,6 +68,29 @@ test.describe('Agents setup page (/agents/)', () => {
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /galaxy_logo/);
 
     expect(errors).toEqual([]);
+  });
+
+  test('hosted setup shows one app at a time, by mouse and keyboard, with copyable commands', async ({ page }) => {
+    await page.goto('/agents/');
+    const panels = page.locator('.hg-panel:visible');
+    const commands = {
+      'Claude Code': '/plugin marketplace add galaxyproject/galaxy-hosted-plugin',
+      Codex: 'codex plugin marketplace add galaxyproject/galaxy-hosted-plugin',
+      ChatGPT: 'galaxy-chatgpt',
+      Grok: 'galaxyproject/galaxy-hosted-plugin#plugins/galaxy-grok',
+      Other: 'https://mcp.galaxyproject.org/mcp',
+    };
+    await expect(panels).toHaveCount(1);
+    await expect(panels).toContainText('Add marketplace');
+    for (const [app, text] of Object.entries(commands)) {
+      await page.getByRole('radio', { name: app, exact: true }).check();
+      await expect(panels).toHaveCount(1);
+      await expect(panels).toContainText(text);
+    }
+    await expect(panels.locator('.code-copy')).toBeVisible();
+    await page.keyboard.press('ArrowLeft');
+    await expect(page.getByRole('radio', { name: 'Grok', exact: true })).toBeChecked();
+    await expect(panels).toContainText('grok plugin install');
   });
 
   test('tabs switch panels, update URL hash, and support keyboard navigation', async ({ page }) => {

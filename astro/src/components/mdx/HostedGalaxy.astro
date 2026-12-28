@@ -1,0 +1,584 @@
+---
+/**
+ * HostedGalaxy: the first part of /agents/, for the hosted connection at
+ * mcp.galaxyproject.org: hero with an example chat, what an assistant can do,
+ * setup per app and the supported Galaxy sites. Rendered by <HarnessGuides>,
+ * above the guides for running galaxy-mcp locally, so that the generated
+ * content/agents/index.md needs no change.
+ *
+ * The app picker is a set of radio buttons and works without JavaScript.
+ */
+const HOST = 'https://mcp.galaxyproject.org';
+const PLUGIN = 'https://github.com/galaxyproject/galaxy-hosted-plugin';
+
+/* Genes with adjusted p < 0.1 and |log2 fold change| > 0.5: DESeq2 on the counts of Zenodo record 14056162. */
+const genes: [name: string, log2fc: number][] = [
+  ['BNA4', 1.96],
+  ['BAT2', 1.62],
+  ['YEF3', -0.54],
+  ['TEF4', -0.58],
+  ['TDH2', -0.64],
+  ['LEU1', -0.88],
+  ['SSB1', -0.96],
+  ['GDH1', -1.32],
+  ['VTC4', -1.37],
+  ['VTC3', -1.42],
+  ['snR54', -1.44],
+  ['PHO84', -1.95],
+  ['PHO5', -2.15],
+  ['CHD1', -7.18],
+];
+const MIN = -8;
+const MAX = 2.6;
+const pct = (v: number) => ((v - MIN) / (MAX - MIN)) * 100;
+const label = (v: number) => (v > 0 ? '+' : '−') + Math.abs(v).toFixed(2);
+
+const features = [
+  { title: 'Find your work', body: 'Look up histories and datasets by name, across the Galaxy sites you connect.' },
+  { title: 'Run tools and workflows', body: 'Jobs run on your Galaxy site, with your account and quota.' },
+  {
+    title: 'Read the results',
+    body: 'The assistant reads tables and text, and can plot them. Open PDF and HTML reports in Galaxy.',
+  },
+];
+
+const apps = [
+  { id: 'claude', name: 'Claude' },
+  { id: 'claude-code', name: 'Claude Code' },
+  { id: 'codex', name: 'Codex' },
+  { id: 'chatgpt', name: 'ChatGPT' },
+  { id: 'grok', name: 'Grok' },
+  { id: 'other', name: 'Other' },
+];
+
+const sites = [
+  { name: 'Galaxy US', host: 'usegalaxy.org' },
+  { name: 'Europe', host: 'usegalaxy.eu' },
+  { name: 'Australia', host: 'usegalaxy.org.au' },
+  { name: 'France', host: 'usegalaxy.fr' },
+  { name: 'Canada', host: 'usegalaxy.ca' },
+  { name: 'CFDE', host: 'galaxy.cfdeworkspace.org' },
+  { name: 'Test server', host: 'test.galaxyproject.org' },
+];
+---
+
+<section class="ag-top not-prose">
+  <div class="ag-top__hero focus-scope-dark">
+    <div class="ag-top__grid bg-grid-dark" aria-hidden="true"></div>
+    <div class="ag-top__inner hg-hero">
+      <div class="hg-hero__text">
+        <h1 class="ag-top__title">Your Galaxy analyses, <em>in conversation</em></h1>
+        <p class="ag-top__lede">
+          Browse histories, run tools and read results from your AI agent or chat. Jobs run on your Galaxy site.
+        </p>
+        <div class="hg-hero__actions">
+          <a class="hg-go" href="#connect">Get started</a>
+          <a class="hg-alt" href="#local">Run it on your own computer</a>
+        </div>
+        <p class="hg-hero__apps">Claude · ChatGPT · Codex · Grok</p>
+      </div>
+
+      <figure class="hg-demo">
+        <div class="hg-chat">
+          <p class="hg-chat__ask">
+            Which genes change between the two conditions in my yeast RNA-seq history? Plot the significant ones.
+          </p>
+          <p class="hg-chat__used">Used Galaxy · read “Annotate DESeq2/DEXSeq output tables on dataset 5 and 6”</p>
+          <p class="hg-chat__say">
+            <strong>14 genes</strong> pass adjusted p &lt; 0.1 and |log<sub>2</sub>FC| &gt; 0.5: 12 down, 2 up.
+          </p>
+          <div class="hg-plot">
+            <p class="hg-plot__title">log<sub>2</sub> fold change, changed vs. reference</p>
+            <ul class="hg-plot__rows">
+              {genes.map(([name, v]) => <li>
+                <span class="hg-plot__gene">{name}</span>
+                <span class="hg-plot__track" style={`--zero: ${pct(0).toFixed(2)}%`}>
+                  <span
+                    class:list={['hg-plot__bar', v > 0 && 'is-up']}
+                    style={`left: ${pct(Math.min(v, 0)).toFixed(2)}%; width: ${(pct(Math.abs(v)) - pct(0)).toFixed(2)}%`}
+                  ></span>
+                </span>
+                <span class="hg-plot__value">{label(v)}</span>
+              </li>)}
+            </ul>
+          </div>
+        </div>
+        <figcaption>
+          Example with real results: DESeq2 on usegalaxy.org, counts from
+          <a href="https://zenodo.org/records/14056162">Zenodo</a>.
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="ag-band hg-band not-prose" aria-labelledby="what-it-does">
+  <h2 id="what-it-does">What your assistant can do</h2>
+  <ul class="hg-features">
+    {features.map((f) => <li>
+      <h3>{f.title}</h3>
+      <p>{f.body}</p>
+    </li>)}
+  </ul>
+</section>
+
+<section class="ag-band ag-band--white hg-band not-prose" aria-labelledby="connect">
+  <h2 id="connect">Set up in a minute</h2>
+  <ol class="hg-steps">
+    <li>
+      <h3>Add Galaxy to your app</h3>
+      <div class="hg-setup">
+        <fieldset class="hg-apps">
+          <legend>Your app</legend>
+          {apps.map((a, i) => <label>
+            <input type="radio" name="hosted-app" value={a.id} checked={i === 0} />
+            <span>{a.name}</span>
+          </label>)}
+        </fieldset>
+
+        <div class="hg-panel" data-app="claude">
+          <ol>
+            <li>Click <strong>Customize</strong>, then <strong>Plugins → Add → Add marketplace</strong>.</li>
+            <li>
+              Enter <code>galaxyproject/galaxy-hosted-plugin</code>, click <strong>Sync</strong>, then
+              <strong>Add</strong> next to Galaxy.
+            </li>
+            <li>Connect Galaxy in the plugin's <strong>Connectors</strong> tab.</li>
+          </ol>
+        </div>
+        <div class="hg-panel" data-app="claude-code">
+          <pre data-copy><code>/plugin marketplace add galaxyproject/galaxy-hosted-plugin
+/plugin install galaxy-plugin@galaxy-plugins</code></pre>
+          <p>Then run <code>/mcp</code> to sign in.</p>
+        </div>
+        <div class="hg-panel" data-app="codex">
+          <pre data-copy><code>codex plugin marketplace add galaxyproject/galaxy-hosted-plugin
+codex plugin add galaxy-plugin@galaxy-plugins</code></pre>
+          <p>Sign in with <code>codex mcp login galaxy</code> if asked.</p>
+        </div>
+        <div class="hg-panel" data-app="chatgpt">
+          <ol>
+            <li>Turn on <strong>Developer mode</strong>.</li>
+            <li>Create an app: URL <code>{HOST}/mcp</code>, OAuth, client ID <code>galaxy-chatgpt</code>.</li>
+          </ol>
+          <p><a href={`${PLUGIN}#chatgpt-web`}>Full ChatGPT steps, with the Galaxy skill</a></p>
+        </div>
+        <div class="hg-panel" data-app="grok">
+          <pre data-copy><code>grok plugin install 'galaxyproject/galaxy-hosted-plugin#plugins/galaxy-grok'</code></pre>
+          <p>
+            Sign in from <code>/mcps</code>. Using Grok.com?
+            <a href={`${PLUGIN}/blob/main/docs/grok.md`}>See the guide</a>.
+          </p>
+        </div>
+        <div class="hg-panel" data-app="other">
+          <p>Add a remote MCP server:</p>
+          <pre data-copy><code>{HOST}/mcp</code></pre>
+        </div>
+      </div>
+    </li>
+    <li>
+      <h3>Connect your Galaxy site</h3>
+      <p>
+        Choose it on the <code>mcp.galaxyproject.org</code> page your app opens. Then sign in with your Galaxy account
+        where the site offers it, or paste your API key.
+      </p>
+      <ul class="hg-sites">
+        {sites.map((s) => <li>
+          <a href={`https://${s.host}`}>{s.name} <span>{s.host}</span></a>
+        </li>)}
+      </ul>
+      <p><a href={`${HOST}/support#request-site`}>Request another site</a></p>
+    </li>
+    <li>
+      <h3>Ask</h3>
+      <p class="hg-try">“Show my recent Galaxy histories.”</p>
+      <p>To add a site or disconnect, ask to “manage my Galaxy connections”.</p>
+    </li>
+  </ol>
+  <p class="hg-fine">
+    For non-sensitive research data only. Requested content passes through this service to your AI provider; do not
+    connect clinical, regulated or identifiable human data, and check results yourself.
+    <a href={`${HOST}/privacy`}>Privacy</a> · <a href={`${HOST}/terms`}>Terms</a> ·
+    <a href={`${HOST}/support`}>Support</a> ·
+    <a href={PLUGIN}>GitHub</a>
+  </p>
+</section>
+
+<style>
+  .hg-hero {
+    display: grid;
+    gap: 2.25rem;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .hg-hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 3.5rem;
+    }
+  }
+
+  .hg-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-top: 1.6rem;
+  }
+
+  .hg-go {
+    padding: 0.6rem 1.3rem;
+    border-radius: 0.5rem;
+    background: var(--ag-gold);
+    color: var(--ag-dark);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .hg-go:hover {
+    background: var(--color-galaxy-gold-dark, #d19e00);
+  }
+
+  .hg-alt {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .hg-hero__apps {
+    margin: 1.4rem 0 0;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.95rem;
+  }
+
+  .hg-demo {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .hg-demo figcaption {
+    margin-top: 0.7rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.85rem;
+  }
+
+  .hg-demo figcaption a {
+    color: #fff;
+    text-decoration: underline;
+  }
+
+  .hg-chat {
+    padding: 1.15rem 1.25rem 1.25rem;
+    border-radius: 0.85rem;
+    background: #fff;
+    color: var(--ag-dark);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  }
+
+  .hg-chat p {
+    margin: 0;
+  }
+
+  .hg-chat .hg-chat__ask {
+    width: fit-content;
+    max-width: 88%;
+    margin-left: auto;
+    padding: 0.65rem 0.95rem;
+    border-radius: 0.85rem 0.85rem 0.2rem;
+    background: var(--color-light-bg, #edf4fa);
+  }
+
+  .hg-chat .hg-chat__used {
+    margin-top: 0.85rem;
+    color: var(--color-galaxy-grey, #58585a);
+    font-size: 0.82rem;
+  }
+
+  .hg-chat .hg-chat__say {
+    margin-top: 0.35rem;
+  }
+
+  .hg-plot {
+    margin-top: 0.8rem;
+    padding: 0.8rem 0.95rem;
+    border: 1px solid color-mix(in srgb, var(--ag-primary) 16%, transparent);
+    border-radius: 0.6rem;
+  }
+
+  .hg-plot .hg-plot__title {
+    margin-bottom: 0.45rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .hg-plot__rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.76rem;
+    line-height: 1.35;
+  }
+
+  .hg-plot__rows li {
+    display: grid;
+    grid-template-columns: 3.1rem minmax(0, 1fr) 2.8rem;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .hg-plot__value {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hg-plot__track {
+    position: relative;
+    height: 1.02rem;
+    background: linear-gradient(#9aa5b1, #9aa5b1) var(--zero) 0 / 1px 100% no-repeat;
+  }
+
+  .hg-plot__bar {
+    position: absolute;
+    top: 0.16rem;
+    bottom: 0.16rem;
+    border-radius: 2px 0 0 2px;
+    background: #2f6ea5;
+  }
+
+  .hg-plot__bar.is-up {
+    border-radius: 0 2px 2px 0;
+    background: #c2571a;
+  }
+
+  .hg-band h2 {
+    font-weight: 700;
+  }
+
+  .hg-band h3 {
+    margin: 0 0 0.4rem;
+    color: var(--ag-dark);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .hg-band p {
+    max-width: 46rem;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .hg-band a:not(.hg-sites a) {
+    color: var(--ag-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .hg-band code {
+    padding: 0.1rem 0.35rem;
+    border-radius: 0.25rem;
+    background: color-mix(in srgb, var(--ag-primary) 9%, transparent);
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+
+  .hg-band pre {
+    margin: 0;
+    padding: 0.9rem 5.5rem 0.9rem 1.1rem;
+    border-radius: 0.5rem;
+    background: var(--ag-dark);
+    color: #fff;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+  }
+
+  .hg-band pre code {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  .hg-features {
+    display: grid;
+    gap: 1.5rem 2.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 760px) {
+    .hg-features {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .hg-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: hg;
+  }
+
+  .hg-steps > li {
+    position: relative;
+    counter-increment: hg;
+    padding-left: 3.1rem;
+  }
+
+  .hg-steps > li + li {
+    margin-top: 2rem;
+  }
+
+  .hg-steps > li::before {
+    content: counter(hg);
+    position: absolute;
+    top: -0.15rem;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 999px;
+    background: var(--ag-primary);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .hg-setup {
+    margin-top: 0.8rem;
+    padding: 1.1rem 1.25rem 1.3rem;
+    border: 1px solid var(--ag-line);
+    border-radius: 0.65rem;
+    background: color-mix(in srgb, var(--color-light-bg, #edf4fa) 48%, #fff);
+  }
+
+  .hg-apps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 1.1rem;
+    padding: 0;
+    border: 0;
+  }
+
+  .hg-apps legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .hg-apps label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .hg-apps input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .hg-apps span {
+    display: block;
+    padding: 0.4rem 0.95rem;
+    border: 1px solid color-mix(in srgb, var(--ag-primary) 30%, transparent);
+    border-radius: 0.5rem;
+    background: #fff;
+    color: var(--ag-dark);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .hg-apps input:checked + span {
+    border-color: var(--ag-primary);
+    background: var(--ag-primary);
+    color: #fff;
+  }
+
+  .hg-apps input:focus-visible + span {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-focus-inner);
+  }
+
+  .hg-panel {
+    display: none;
+  }
+
+  .hg-setup:has(input[value='claude']:checked) [data-app='claude'],
+  .hg-setup:has(input[value='claude-code']:checked) [data-app='claude-code'],
+  .hg-setup:has(input[value='codex']:checked) [data-app='codex'],
+  .hg-setup:has(input[value='chatgpt']:checked) [data-app='chatgpt'],
+  .hg-setup:has(input[value='grok']:checked) [data-app='grok'],
+  .hg-setup:has(input[value='other']:checked) [data-app='other'] {
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .hg-panel ol {
+    margin: 0;
+    padding-left: 1.3rem;
+    list-style: decimal;
+    line-height: 1.6;
+  }
+
+  .hg-panel li + li {
+    margin-top: 0.35rem;
+  }
+
+  .hg-sites {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.9rem 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hg-sites a {
+    display: block;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--ag-line);
+    border-radius: 0.5rem;
+    background: #fff;
+    color: var(--ag-dark);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .hg-sites a:hover {
+    border-color: var(--ag-primary);
+  }
+
+  .hg-sites span {
+    margin-left: 0.3rem;
+    color: var(--color-galaxy-grey, #58585a);
+    font-weight: 400;
+  }
+
+  .hg-band .hg-try {
+    margin-bottom: 0.3rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .hg-band .hg-fine {
+    max-width: 64rem;
+    margin-top: 2.25rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--ag-line);
+    color: var(--color-galaxy-grey, #58585a);
+    font-size: 0.9rem;
+  }
+</style>

@@ -1,7 +1,8 @@
 ---
 /**
- * HarnessGuides: compact header + 6-tab harness selector + numbered Step 1/2/3
- * cards for /agents/.
+ * HarnessGuides: the hosted connection (<HostedGalaxy>), then a 6-tab harness
+ * selector + numbered Step 1/2/3 cards for running Galaxy's MCP server locally,
+ * for /agents/.
  *
  * Without JavaScript every panel is visible, stacked, and tabs are plain
  * anchors. With JavaScript one panel shows at a time, URL hash tracks selection
@@ -9,6 +10,7 @@
  * panel at the matching sub-heading.
  */
 import bandsCss from '../agent-pages/bands.css?raw';
+import HostedGalaxy from './HostedGalaxy.astro';
 import { harnessIcons } from '../agent-pages/harness-icons';
 
 const tabs = [
@@ -23,20 +25,14 @@ const tabs = [
 
 <style is:global set:html={bandsCss}></style>
 
-<section class="ag-top not-prose">
-  <div class="ag-top__hero">
-    <div class="ag-top__grid bg-grid-dark" aria-hidden="true"></div>
-    <div class="ag-top__inner">
-      <h1 class="ag-top__title">Use Galaxy from your <em>AI agent</em></h1>
-      <p class="ag-top__lede">
-        Follow Steps 1–4 below — every tool, workflow, and custom container runs as a tracked job in your Galaxy
-        history.
-      </p>
-    </div>
-  </div>
-</section>
+<HostedGalaxy />
 
 <div class="ag-band ag-band--guides">
+  <h2 id="local">Run it on your own computer</h2>
+  <p class="hguides__intro">
+    Use this instead of the hosted connection to keep your API key on your machine, connect to any Galaxy server, or add
+    more Galaxy skills. Follow Steps 1–4 below.
+  </p>
   <div class="hguides" data-harness-guides>
     <div class="hstep hstep--picker not-prose">
       <div class="hstep__badge" aria-hidden="true">1</div>
@@ -162,6 +158,10 @@ const tabs = [
   .prose .ag-band--guides {
     padding-top: 2.25rem;
     padding-bottom: 3.25rem;
+  }
+
+  .prose .hguides__intro {
+    margin: -0.75rem 0 1.5rem;
   }
 
   .hguides {
