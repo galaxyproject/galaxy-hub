@@ -2,7 +2,7 @@
 # THIS FILE IS AUTO-GENERATED. DO NOT EDIT MANUALLY.
 # To update, run: python3 scripts/update-tools.py --server https://usegalaxy.eu --name "European Galaxy" --output content/eu/tools/index.md
 title: European Galaxy Tools
-description: "4740 tools and counting"
+description: "4749 tools and counting"
 ---
 
 
@@ -867,6 +867,7 @@ description: "4740 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=busco" target="_top" title="Assess genome assembly and annotation completeness">Busco</a>
 <a href="https://usegalaxy.eu/root?tool_id=cpat" target="_top" title="coding potential assessment">CPAT</a>
 <a href="https://usegalaxy.eu/root?tool_id=cctyper" target="_top" title="detect, annotate and subtype CRISPR-Cas loci">CRISPRCasTyper</a>
+<a href="https://usegalaxy.eu/root?tool_id=crispresso2" target="_top" title="analysis of genome editing outcomes from deep sequencing data">CRISPResso2</a>
 <a href="https://usegalaxy.eu/root?tool_id=haplotype_window_caller" target="_top" title="read whole haplotypes off spanning reads and name them by their own content">Call window haplotypes</a>
 <a href="https://usegalaxy.eu/root?tool_id=picrust_categorize" target="_top" title="by collapsing hierarchical data to a specified functional level">Categorize</a>
 <a href="https://usegalaxy.eu/root?tool_id=chipseeker" target="_top" title="for ChIP peak annotation and visualization">ChIPseeker</a>
@@ -2281,6 +2282,10 @@ description: "4740 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=sopa_report" target="_top" title="Generate HTML quality control report">SOPA Report</a>
 <a href="https://usegalaxy.eu/root?tool_id=sopa_resolve" target="_top" title="patch conflicts in segmented data">SOPA Resolve</a>
 <a href="https://usegalaxy.eu/root?tool_id=sopa_segmentation" target="_top" title="Perform cell segmentation on patches">SOPA Segmentation</a>
+<a href="https://usegalaxy.eu/root?tool_id=sainsc_celltype" target="_top" title="compute cell-type signatures, assign cell types, detect local maxima, and export AnnData">Sainsc Cell Typing</a>
+<a href="https://usegalaxy.eu/root?tool_id=sainsc_io" target="_top" title="read spatial transcriptomics data into LazyKDE HDF5 or binned AnnData">Sainsc IO</a>
+<a href="https://usegalaxy.eu/root?tool_id=sainsc_plot" target="_top" title="visualize gene counts, KDE, histograms, local maxima, cell-type maps, and assignment scores">Sainsc Plot</a>
+<a href="https://usegalaxy.eu/root?tool_id=sainsc_preprocess" target="_top" title="ROI selection, gene filtering, kernel density estimation (KDE), and background filtering">Sainsc Preprocess</a>
 <a href="https://usegalaxy.eu/root?tool_id=scanpy_inspect" target="_top" title="">Scanpy Inspect and manipulate</a>
 <a href="https://usegalaxy.eu/root?tool_id=scanpy_cluster_reduce_dimension" target="_top" title="and infer trajectories">Scanpy cluster, embed</a>
 <a href="https://usegalaxy.eu/root?tool_id=scanpy_filter" target="_top" title="mark and subsample">Scanpy filter</a>
@@ -2318,6 +2323,8 @@ description: "4740 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=sccellfie_plotting" target="_top" title="visualize differential analysis, metabolic task, and expression results">scCellFie plotting</a>
 <a href="https://usegalaxy.eu/root?tool_id=scdblfinder" target="_top" title="detect doublets in single-cell RNA-seq data">scDblFinder</a>
 <a href="https://usegalaxy.eu/root?tool_id=scran_normalize" target="_top" title="Normalize raw counts expression values using deconvolution size factors">scran_normalize</a>
+<a href="https://usegalaxy.eu/root?tool_id=scvi_integrate" target="_top" title="batch integration, normalization, differential expression, and label transfer with scVI and scANVI">scvi-tools Integrate</a>
+<a href="https://usegalaxy.eu/root?tool_id=scvi_spatial" target="_top" title="spatial transcriptomics deconvolution and background denoising with DestVI and resolVI">scvi-tools Spatial</a>
 <a href="https://usegalaxy.eu/root?tool_id=velocyto_cli" target="_top" title="pre-process data for the analysis of RNA velocity">velocyto CLI</a>
 
 </div>
@@ -2784,6 +2791,7 @@ description: "4740 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=aldex2" target="_top" title="differential abundance analysis">ALDEx2</a>
 <a href="https://usegalaxy.eu/root?tool_id=ancombc" target="_top" title="differential abundance analysis">ANCOM-BC</a>
 <a href="https://usegalaxy.eu/root?tool_id=phyloseq_add_rank_names" target="_top" title="Add taxonomy rank names to a phyloseq object">Add Rank Names to Phyloseq Object</a>
+<a href="https://usegalaxy.eu/root?tool_id=bacphlip" target="_top" title="predict bacteriophage lifestyle">BACPHLIP</a>
 <a href="https://usegalaxy.eu/root?tool_id=humann_barplot" target="_top" title="stratified HUMAnN features">Barplot</a>
 <a href="https://usegalaxy.eu/root?tool_id=bigscape" target="_top" title="Construct sequence similarity networks of BGCs and group them into GCF">BiG-SCAPE</a>
 <a href="https://usegalaxy.eu/root?tool_id=binette" target="_top" title="Binning refinement tool">Binette</a>
@@ -4963,6 +4971,7 @@ description: "4740 tools and counting"
 <a href="https://usegalaxy.eu/root?tool_id=interactive_tool_metashark" target="_top" title="Metadata Shiny Automated Resource and Knowledge">metashark</a>
 <a href="https://usegalaxy.eu/root?tool_id=interactive_tool_metashrimps" target="_top" title="Metadata Shiny for Retroactive Information Management and Production of data paper Sketches">metashrimps</a>
 <a href="https://usegalaxy.eu/root?tool_id=interactive_tool_miadash" target="_top" title="Interactive dashboard for the analysis and exploration of microbiome data">miaDash</a>
+<a href="https://usegalaxy.eu/root?tool_id=pvacview" target="_top" title="Visualize neoantigen candidates for prioritization and selection in developing personalized cancer vaccines">pVACview</a>
 <a href="https://usegalaxy.eu/root?tool_id=interactive_tool_pampa" target="_top" title="Performance Indicators of Marine Protected Areas for the management of coastal ecosystems, resources and their uses">pampa</a>
 <a href="https://usegalaxy.eu/root?tool_id=interactive_tool_radiant" target="_top" title="Data analytics using Radiant R Shiny app">radiant</a>
 <a href="https://usegalaxy.eu/root?tool_id=interactive_tool_tadviewer" target="_top" title="interactive table viewer with SQL enginer for filtering">tadviewer</a>
