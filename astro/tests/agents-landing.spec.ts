@@ -15,10 +15,8 @@ const guidesMounted = (page: Page) =>
 const selectedGuide = (page: Page) => page.locator('[data-harness-guides] [data-guide-tab][aria-selected="true"]');
 const visiblePanels = (page: Page) => page.locator('[data-harness-guides] [data-guide-panel]:not([hidden])');
 
-test.describe('Agents setup page (/agents/)', () => {
-  test('renders the hosted setup, then 6 harness tabs, self-contained A/B/C steps, and footer links', async ({
-    page,
-  }) => {
+test.describe('Agents setup pages (/agents/, /agents/local/)', () => {
+  test('/agents/local/ renders 6 harness tabs, self-contained steps, and footer links', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
 

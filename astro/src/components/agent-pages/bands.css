@@ -555,7 +555,7 @@
   }
 }
 
-/* Widen all bands on /agents/ so the page uses modern monitor width cleanly. */
+/* Widen all bands on /agents/ and /agents/local/ so they use modern monitor width cleanly. */
 .prose .ag-top ~ .ag-band {
   padding-left: max(1.5rem, calc((100% + 3rem - 84rem) / 2));
   padding-right: max(1.5rem, calc((100% + 3rem - 84rem) / 2));
