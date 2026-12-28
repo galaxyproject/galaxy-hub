@@ -1,8 +1,8 @@
 import { test, expect, type Page } from '@playwright/test';
 
 /**
- * /agents/ -- the hosted connection only: hero with example conversations and
- * three steps. /agents/local/ -- the guides for running it on your own computer: 6
+ * /agents/ -- the hosted connection only: hero with example recordings and
+ * two steps. /agents/local/ -- the guides for running it on your own computer: 6
  * harness tabs (Claude Code, Codex CLI, Antigravity, Orbit, Claude Desktop,
  * Pi / Cursor / Other), each with its own steps. Old /agents/#guide-<id> links
  * go on to /agents/local/.
@@ -174,7 +174,9 @@ test.describe('Agents setup pages (/agents/, /agents/local/)', () => {
   test('/agents/ holds only the hosted setup, with one link to the local guides', async ({ page }) => {
     await page.goto('/agents/');
     await expect(page.locator('h1')).toContainText('Your Galaxy analyses, in conversation');
-    await expect(page.locator('.hg-steps > li')).toHaveCount(3);
+    await expect(page.getByRole('heading', { name: 'Connect in two steps' })).toBeVisible();
+    await expect(page.locator('.hg-steps > li')).toHaveCount(2);
+    await expect(page.locator('.hg-ask')).toContainText('Show my recent Galaxy histories.');
     await expect(page.locator('[data-harness-guides]')).toHaveCount(0);
     await expect(page.locator('article a[href="/agents/local/"], .hg-hero a[href="/agents/local/"]')).toHaveCount(1);
   });

@@ -1,7 +1,7 @@
 ---
 /**
  * HostedGalaxy: the hosted connection at mcp.galaxyproject.org, for /agents/:
- * hero with example recordings, then setup in three steps.
+ * hero with example recordings, then setup in two steps.
  *
  * The app picker is a set of radio buttons and works without JavaScript.
  */
@@ -55,7 +55,7 @@ const sites = [
 </section>
 
 <section class="ag-band ag-band--white hg-band not-prose" aria-labelledby="connect">
-  <h2 id="connect">Connect in three steps</h2>
+  <h2 id="connect">Connect in two steps</h2>
   <ol class="hg-steps">
     <li>
       <h3>Add Galaxy to your app</h3>
@@ -128,12 +128,11 @@ codex plugin add galaxy-plugin@galaxy-plugins</code></pre>
         <p><a href={`${HOST}/support#request-site`}>Request another site</a></p>
       </details>
     </li>
-    <li>
-      <h3>Ask</h3>
-      <p class="hg-try">“Show my recent Galaxy histories.”</p>
-      <p>To add a site or disconnect, ask to “manage my Galaxy connections”.</p>
-    </li>
   </ol>
+  <p class="hg-ask">
+    Then ask: <strong>“Show my recent Galaxy histories.”</strong> To add a site or disconnect, ask to “manage my Galaxy
+    connections”.
+  </p>
   <p class="hg-fine">
     For non-sensitive research data only. Requested content passes through this service to your AI provider; do not
     connect clinical, regulated or identifiable human data, and check results yourself.
@@ -372,10 +371,9 @@ codex plugin add galaxy-plugin@galaxy-plugins</code></pre>
     line-height: 1.7;
   }
 
-  .hg-band .hg-try {
-    margin-bottom: 0.3rem;
-    font-size: 1.1rem;
-    font-weight: 600;
+  .hg-band .hg-ask {
+    margin-top: 1.5rem;
+    padding-left: 3.1rem;
   }
 
   .hg-band .hg-fine {

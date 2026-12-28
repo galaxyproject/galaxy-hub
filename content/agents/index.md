@@ -1,6 +1,6 @@
 ---
 title: "Use Galaxy from Your AI Agent"
-tease: "Connect Claude, ChatGPT, Codex, Grok and other AI agents to your Galaxy account in three steps."
+tease: "Connect Claude, ChatGPT, Codex, Grok and other AI agents to your Galaxy account in two steps."
 subsites: [all]
 components: true
 autotoc: false
