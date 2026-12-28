@@ -101,6 +101,9 @@ test.describe('Agents setup pages (/agents/, /agents/local/)', () => {
     await page.getByRole('radio', { name: 'Codex', exact: true }).check();
     await expect(page.locator('.hg-panel:visible')).toHaveCount(1);
     await expect(page.locator('.hg-panel:visible')).toContainText('codex plugin add galaxy-plugin');
+    await page.getByRole('radio', { name: 'Run a tool' }).check();
+    await expect(page.locator('.hg-scene:visible')).toContainText('812 reads');
+    await expect(page.locator('.hg-play')).toBeHidden();
     await context.close();
   });
 
@@ -113,12 +116,30 @@ test.describe('Agents setup pages (/agents/, /agents/local/)', () => {
     await expect(scene).toHaveAttribute('data-scene', 'plot', { timeout: 15_000 });
 
     await demo.getByRole('button', { name: 'Pause' }).click();
-    await expect(demo.getByRole('button', { name: 'Play' })).toBeVisible();
+    // Paused, a conversation shows in full and the loop stops.
+    await expect(scene.locator('[data-at]:not(.is-in)')).toHaveCount(0);
     await demo.getByRole('radio', { name: 'Run a tool' }).check();
     await expect(scene).toHaveAttribute('data-scene', 'run');
-    // Paused, a chosen conversation shows in full.
     await expect(scene.locator('[data-at]:not(.is-in)')).toHaveCount(0);
     await expect(scene).toContainText('812 reads');
+
+    // Play starts the chosen conversation, not the next one.
+    await demo.getByRole('button', { name: 'Play' }).click();
+    await expect(scene.locator('[data-at].is-in')).toHaveCount(1);
+    await expect(scene).toHaveAttribute('data-scene', 'run');
+  });
+
+  test('example conversations leave a small phone able to scroll and pause', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto('/agents/');
+    const demo = page.locator('[data-hosted-demo]');
+    const button = demo.getByRole('button', { name: 'Pause' });
+    await button.scrollIntoViewIfNeeded();
+    const [box, card] = [await button.boundingBox(), await demo.locator('.hg-chat').boundingBox()];
+    expect(box!.x + box!.width).toBeLessThanOrEqual(card!.x + card!.width);
+    await expect(demo.locator('.hg-stage')).toHaveCSS('overflow-y', 'hidden');
+    await button.click();
+    await expect(demo.locator('.hg-stage')).toHaveCSS('overflow-y', 'auto');
   });
 
   test('example conversations stand still with reduced motion', async ({ page }) => {

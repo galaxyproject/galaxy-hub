@@ -2,7 +2,8 @@
 /**
  * HostedGalaxyDemo: three real conversations with Claude, played as a loop in
  * the hero of HostedGalaxy. Questions, answers and numbers are quoted from the
- * conversations; parts are left out and the waiting is sped up.
+ * conversations; parts are left out and the waiting is sped up. The lines with
+ * a check mark sum up the calls to Galaxy.
  *
  * Without JavaScript or with reduced motion, each scene shows in full and the
  * radio buttons still switch between them.
@@ -164,9 +165,10 @@ const stats = [
 
   .hg-chat__bar {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0 0.5rem;
     padding: 0.4rem 0.6rem;
     border-bottom: 1px solid color-mix(in srgb, var(--ag-primary) 16%, transparent);
   }
@@ -336,8 +338,12 @@ const stats = [
   /* While it can play, the stage keeps one height and lines come in one by one. */
   .is-live .hg-stage {
     height: 31rem;
+    overflow: hidden;
+  }
+
+  /* Only a paused conversation scrolls, so a swipe over a playing one moves the page. */
+  .is-live.is-paused .hg-stage {
     overflow-y: auto;
-    overscroll-behavior: auto;
   }
 
   .is-live [data-at] {
@@ -353,7 +359,31 @@ const stats = [
     transform: none;
   }
 
+  @media (max-width: 420px) {
+    .hg-play__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .hg-scenes span {
+      padding-inline: 0.5rem;
+    }
+  }
+
   @media print {
+    .hg-chat .hg-stage {
+      height: auto;
+      overflow: visible;
+    }
+
+    .hg-chat [data-at] {
+      opacity: 1;
+      transform: none;
+    }
+
     .hg-demo figcaption,
     .hg-demo figcaption a {
       color: #000;
@@ -394,10 +424,10 @@ const stats = [
       }
     }
 
-    function open(index: number, at = 0) {
+    function open(index: number) {
       current = index;
       radios[index].checked = true;
-      elapsed = at;
+      elapsed = playing ? 0 : Number(radios[index].dataset.length);
       stage.scrollTo({ top: 0, behavior: 'instant' });
       draw();
     }
@@ -420,33 +450,30 @@ const stats = [
       }
     }
 
+    /* Play starts the current scene over; pausing shows all of it, to read. */
     function play() {
-      if (!chat.classList.contains('is-live')) {
-        chat.classList.add('is-live');
-        open(current);
-      }
+      chat.classList.add('is-live');
       playing = true;
+      open(current);
       update();
     }
 
     function pause() {
       playing = false;
+      elapsed = Number(radios[current].dataset.length);
+      draw();
       update();
     }
 
     button.hidden = false;
     button.addEventListener('click', () => (playing ? pause() : play()));
-    radios.forEach((radio, i) =>
-      radio.addEventListener('change', () => {
-        // Paused: show the whole scene. Playing: play it from its start.
-        if (chat.classList.contains('is-live')) open(i, playing ? 0 : Number(radio.dataset.length));
-        else current = i;
-      })
-    );
-    // Someone who scrolls the conversation wants to read it.
-    stage.addEventListener('wheel', pause, { passive: true });
-    stage.addEventListener('touchmove', pause, { passive: true });
-    stage.addEventListener('keydown', pause);
+    radios.forEach((radio, i) => {
+      radio.addEventListener('change', () => open(i));
+      // The loop must not change the choice under someone who is on it with the keyboard.
+      radio.addEventListener('focus', () => {
+        if (playing && radio.matches(':focus-visible')) pause();
+      });
+    });
 
     const seen = new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting;
