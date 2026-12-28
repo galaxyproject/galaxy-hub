@@ -200,7 +200,7 @@ test.describe('Global focus ring', () => {
 
   test('agent band details summary uses an inset dark outline on its white box', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/agents/');
+    await page.goto('/agents/local/');
     const summary = page.locator('.ag-band details > summary').first();
     await tabTo(page, summary, 400);
     await expect

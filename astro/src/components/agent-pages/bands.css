@@ -514,3 +514,110 @@
   bottom: 0.25rem;
   left: calc(0.85rem - 1px);
 }
+
+/* The full-bleed hero, shared by the hosted page and the local guides. */
+.ag-top {
+  --ag-dark: var(--color-galaxy-dark, #2c3143);
+  --ag-primary: var(--color-galaxy-primary, #25537b);
+  --ag-gold: var(--color-galaxy-gold, #ffd700);
+  margin: -1.5rem -1.5rem 0;
+}
+
+@media (min-width: 640px) {
+  .ag-top {
+    margin: -1.5rem -2rem 0;
+  }
+}
+
+.ag-top__hero {
+  position: relative;
+  background: linear-gradient(135deg, var(--ag-dark) 0%, var(--ag-primary) 100%);
+  border-bottom: 4px solid var(--ag-gold);
+  color: #fff;
+}
+
+.ag-top__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ag-top__inner {
+  position: relative;
+  max-width: 84rem;
+  margin: 0 auto;
+  padding: 2.25rem 1.5rem 2rem;
+}
+
+@media (min-width: 640px) {
+  .ag-top__inner {
+    padding: 2.6rem 2.25rem 2.3rem;
+  }
+}
+
+/* Widen all bands on /agents/ so the page uses modern monitor width cleanly. */
+.prose .ag-top ~ .ag-band {
+  padding-left: max(1.5rem, calc((100% + 3rem - 84rem) / 2));
+  padding-right: max(1.5rem, calc((100% + 3rem - 84rem) / 2));
+}
+
+@media (min-width: 640px) {
+  .prose .ag-top ~ .ag-band {
+    padding-left: max(2.25rem, calc((100% + 4rem - 84rem) / 2));
+    padding-right: max(2.25rem, calc((100% + 4rem - 84rem) / 2));
+  }
+}
+
+.prose .ag-top ~ .ag-band > p,
+.prose .ag-top ~ .ag-band > ul {
+  max-width: 64rem;
+}
+
+.prose .ag-top ~ .ag-band--white .ag-example {
+  background: color-mix(in srgb, var(--color-light-bg, #edf4fa) 48%, #fff);
+}
+
+.ag-top .ag-top__title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: clamp(2rem, 4.2vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-wrap: balance;
+}
+
+.ag-top__title em {
+  font-style: normal;
+  color: var(--ag-gold);
+}
+
+.ag-top .ag-top__lede {
+  max-width: 54rem;
+  margin: 0.65rem 0 0;
+  font-size: clamp(1rem, 1.45vw, 1.12rem);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+  text-wrap: pretty;
+}
+
+@media print {
+  .ag-top__hero {
+    background: none;
+    color: #000;
+    border-bottom: 1px solid #000;
+  }
+  .ag-top .ag-top__title,
+  .ag-top__title em,
+  .ag-top .ag-top__lede {
+    color: #000;
+  }
+}
+
+.ag-top__lede a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

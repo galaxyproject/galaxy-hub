@@ -1,11 +1,11 @@
 import { test, expect, type Page } from '@playwright/test';
 
 /**
- * /agents/ -- the hosted connection first (hero with an example chat, setup per
- * app, supported sites), then the guides for running it locally: 6 harness tabs (Claude Code, Codex CLI, Antigravity, Orbit,
- * Claude Desktop, Pi / Cursor / Other), each rendering a self-contained
- * Step A -> Step B -> Step C checklist, followed by the plugin summary and
- * modest footer cards (/agents/stack/, /tools/user-defined-tools/, /agents/orbit/).
+ * /agents/ -- the hosted connection only: hero with an example chat and three
+ * steps. /agents/local/ -- the guides for running it on your own computer: 6
+ * harness tabs (Claude Code, Codex CLI, Antigravity, Orbit, Claude Desktop,
+ * Pi / Cursor / Other), each with its own steps. Old /agents/#guide-<id> links
+ * go on to /agents/local/.
  */
 
 const HARNESSES = ['orbit', 'claude-code', 'codex', 'antigravity', 'claude-desktop', 'other'];
@@ -22,15 +22,11 @@ test.describe('Agents setup page (/agents/)', () => {
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
 
-    const response = await page.goto('/agents/');
+    const response = await page.goto('/agents/local/');
     expect(response?.status()).toBe(200);
 
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('h1')).toContainText('Your Galaxy analyses, in conversation');
-    const [connectTop, localTop] = await page
-      .locator('#connect, #local')
-      .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
-    expect(connectTop).toBeLessThan(localTop);
+    await expect(page.locator('h1')).toContainText('on your own computer');
     await expect(page.locator('.page-header')).toHaveCount(0);
     await expect(page.locator('[data-agent-shells]')).toHaveCount(0);
     await expect(page.locator('#table-of-contents')).toHaveCount(0);
@@ -110,16 +106,30 @@ test.describe('Agents setup page (/agents/)', () => {
     await context.close();
   });
 
+  test('/agents/ holds only the hosted setup, with one link to the local guides', async ({ page }) => {
+    await page.goto('/agents/');
+    await expect(page.locator('h1')).toContainText('Your Galaxy analyses, in conversation');
+    await expect(page.locator('.hg-steps > li')).toHaveCount(3);
+    await expect(page.locator('[data-harness-guides]')).toHaveCount(0);
+    await expect(page.locator('article a[href="/agents/local/"], .hg-hero a[href="/agents/local/"]')).toHaveCount(1);
+  });
+
+  test('old guide links on /agents/ go on to the local guides', async ({ page }) => {
+    await page.goto('/agents/#guide-cursor');
+    await expect(page).toHaveURL(/\/agents\/local\/#guide-cursor$/);
+    await expect(visiblePanels(page)).toHaveAttribute('data-guide-panel', 'other');
+  });
+
   test('a guide deep link on a phone lands below the fixed header', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/agents/#guide-codex');
+    await page.goto('/agents/local/#guide-codex');
     await guidesMounted(page);
-    const pickerTop = () => page.locator('.hstep--picker').evaluate((el) => el.getBoundingClientRect().top);
+    const guideTop = () => page.locator('#guide-codex').evaluate((el) => el.getBoundingClientRect().top);
     // The page scrolls smoothly: wait until two readings in a row agree, away from the start.
-    let last = await pickerTop();
+    let last = await guideTop();
     await expect(async () => {
       const previous = last;
-      last = await pickerTop();
+      last = await guideTop();
       expect(last).toBe(previous);
       expect(last).toBeLessThan(844);
     }).toPass({ intervals: [200] });
@@ -128,7 +138,7 @@ test.describe('Agents setup page (/agents/)', () => {
   });
 
   test('tabs switch panels, update URL hash, and support keyboard navigation', async ({ page }) => {
-    await page.goto('/agents/');
+    await page.goto('/agents/local/');
     await guidesMounted(page);
 
     const codexTab = page.locator('[data-guide-tab="codex"]');
@@ -146,7 +156,7 @@ test.describe('Agents setup page (/agents/)', () => {
   });
 
   test('deep links open exact panel and alias #guide-pi / #guide-cursor to the Other panel', async ({ page }) => {
-    await page.goto('/agents/#guide-orbit');
+    await page.goto('/agents/local/#guide-orbit');
     await guidesMounted(page);
     await expect(visiblePanels(page)).toHaveAttribute('data-guide-panel', 'orbit');
     const orbitPanel = page.locator('#guide-orbit');
@@ -157,12 +167,12 @@ test.describe('Agents setup page (/agents/)', () => {
     await expect(orbitPanel.locator('a[href="https://github.com/galaxyproject/orbit/releases/latest"]')).toBeVisible();
     await expect(orbitPanel.locator('a[href="/agents/orbit/"]').first()).toBeVisible();
 
-    await page.goto('/agents/#guide-claude-desktop');
+    await page.goto('/agents/local/#guide-claude-desktop');
     await guidesMounted(page);
     await expect(visiblePanels(page)).toHaveAttribute('data-guide-panel', 'claude-desktop');
     await expect(page.locator('#guide-claude-desktop')).toContainText('galaxy-mcp.mcpb');
 
-    await page.goto('/agents/#guide-pi');
+    await page.goto('/agents/local/#guide-pi');
     await guidesMounted(page);
     await expect(visiblePanels(page)).toHaveAttribute('data-guide-panel', 'other');
     await expect(selectedGuide(page)).toHaveAttribute('data-guide-tab', 'other');
@@ -171,7 +181,7 @@ test.describe('Agents setup page (/agents/)', () => {
 
   test('install and verify blocks have working Copy buttons', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-    await page.goto('/agents/#guide-claude-code');
+    await page.goto('/agents/local/#guide-claude-code');
     const panel = page.locator('#guide-claude-code');
 
     await expect(panel.locator('.hguide__source a')).toHaveAttribute(
@@ -198,9 +208,10 @@ test.describe('Agents setup page (/agents/)', () => {
 
   test('fits a phone viewport without horizontal scroll', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 780 });
-    await page.goto('/agents/');
-    await expect(page.locator('[data-harness-guides]')).toBeVisible();
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(overflow).toBeLessThanOrEqual(0);
+    for (const path of ['/agents/', '/agents/local/']) {
+      await page.goto(path);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow, path).toBeLessThanOrEqual(0);
+    }
   });
 });

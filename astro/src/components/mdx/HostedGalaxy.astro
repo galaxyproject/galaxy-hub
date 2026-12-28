@@ -1,13 +1,12 @@
 ---
 /**
- * HostedGalaxy: the first part of /agents/, for the hosted connection at
- * mcp.galaxyproject.org: hero with an example chat, what an assistant can do,
- * setup per app and the supported Galaxy sites. Rendered by <HarnessGuides>,
- * above the guides for running galaxy-mcp locally, so that the generated
- * content/agents/index.md needs no change.
+ * HostedGalaxy: the hosted connection at mcp.galaxyproject.org, for /agents/:
+ * hero with an example chat, then setup in three steps.
  *
  * The app picker is a set of radio buttons and works without JavaScript.
  */
+import bandsCss from '../agent-pages/bands.css?raw';
+
 const HOST = 'https://mcp.galaxyproject.org';
 const PLUGIN = 'https://github.com/galaxyproject/galaxy-hosted-plugin';
 const CLIENTS = 'https://github.com/goeckslab/galaxy-mcp-service/blob/main/docs/broker.md#connect-a-supported-client';
@@ -35,15 +34,6 @@ const MAX = 2.6;
 const pct = (v: number) => ((v - MIN) / (MAX - MIN)) * 100;
 const label = (v: number) => (v > 0 ? '+' : '−') + Math.abs(v).toFixed(2);
 
-const features = [
-  { title: 'Find your work', body: 'Look up histories and datasets by name, across the Galaxy sites you connect.' },
-  { title: 'Run tools and workflows', body: 'Jobs run on your Galaxy site, with your account and quota.' },
-  {
-    title: 'Read the results',
-    body: 'The assistant reads tables and text, and can plot them. Open PDF and HTML reports in Galaxy.',
-  },
-];
-
 const apps = [
   { id: 'claude', name: 'Claude' },
   { id: 'claude-code', name: 'Claude Code' },
@@ -64,6 +54,8 @@ const sites = [
 ];
 ---
 
+<style is:global set:html={bandsCss}></style>
+
 <section class="ag-top not-prose">
   <div class="ag-top__hero focus-scope-dark">
     <div class="ag-top__grid bg-grid-dark" aria-hidden="true"></div>
@@ -71,13 +63,12 @@ const sites = [
       <div class="hg-hero__text">
         <h1 class="ag-top__title">Your Galaxy analyses, <em>in conversation</em></h1>
         <p class="ag-top__lede">
-          Browse histories, run tools and read results from your AI agent or chat. Jobs run on your Galaxy site.
+          Ask Claude, ChatGPT, Codex or Grok to find your data, run tools and read the results.
         </p>
         <div class="hg-hero__actions">
-          <a class="hg-go" href="#connect">Get started</a>
-          <a class="hg-alt" href="#local">Run the connection yourself</a>
+          <a class="hg-go" href="#connect">Connect Galaxy</a>
+          <a class="hg-alt" href="/agents/local/">Run it on your own computer instead</a>
         </div>
-        <p class="hg-hero__apps">Claude · ChatGPT · Codex · Grok</p>
       </div>
 
       <figure class="hg-demo">
@@ -114,18 +105,8 @@ const sites = [
   </div>
 </section>
 
-<section class="ag-band hg-band not-prose" aria-labelledby="what-it-does">
-  <h2 id="what-it-does">What your assistant can do</h2>
-  <ul class="hg-features">
-    {features.map((f) => <li>
-      <h3>{f.title}</h3>
-      <p>{f.body}</p>
-    </li>)}
-  </ul>
-</section>
-
 <section class="ag-band ag-band--white hg-band not-prose" aria-labelledby="connect">
-  <h2 id="connect">Set up in a minute</h2>
+  <h2 id="connect">Connect in three steps</h2>
   <ol class="hg-steps">
     <li>
       <h3>Add Galaxy to your app</h3>
@@ -190,12 +171,13 @@ codex plugin add galaxy-plugin@galaxy-plugins</code></pre>
         where the site offers it, or paste your API key from <strong>User → Preferences → Manage API key</strong>
         (<a href={KEY_GUIDE}>how to</a>). Never paste a key into a chat.
       </p>
-      <ul class="hg-sites">
-        {sites.map((s) => <li>
-          <a href={`https://${s.host}`}>{s.name} <span>{s.host}</span></a>
-        </li>)}
-      </ul>
-      <p><a href={`${HOST}/support#request-site`}>Request another site</a></p>
+      <details class="hg-sites">
+        <summary>Supported sites</summary>
+        <ul>
+          {sites.map((s) => <li><a href={`https://${s.host}`}>{s.name}</a> · {s.host}</li>)}
+        </ul>
+        <p><a href={`${HOST}/support#request-site`}>Request another site</a></p>
+      </details>
     </li>
     <li>
       <h3>Ask</h3>
@@ -252,12 +234,6 @@ codex plugin add galaxy-plugin@galaxy-plugins</code></pre>
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 3px;
-  }
-
-  .hg-hero__apps {
-    margin: 1.4rem 0 0;
-    color: rgba(255, 255, 255, 0.85);
-    font-size: 0.95rem;
   }
 
   .hg-demo {
@@ -379,7 +355,7 @@ codex plugin add galaxy-plugin@galaxy-plugins</code></pre>
     line-height: 1.6;
   }
 
-  .hg-band a:not(.hg-sites a) {
+  .hg-band a {
     color: var(--ag-primary);
     text-decoration: underline;
     text-underline-offset: 2px;
@@ -409,20 +385,6 @@ codex plugin add galaxy-plugin@galaxy-plugins</code></pre>
     background: none;
     color: inherit;
     font-size: inherit;
-  }
-
-  .hg-features {
-    display: grid;
-    gap: 1.5rem 2.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  @media (min-width: 760px) {
-    .hg-features {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
   }
 
   .hg-steps {
@@ -545,34 +507,21 @@ codex plugin add galaxy-plugin@galaxy-plugins</code></pre>
   }
 
   .hg-sites {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 0.9rem 0;
-    padding: 0;
-    list-style: none;
+    margin-top: 0.8rem;
   }
 
-  .hg-sites a {
-    display: block;
-    padding: 0.4rem 0.85rem;
-    border: 1px solid var(--ag-line);
-    border-radius: 0.5rem;
-    background: #fff;
-    color: var(--ag-dark);
-    font-size: 0.92rem;
+  .hg-sites summary {
+    width: fit-content;
+    color: var(--ag-primary);
     font-weight: 600;
-    text-decoration: none;
+    cursor: pointer;
   }
 
-  .hg-sites a:hover {
-    border-color: var(--ag-primary);
-  }
-
-  .hg-sites span {
-    margin-left: 0.3rem;
-    color: var(--color-galaxy-grey, #58585a);
-    font-weight: 400;
+  .hg-sites ul {
+    margin: 0.5rem 0;
+    padding-left: 1.3rem;
+    list-style: disc;
+    line-height: 1.7;
   }
 
   .hg-band .hg-try {
@@ -593,9 +542,18 @@ codex plugin add galaxy-plugin@galaxy-plugins</code></pre>
   @media print {
     .hg-demo figcaption,
     .hg-demo figcaption a,
-    .hg-hero__apps,
     .hg-alt {
       color: #000;
     }
   }
 </style>
+
+<script>
+  /* The local guides used to be on this page: send their old links on. */
+  function forwardGuideLinks() {
+    if (!document.querySelector('.hg-hero')) return;
+    if (location.hash.startsWith('#guide-')) location.replace(`/agents/local/${location.hash}`);
+  }
+  document.addEventListener('astro:page-load', forwardGuideLinks);
+  window.addEventListener('hashchange', forwardGuideLinks);
+</script>

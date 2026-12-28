@@ -1,8 +1,7 @@
 ---
 /**
- * HarnessGuides: the hosted connection (<HostedGalaxy>), then a 6-tab harness
- * selector + numbered Step 1/2/3 cards for running Galaxy's MCP server locally,
- * for /agents/.
+ * HarnessGuides: compact header + 6-tab harness selector + numbered Step 1/2/3
+ * cards for /agents/local/, the guides for running Galaxy's MCP server locally.
  *
  * Without JavaScript every panel is visible, stacked, and tabs are plain
  * anchors. With JavaScript one panel shows at a time, URL hash tracks selection
@@ -10,7 +9,6 @@
  * panel at the matching sub-heading.
  */
 import bandsCss from '../agent-pages/bands.css?raw';
-import HostedGalaxy from './HostedGalaxy.astro';
 import { harnessIcons } from '../agent-pages/harness-icons';
 
 const tabs = [
@@ -25,14 +23,20 @@ const tabs = [
 
 <style is:global set:html={bandsCss}></style>
 
-<HostedGalaxy />
+<section class="ag-top not-prose">
+  <div class="ag-top__hero focus-scope-dark">
+    <div class="ag-top__grid bg-grid-dark" aria-hidden="true"></div>
+    <div class="ag-top__inner">
+      <h1 class="ag-top__title">Run Galaxy for your agent <em>on your own computer</em></h1>
+      <p class="ag-top__lede">
+        Your API key stays on your machine, and any Galaxy server works. For less setup, use the
+        <a href="/agents/">hosted connection</a>.
+      </p>
+    </div>
+  </div>
+</section>
 
 <div class="ag-band ag-band--guides">
-  <h2 id="local">Run the connection on your own computer</h2>
-  <p class="hguides__intro">
-    Use this instead of the hosted connection to keep your API key on your machine, connect to any Galaxy server, or add
-    more Galaxy skills. Follow Steps 1–4 below.
-  </p>
   <div class="hguides" data-harness-guides>
     <div class="hstep hstep--picker not-prose">
       <div class="hstep__badge" aria-hidden="true">1</div>
@@ -68,100 +72,9 @@ const tabs = [
 </div>
 
 <style is:global>
-  .ag-top {
-    --ag-dark: var(--color-galaxy-dark, #2c3143);
-    --ag-primary: var(--color-galaxy-primary, #25537b);
-    --ag-gold: var(--color-galaxy-gold, #ffd700);
-    margin: -1.5rem -1.5rem 0;
-  }
-
-  @media (min-width: 640px) {
-    .ag-top {
-      margin: -1.5rem -2rem 0;
-    }
-  }
-
-  .ag-top__hero {
-    position: relative;
-    background: linear-gradient(135deg, var(--ag-dark) 0%, var(--ag-primary) 100%);
-    border-bottom: 4px solid var(--ag-gold);
-    color: #fff;
-  }
-
-  .ag-top__grid {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  .ag-top__inner {
-    position: relative;
-    max-width: 84rem;
-    margin: 0 auto;
-    padding: 2.25rem 1.5rem 2rem;
-  }
-
-  @media (min-width: 640px) {
-    .ag-top__inner {
-      padding: 2.6rem 2.25rem 2.3rem;
-    }
-  }
-
-  /* Widen all bands on /agents/ so the page uses modern monitor width cleanly. */
-  .prose .ag-top ~ .ag-band {
-    padding-left: max(1.5rem, calc((100% + 3rem - 84rem) / 2));
-    padding-right: max(1.5rem, calc((100% + 3rem - 84rem) / 2));
-  }
-
-  @media (min-width: 640px) {
-    .prose .ag-top ~ .ag-band {
-      padding-left: max(2.25rem, calc((100% + 4rem - 84rem) / 2));
-      padding-right: max(2.25rem, calc((100% + 4rem - 84rem) / 2));
-    }
-  }
-
-  .prose .ag-top ~ .ag-band > p,
-  .prose .ag-top ~ .ag-band > ul {
-    max-width: 64rem;
-  }
-
-  .prose .ag-top ~ .ag-band--white .ag-example {
-    background: color-mix(in srgb, var(--color-light-bg, #edf4fa) 48%, #fff);
-  }
-
-  .ag-top .ag-top__title {
-    margin: 0;
-    padding: 0;
-    border: 0;
-    font-size: clamp(2rem, 4.2vw, 2.85rem);
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: #fff;
-    text-wrap: balance;
-  }
-
-  .ag-top__title em {
-    font-style: normal;
-    color: var(--ag-gold);
-  }
-
-  .ag-top .ag-top__lede {
-    max-width: 54rem;
-    margin: 0.65rem 0 0;
-    font-size: clamp(1rem, 1.45vw, 1.12rem);
-    line-height: 1.5;
-    color: rgba(255, 255, 255, 0.88);
-    text-wrap: pretty;
-  }
-
   .prose .ag-band--guides {
     padding-top: 2.25rem;
     padding-bottom: 3.25rem;
-  }
-
-  .prose .hguides__intro {
-    margin: -0.75rem 0 1.5rem;
   }
 
   /* Clears the fixed header on phones when a #guide-<id> link scrolls here. */
@@ -287,7 +200,7 @@ const tabs = [
   }
 
   .hguide {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 6rem;
   }
 
   /* Remove narrow 65ch prose clamps inside guide cards and details drawers. */
@@ -476,19 +389,6 @@ const tabs = [
     border-top: 0;
     font-size: 0.84rem;
     color: var(--color-galaxy-grey, #4b5563);
-  }
-
-  @media print {
-    .ag-top__hero {
-      background: none;
-      color: #000;
-      border-bottom: 1px solid #000;
-    }
-    .ag-top .ag-top__title,
-    .ag-top__title em,
-    .ag-top .ag-top__lede {
-      color: #000;
-    }
   }
 </style>
 

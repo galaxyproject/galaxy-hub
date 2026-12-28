@@ -443,6 +443,6 @@ That's a temporary rate limit, not a billing problem or a bad key, and it clears
 - [galaxy-mcp](https://github.com/galaxyproject/galaxy-mcp): the MCP server for the Galaxy API
 - [galaxy-skills](https://github.com/galaxyproject/galaxy-skills): the curated Galaxy skills
 - [Galaxy Training Network](https://training.galaxyproject.org): tutorials for Galaxy analyses
-- [Use Galaxy from your own coding agent](/agents/#local): Galaxy in Claude Code, Codex, Antigravity, Claude Desktop, Pi, or Cursor instead
+- [Use Galaxy from your own coding agent](/agents/local/): Galaxy in Claude Code, Codex, Antigravity, Claude Desktop, Pi, or Cursor instead
 
 </div>
