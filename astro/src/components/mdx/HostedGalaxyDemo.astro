@@ -11,7 +11,7 @@ const scenes = [
   {
     id: 'find',
     name: 'Find',
-    alt: 'Claude finds the latest yeast RNA-seq history, shows it as a Galaxy card with its 13 datasets, and sums up the analysis in it.',
+    alt: 'Claude finds the latest yeast RNA-seq history, shows it as a Galaxy card, and sums up the analysis in it.',
   },
   {
     id: 'plot',
@@ -237,8 +237,8 @@ const scenes = [
       });
       if (!playing || !onScreen) return;
       videos[current].play().catch((error: DOMException) => {
-        // The browser does not allow it to start by itself, as on a phone saving power.
-        if (error.name !== 'NotAllowedError') return;
+        // AbortError is our own pause or switch. Otherwise it cannot play: autoplay is off or the file did not load.
+        if (error.name === 'AbortError') return;
         playing = false;
         update();
       });
@@ -267,6 +267,7 @@ const scenes = [
         if (!playing || !radio.matches(':focus-visible')) return;
         playing = false;
         update();
+        videos[current].load(); // back to the still, which holds the answer
       };
       radio.addEventListener('focus', hold);
       radio.addEventListener('keyup', hold);

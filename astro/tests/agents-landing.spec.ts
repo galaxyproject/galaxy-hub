@@ -112,7 +112,7 @@ test.describe('Agents setup pages (/agents/, /agents/local/)', () => {
     await page.goto('/agents/');
     const demo = page.locator('[data-hosted-demo]');
     const shown = demo.locator('video:visible');
-    // The test browser may lack H.264, so the end of a recording is announced, not waited for.
+    // Announce the end of a recording instead of waiting for it.
     const end = () => shown.dispatchEvent('ended');
     await expect(demo.getByRole('button', { name: 'Pause' })).toBeVisible();
     await expect(shown).toHaveAttribute('data-scene', 'find');
@@ -128,6 +128,15 @@ test.describe('Agents setup pages (/agents/, /agents/local/)', () => {
     await demo.getByRole('button', { name: 'Play' }).click();
     await end();
     await expect(shown).toHaveAttribute('data-scene', 'find');
+  });
+
+  test('an example recording that does not load leaves its still and a Play button', async ({ page }) => {
+    await page.route('**/agents/hosted/find.mp4', (route) => route.abort());
+    await page.goto('/agents/');
+    const demo = page.locator('[data-hosted-demo]');
+    await expect(demo.getByRole('button', { name: 'Play' })).toBeVisible();
+    await demo.getByRole('radio', { name: 'Read and plot' }).check();
+    await expect(demo.getByLabel(/fold changes/)).toBeVisible();
   });
 
   test('example recordings exist, with a still each', async ({ page, request }) => {
