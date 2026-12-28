@@ -1,6 +1,6 @@
 ---
 title: "Use Galaxy from Your AI Agent"
-tease: "Pick your agent — Orbit, Claude Code, Codex CLI, Antigravity, Claude Desktop, Pi, or Cursor — and connect to Galaxy in four clear numbered steps."
+tease: "Connect Claude, ChatGPT, Codex, Grok and other AI agents to Galaxy: use the hosted connection, or run it on your own computer."
 subsites: [all]
 components: true
 autotoc: false
