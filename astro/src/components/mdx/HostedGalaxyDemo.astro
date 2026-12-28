@@ -1,27 +1,28 @@
 ---
 /**
- * HostedGalaxyDemo: three real conversations with Claude, played as a loop in
- * the hero of HostedGalaxy. Questions, answers and numbers are quoted from the
- * conversations; parts are left out and the waiting is sped up. The lines with
- * a check mark sum up the calls to Galaxy.
+ * HostedGalaxyDemo: three screen recordings of claude.ai using Galaxy, played in
+ * turn in the hero of HostedGalaxy. Waiting is sped up and long answers are cut short.
  *
- * Without JavaScript or with reduced motion, each scene shows in full and the
- * radio buttons still switch between them.
+ * Without JavaScript each recording has the browser's own controls; with reduced
+ * motion the stills stand until someone presses Play.
  */
-
-/* `at`: when a line appears, in milliseconds from the start of its scene. */
+const DIR = '/images/agents/hosted';
 const scenes = [
-  { id: 'find', name: 'Find', length: 9500 },
-  { id: 'plot', name: 'Read and plot', length: 10500 },
-  { id: 'run', name: 'Run a tool', length: 10500 },
-];
-
-const stats = [
-  ['Bases at Q20 or better', '66%'],
-  ['Bases at Q30 or better', '60%'],
-  ['Average quality (AvgQual)', '14.78'],
-  ['GC', '44.42%'],
-  ['N bases', '31'],
+  {
+    id: 'find',
+    name: 'Find',
+    alt: 'Claude finds the latest yeast RNA-seq history, shows it as a Galaxy card with its 13 datasets, and sums up the analysis in it.',
+  },
+  {
+    id: 'plot',
+    name: 'Read and plot',
+    alt: 'Claude reads the DESeq2 results of the yeast history, names the genes that change, and draws their fold changes.',
+  },
+  {
+    id: 'run',
+    name: 'Run a tool',
+    alt: 'Claude loads a FASTQ file into a new Galaxy history, runs SeqKit stats, and reports 812 reads of 296 bases.',
+  },
 ];
 ---
 
@@ -29,117 +30,54 @@ const stats = [
   <div class="hg-chat">
     <div class="hg-chat__bar">
       <fieldset class="hg-scenes">
-        <legend>Example conversation</legend>
+        <legend>Example recording</legend>
         {scenes.map((s, i) => <label>
-          <input type="radio" name="hosted-scene" value={s.id} data-length={s.length} checked={i === 0} />
+          <input type="radio" name="hosted-scene" value={s.id} checked={i === 0} />
           <span>{s.name}</span>
         </label>)}
       </fieldset>
-      <button type="button" class="hg-play" hidden>
+      <button type="button" class="hg-play is-paused" hidden>
         <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="currentColor">
           <path class="hg-play__pause" d="M4 2h3v12H4zM9 2h3v12H9z"></path>
           <path class="hg-play__play" d="M4 2l9 6-9 6z"></path>
         </svg>
-        <span class="hg-play__label">Pause</span>
+        <span class="hg-play__label">Play</span>
       </button>
     </div>
-
-    <div class="hg-stage" role="region" aria-label="Example conversation" tabindex="0">
-      <div class="hg-scene" data-scene="find">
-        <p class="hg-ask" data-at="200">
-          Find my latest yeast RNA-seq history in Galaxy. What did I do in it? Keep it short.
-        </p>
-        <ul class="hg-calls">
-          <li data-at="1200">Listed recent histories</li>
-          <li data-at="1900">Opened “Yeast RNA-seq: from counts to plots”</li>
-          <li data-at="2600">Read the job records</li>
-        </ul>
-        <div class="hg-say">
-          <p data-at="3500">
-            <strong>History:</strong> Yeast RNA-seq: from counts to plots on usegalaxy.org. It has 13 datasets, all OK,
-            and was run on 30 Nov 2026.
-          </p>
-          <p data-at="4500"><strong>What was done</strong> (from the job records)</p>
-          <ol>
-            <li data-at="4700">
-              The inputs were count tables for four samples and the <em>S. cerevisiae</em> R64-1-1.113 gene annotation
-              (GTF).
-            </li>
-            <li data-at="5200">
-              DESeq2 compared "Changed" (SRR5085169, SRR5085170) with "Reference" (SRR5085167, SRR5085168), two
-              replicates each.
-            </li>
-            <li data-at="5700">Genes were filtered at adjusted p &lt; 0.1 and |log2FC| &gt; 0.5.</li>
-            <li data-at="6200">A volcano plot was made from the full results.</li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="hg-scene" data-scene="plot">
-        <p class="hg-ask" data-at="200">
-          Which genes change between the two conditions in my yeast RNA-seq history? Keep it short, and plot their fold
-          changes in a chart I can read on my phone.
-        </p>
-        <ul class="hg-calls">
-          <li data-at="1300">Found the history and its DESeq2 results</li>
-          <li data-at="2000">Read the table “Filter on dataset 6”</li>
-          <li data-at="2700">Drew the chart</li>
-        </ul>
-        <div class="hg-say">
-          <p data-at="3600">
-            14 genes pass the history's own filter (adjusted p &lt; 0.1 and |log2 fold change| &gt; 0.5). In "Changed"
-            compared with "Reference", 2 go up and 12 go down.
-          </p>
-          <img
-            data-at="5200"
-            src="/images/agents/hosted/yeast-fold-changes.png"
-            width="640"
-            height="912"
-            alt="Chart by Claude of log2 fold change with 95% confidence intervals for 14 genes. Up: BNA4 and BAT2. Down: YEF3, TEF4, TDH2, LEU1, SSB1, GDH1, VTC4, VTC3, snR54, PHO84, PHO5 and, off the scale at −7.2, CHD1."
-          />
-        </div>
-      </div>
-
-      <div class="hg-scene" data-scene="run">
-        <p class="hg-ask" data-at="200">
-          Load https://zenodo.org/records/3977236/files/female_oral2.fastq-4143.gz into a new Galaxy history called
-          "Demo: read stats" and run SeqKit stats on it. How many reads are there, and how long are they?
-        </p>
-        <ul class="hg-calls">
-          <li data-at="1500">Created the history “Demo: read stats”</li>
-          <li data-at="2300">Loaded the file from Zenodo</li>
-          <li data-at="3300">Ran SeqKit statistics</li>
-          <li data-at="4300">Read the result table</li>
-        </ul>
-        <div class="hg-say">
-          <p data-at="5200">
-            The file has <strong>812 reads, and every one is exactly 296 bases long</strong> (min, mean, median and max
-            are all 296), for 240,352 bases in total.
-          </p>
-          <p data-at="6300"><strong>Other values from the same SeqKit table</strong></p>
-          <table data-at="6300">
-            <tbody>
-              {stats.map(([metric, value]) => <tr>
-                <th scope="row">{metric}</th>
-                <td>{value}</td>
-              </tr>)}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
+    {scenes.map((s) => (
+      <video
+        data-scene={s.id}
+        src={`${DIR}/${s.id}.mp4`}
+        poster={`${DIR}/${s.id}.webp`}
+        width="968"
+        height="1392"
+        aria-label={s.alt}
+        preload="none"
+        muted
+        playsinline
+        controls
+      />
+    ))}
   </div>
   <figcaption>
-    Real conversations with Claude on usegalaxy.org, December 2026. Shortened, with the waiting sped up. Data:
-    <a href="https://zenodo.org/records/14056162">yeast counts</a>,
+    Screen recordings of Claude with usegalaxy.org, December 2026. Waiting is sped up, and long answers are cut short.
+    Data: <a href="https://zenodo.org/records/14056162">yeast counts</a>,
     <a href="https://zenodo.org/records/3977236">reads</a>.
   </figcaption>
 </figure>
 
 <style>
   .hg-demo {
+    width: 100%;
+    max-width: 26rem;
     margin: 0;
     min-width: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .hg-demo {
+      margin-inline: auto;
+    }
   }
 
   .hg-demo figcaption {
@@ -158,7 +96,6 @@ const stats = [
     border-radius: 0.85rem;
     background: #fff;
     color: var(--ag-dark);
-    font-size: 0.95rem;
     line-height: 1.5;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
   }
@@ -204,7 +141,7 @@ const stats = [
 
   .hg-scenes span {
     display: block;
-    padding: 0.6rem 0.6rem;
+    padding: 0.6rem;
     border-radius: 0.4rem;
     font-size: 0.85rem;
     font-weight: 600;
@@ -212,17 +149,14 @@ const stats = [
     white-space: nowrap;
   }
 
-  /* The bar under the current scene fills as it plays. */
   .hg-scenes input:checked + span {
-    background:
-      linear-gradient(var(--ag-primary), var(--ag-primary)) left bottom / calc(var(--hg-done, 1) * 100%) 3px no-repeat,
-      var(--color-light-bg, #edf4fa);
+    background: var(--color-light-bg, #edf4fa);
     color: var(--ag-primary);
+    box-shadow: inset 0 -3px var(--ag-primary);
   }
 
   .hg-scenes input:focus-visible + span,
-  .hg-play:focus-visible,
-  .hg-stage:focus-visible {
+  .hg-play:focus-visible {
     outline: 2px solid var(--ag-primary);
     outline-offset: -2px;
   }
@@ -244,119 +178,22 @@ const stats = [
   }
 
   .hg-play[hidden],
-  .hg-play__play,
-  .is-paused .hg-play__pause {
+  .hg-play:not(.is-paused) .hg-play__play,
+  .hg-play.is-paused .hg-play__pause {
     display: none;
   }
 
-  .is-paused .hg-play__play {
-    display: inline;
-  }
-
-  .hg-stage {
-    padding: 1rem 1.1rem 1.1rem;
-  }
-
-  .hg-scene {
+  .hg-chat video {
     display: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 968 / 1392;
   }
 
   .hg-chat:has(input[value='find']:checked) [data-scene='find'],
   .hg-chat:has(input[value='plot']:checked) [data-scene='plot'],
   .hg-chat:has(input[value='run']:checked) [data-scene='run'] {
     display: block;
-  }
-
-  .hg-scene p {
-    margin: 0;
-  }
-
-  .hg-scene .hg-ask {
-    width: fit-content;
-    max-width: 90%;
-    margin-left: auto;
-    padding: 0.65rem 0.95rem;
-    border-radius: 0.85rem 0.85rem 0.2rem;
-    background: var(--color-light-bg, #edf4fa);
-    overflow-wrap: anywhere;
-  }
-
-  .hg-calls {
-    margin: 0.85rem 0;
-    padding: 0;
-    list-style: none;
-    color: var(--color-galaxy-grey, #58585a);
-    font-size: 0.85rem;
-  }
-
-  .hg-calls li::before {
-    content: '✓';
-    margin-right: 0.45rem;
-    color: #2e7d4f;
-    font-weight: 700;
-  }
-
-  .hg-say > * + * {
-    margin-top: 0.6rem;
-  }
-
-  .hg-say ol {
-    margin-bottom: 0;
-    padding-left: 1.3rem;
-    list-style: decimal;
-  }
-
-  .hg-say img {
-    display: block;
-    width: 100%;
-    max-width: 20rem;
-    height: auto;
-    margin-inline: auto;
-  }
-
-  .hg-say table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.88rem;
-  }
-
-  .hg-say :is(th, td) {
-    padding: 0.3rem 0;
-    border: 0;
-    border-top: 1px solid color-mix(in srgb, var(--ag-primary) 16%, transparent);
-    background: none;
-    color: inherit;
-    font-weight: 400;
-    text-align: left;
-  }
-
-  .hg-say td {
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* While it can play, the stage keeps one height and lines come in one by one. */
-  .is-live .hg-stage {
-    height: 31rem;
-    overflow: hidden;
-  }
-
-  /* Only a paused conversation scrolls, so a swipe over a playing one moves the page. */
-  .is-live.is-paused .hg-stage {
-    overflow-y: auto;
-  }
-
-  .is-live [data-at] {
-    opacity: 0;
-    transform: translateY(6px);
-    transition:
-      opacity 0.35s,
-      transform 0.35s;
-  }
-
-  .is-live [data-at].is-in {
-    opacity: 1;
-    transform: none;
   }
 
   @media (max-width: 420px) {
@@ -374,16 +211,6 @@ const stats = [
   }
 
   @media print {
-    .hg-chat .hg-stage {
-      height: auto;
-      overflow: visible;
-    }
-
-    .hg-chat [data-at] {
-      opacity: 1;
-      transform: none;
-    }
-
     .hg-demo figcaption,
     .hg-demo figcaption a {
       color: #000;
@@ -393,100 +220,73 @@ const stats = [
 
 <script>
   function mount(root: HTMLElement) {
-    const chat = root.querySelector<HTMLElement>('.hg-chat')!;
-    const stage = root.querySelector<HTMLElement>('.hg-stage')!;
     const button = root.querySelector<HTMLButtonElement>('.hg-play')!;
     const label = button.querySelector('.hg-play__label')!;
     const radios = Array.from(root.querySelectorAll<HTMLInputElement>('.hg-scenes input'));
-    const linesOf = (radio: HTMLInputElement) =>
-      Array.from(root.querySelectorAll<HTMLElement>(`[data-scene="${radio.value}"] [data-at]`));
+    const videos = radios.map((r) => root.querySelector<HTMLVideoElement>(`[data-scene="${r.value}"]`)!);
 
     let current = radios.findIndex((r) => r.checked);
-    let elapsed = 0;
-    let last = 0;
-    let frame = 0;
-    let playing = false;
+    let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     let onScreen = false;
 
-    function draw() {
-      const radio = radios[current];
-      const length = Number(radio.dataset.length);
-      chat.style.setProperty('--hg-done', String(Math.min(elapsed / length, 1)));
-      let newest: HTMLElement | undefined;
-      linesOf(radio).forEach((line) => {
-        const show = elapsed >= Number(line.dataset.at);
-        if (show && !line.classList.contains('is-in')) newest = line;
-        line.classList.toggle('is-in', show);
+    function update() {
+      button.classList.toggle('is-paused', !playing);
+      label.textContent = playing ? 'Pause' : 'Play';
+      videos.forEach((video, i) => {
+        if (i !== current || !playing || !onScreen) video.pause();
       });
-      if (newest && playing) {
-        const below = newest.getBoundingClientRect().bottom - stage.getBoundingClientRect().bottom + 18;
-        if (below > 0) stage.scrollBy({ top: below, behavior: 'smooth' });
-      }
+      if (!playing || !onScreen) return;
+      videos[current].play().catch((error: DOMException) => {
+        // The browser does not allow it to start by itself, as on a phone saving power.
+        if (error.name !== 'NotAllowedError') return;
+        playing = false;
+        update();
+      });
     }
 
     function open(index: number) {
       current = index;
       radios[index].checked = true;
-      elapsed = playing ? 0 : Number(radios[index].dataset.length);
-      stage.scrollTo({ top: 0, behavior: 'instant' });
-      draw();
-    }
-
-    function tick(now: number) {
-      elapsed += Math.min(now - last, 100);
-      last = now;
-      if (elapsed >= Number(radios[current].dataset.length)) open((current + 1) % radios.length);
-      else draw();
-      frame = requestAnimationFrame(tick);
-    }
-
-    function update() {
-      cancelAnimationFrame(frame);
-      chat.classList.toggle('is-paused', !playing);
-      label.textContent = playing ? 'Pause' : 'Play';
-      if (playing && onScreen) {
-        last = performance.now();
-        frame = requestAnimationFrame(tick);
-      }
-    }
-
-    /* Play starts the current scene over; pausing shows all of it, to read. */
-    function play() {
-      chat.classList.add('is-live');
-      playing = true;
-      open(current);
+      // Paused, a recording shows its still, which holds the answer; its first frame holds only the question.
+      if (!playing) videos[index].load();
+      else if (videos[index].currentTime > 0) videos[index].currentTime = 0;
       update();
     }
 
-    function pause() {
-      playing = false;
-      elapsed = Number(radios[current].dataset.length);
-      draw();
-      update();
-    }
-
-    button.hidden = false;
-    button.addEventListener('click', () => (playing ? pause() : play()));
+    videos.forEach((video, i) => {
+      video.controls = false;
+      video.muted = true;
+      video.addEventListener('ended', () => {
+        if (playing && i === current) open((current + 1) % videos.length);
+      });
+    });
     radios.forEach((radio, i) => {
       radio.addEventListener('change', () => open(i));
-      // The loop must not change the choice under someone who is on it with the keyboard.
-      radio.addEventListener('focus', () => {
-        if (playing && radio.matches(':focus-visible')) pause();
-      });
+      // The next recording must not change the choice under someone who is on it with the keyboard.
+      const hold = () => {
+        if (!playing || !radio.matches(':focus-visible')) return;
+        playing = false;
+        update();
+      };
+      radio.addEventListener('focus', hold);
+      radio.addEventListener('keyup', hold);
+    });
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      playing = !playing;
+      update();
     });
 
     const seen = new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting;
       update();
     });
-    seen.observe(chat);
-
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) pause();
-    else play();
+    seen.observe(root.querySelector('.hg-chat')!);
+    update();
 
     return () => {
-      cancelAnimationFrame(frame);
       seen.disconnect();
+      videos.forEach((video) => video.pause());
     };
   }
 

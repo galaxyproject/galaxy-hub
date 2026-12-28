@@ -102,34 +102,46 @@ test.describe('Agents setup pages (/agents/, /agents/local/)', () => {
     await expect(page.locator('.hg-panel:visible')).toHaveCount(1);
     await expect(page.locator('.hg-panel:visible')).toContainText('codex plugin add galaxy-plugin');
     await page.getByRole('radio', { name: 'Run a tool' }).check();
-    await expect(page.locator('.hg-scene:visible')).toContainText('812 reads');
+    await expect(page.getByLabel(/812 reads/)).toBeVisible();
+    await expect(page.getByLabel(/812 reads/)).toHaveAttribute('controls');
     await expect(page.locator('.hg-play')).toBeHidden();
     await context.close();
   });
 
-  test('example conversations play in turn, pause, and open by name', async ({ page }) => {
+  test('example recordings play in turn, pause, and open by name', async ({ page }) => {
     await page.goto('/agents/');
     const demo = page.locator('[data-hosted-demo]');
-    const scene = demo.locator('.hg-scene:visible');
-    await expect(demo.locator('.is-live')).toBeVisible();
-    await expect(scene).toHaveAttribute('data-scene', 'find');
-    await expect(scene).toHaveAttribute('data-scene', 'plot', { timeout: 15_000 });
+    const shown = demo.locator('video:visible');
+    // The test browser may lack H.264, so the end of a recording is announced, not waited for.
+    const end = () => shown.dispatchEvent('ended');
+    await expect(demo.getByRole('button', { name: 'Pause' })).toBeVisible();
+    await expect(shown).toHaveAttribute('data-scene', 'find');
+    await end();
+    await expect(shown).toHaveAttribute('data-scene', 'plot');
+    await expect(demo.getByRole('radio', { name: 'Read and plot' })).toBeChecked();
 
     await demo.getByRole('button', { name: 'Pause' }).click();
-    // Paused, a conversation shows in full and the loop stops.
-    await expect(scene.locator('[data-at]:not(.is-in)')).toHaveCount(0);
     await demo.getByRole('radio', { name: 'Run a tool' }).check();
-    await expect(scene).toHaveAttribute('data-scene', 'run');
-    await expect(scene.locator('[data-at]:not(.is-in)')).toHaveCount(0);
-    await expect(scene).toContainText('812 reads');
+    await end();
+    await expect(shown).toHaveAttribute('data-scene', 'run');
 
-    // Play starts the chosen conversation, not the next one.
     await demo.getByRole('button', { name: 'Play' }).click();
-    await expect(scene.locator('[data-at].is-in')).toHaveCount(1);
-    await expect(scene).toHaveAttribute('data-scene', 'run');
+    await end();
+    await expect(shown).toHaveAttribute('data-scene', 'find');
   });
 
-  test('example conversations leave a small phone able to scroll and pause', async ({ page }) => {
+  test('example recordings exist, with a still each', async ({ page, request }) => {
+    await page.goto('/agents/');
+    const videos = page.locator('[data-hosted-demo] video');
+    await expect(videos).toHaveCount(3);
+    for (const video of await videos.all()) {
+      for (const name of ['src', 'poster']) {
+        expect((await request.get((await video.getAttribute(name))!)).ok()).toBe(true);
+      }
+    }
+  });
+
+  test('example recordings can be paused on a small phone', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto('/agents/');
     const demo = page.locator('[data-hosted-demo]');
@@ -137,19 +149,17 @@ test.describe('Agents setup pages (/agents/, /agents/local/)', () => {
     await button.scrollIntoViewIfNeeded();
     const [box, card] = [await button.boundingBox(), await demo.locator('.hg-chat').boundingBox()];
     expect(box!.x + box!.width).toBeLessThanOrEqual(card!.x + card!.width);
-    await expect(demo.locator('.hg-stage')).toHaveCSS('overflow-y', 'hidden');
     await button.click();
-    await expect(demo.locator('.hg-stage')).toHaveCSS('overflow-y', 'auto');
+    await expect(demo.getByRole('button', { name: 'Play' })).toBeVisible();
   });
 
-  test('example conversations stand still with reduced motion', async ({ page }) => {
+  test('example recordings stand still with reduced motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/agents/');
     const demo = page.locator('[data-hosted-demo]');
     await expect(demo.getByRole('button', { name: 'Play' })).toBeVisible();
-    await expect(demo.locator('.is-live')).toHaveCount(0);
     await demo.getByRole('radio', { name: 'Read and plot' }).check();
-    await expect(demo.getByRole('img', { name: /14 genes/ })).toBeVisible();
+    await expect(demo.getByLabel(/fold changes/)).toHaveJSProperty('paused', true);
   });
 
   test('/agents/ holds only the hosted setup, with one link to the local guides', async ({ page }) => {
