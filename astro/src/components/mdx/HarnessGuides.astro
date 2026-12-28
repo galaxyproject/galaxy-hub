@@ -28,7 +28,7 @@ const tabs = [
 <HostedGalaxy />
 
 <div class="ag-band ag-band--guides">
-  <h2 id="local">Run it on your own computer</h2>
+  <h2 id="local">Run the connection on your own computer</h2>
   <p class="hguides__intro">
     Use this instead of the hosted connection to keep your API key on your machine, connect to any Galaxy server, or add
     more Galaxy skills. Follow Steps 1–4 below.
@@ -164,8 +164,10 @@ const tabs = [
     margin: -0.75rem 0 1.5rem;
   }
 
+  /* Clears the fixed header on phones when a #guide-<id> link scrolls here. */
   .hguides {
     margin: 0;
+    scroll-margin-top: 6rem;
   }
 
   .hstep--picker {

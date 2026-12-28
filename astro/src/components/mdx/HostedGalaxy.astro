@@ -10,6 +10,8 @@
  */
 const HOST = 'https://mcp.galaxyproject.org';
 const PLUGIN = 'https://github.com/galaxyproject/galaxy-hosted-plugin';
+const CLIENTS = 'https://github.com/goeckslab/galaxy-mcp-service/blob/main/docs/broker.md#connect-a-supported-client';
+const KEY_GUIDE = 'https://training.galaxyproject.org/training-material/faqs/galaxy/preferences_admin_api_key.html';
 
 /* Genes with adjusted p < 0.1 and |log2 fold change| > 0.5: DESeq2 on the counts of Zenodo record 14056162. */
 const genes: [name: string, log2fc: number][] = [
@@ -73,7 +75,7 @@ const sites = [
         </p>
         <div class="hg-hero__actions">
           <a class="hg-go" href="#connect">Get started</a>
-          <a class="hg-alt" href="#local">Run it on your own computer</a>
+          <a class="hg-alt" href="#local">Run the connection yourself</a>
         </div>
         <p class="hg-hero__apps">Claude · ChatGPT · Codex · Grok</p>
       </div>
@@ -145,6 +147,7 @@ const sites = [
             </li>
             <li>Connect Galaxy in the plugin's <strong>Connectors</strong> tab.</li>
           </ol>
+          <p>On a Team or Enterprise plan, an owner may need to allow the connector first.</p>
         </div>
         <div class="hg-panel" data-app="claude-code">
           <pre data-copy><code>/plugin marketplace add galaxyproject/galaxy-hosted-plugin
@@ -173,6 +176,10 @@ codex plugin add galaxy-plugin@galaxy-plugins</code></pre>
         <div class="hg-panel" data-app="other">
           <p>Add a remote MCP server:</p>
           <pre data-copy><code>{HOST}/mcp</code></pre>
+          <p>
+            Only registered apps can sign in. See the
+            <a href={CLIENTS}>settings for VS Code, Cursor, Gemini and others</a>.
+          </p>
         </div>
       </div>
     </li>
@@ -180,7 +187,8 @@ codex plugin add galaxy-plugin@galaxy-plugins</code></pre>
       <h3>Connect your Galaxy site</h3>
       <p>
         Choose it on the <code>mcp.galaxyproject.org</code> page your app opens. Then sign in with your Galaxy account
-        where the site offers it, or paste your API key.
+        where the site offers it, or paste your API key from <strong>User → Preferences → Manage API key</strong>
+        (<a href={KEY_GUIDE}>how to</a>). Never paste a key into a chat.
       </p>
       <ul class="hg-sites">
         {sites.map((s) => <li>
@@ -580,5 +588,14 @@ codex plugin add galaxy-plugin@galaxy-plugins</code></pre>
     border-top: 1px solid var(--ag-line);
     color: var(--color-galaxy-grey, #58585a);
     font-size: 0.9rem;
+  }
+
+  @media print {
+    .hg-demo figcaption,
+    .hg-demo figcaption a,
+    .hg-hero__apps,
+    .hg-alt {
+      color: #000;
+    }
   }
 </style>

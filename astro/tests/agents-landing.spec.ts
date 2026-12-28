@@ -70,7 +70,10 @@ test.describe('Agents setup page (/agents/)', () => {
     expect(errors).toEqual([]);
   });
 
-  test('hosted setup shows one app at a time, by mouse and keyboard, with copyable commands', async ({ page }) => {
+  test('hosted setup shows one app at a time, by mouse and keyboard, with copyable commands', async ({
+    page,
+    context,
+  }) => {
     await page.goto('/agents/');
     const panels = page.locator('.hg-panel:visible');
     const commands = {
@@ -87,10 +90,41 @@ test.describe('Agents setup page (/agents/)', () => {
       await expect(panels).toHaveCount(1);
       await expect(panels).toContainText(text);
     }
-    await expect(panels.locator('.code-copy')).toBeVisible();
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await panels.locator('.code-copy').click();
+    await expect(panels.locator('.code-copy')).toContainText('Copied');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('https://mcp.galaxyproject.org/mcp');
+    await page.getByRole('radio', { name: 'Other', exact: true }).focus();
     await page.keyboard.press('ArrowLeft');
     await expect(page.getByRole('radio', { name: 'Grok', exact: true })).toBeChecked();
     await expect(panels).toContainText('grok plugin install');
+  });
+
+  test('hosted setup works without JavaScript', async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto('/agents/');
+    await page.getByRole('radio', { name: 'Codex', exact: true }).check();
+    await expect(page.locator('.hg-panel:visible')).toHaveCount(1);
+    await expect(page.locator('.hg-panel:visible')).toContainText('codex plugin add galaxy-plugin');
+    await context.close();
+  });
+
+  test('a guide deep link on a phone lands below the fixed header', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/agents/#guide-codex');
+    await guidesMounted(page);
+    const pickerTop = () => page.locator('.hstep--picker').evaluate((el) => el.getBoundingClientRect().top);
+    // The page scrolls smoothly: wait until two readings in a row agree, away from the start.
+    let last = await pickerTop();
+    await expect(async () => {
+      const previous = last;
+      last = await pickerTop();
+      expect(last).toBe(previous);
+      expect(last).toBeLessThan(844);
+    }).toPass({ intervals: [200] });
+    const header = await page.locator('.site-mobile-header').evaluate((el) => el.getBoundingClientRect().bottom);
+    expect(last).toBeGreaterThanOrEqual(header);
   });
 
   test('tabs switch panels, update URL hash, and support keyboard navigation', async ({ page }) => {
