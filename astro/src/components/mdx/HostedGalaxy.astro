@@ -1,38 +1,17 @@
 ---
 /**
  * HostedGalaxy: the hosted connection at mcp.galaxyproject.org, for /agents/:
- * hero with an example chat, then setup in three steps.
+ * hero with example conversations, then setup in three steps.
  *
  * The app picker is a set of radio buttons and works without JavaScript.
  */
 import bandsCss from '../agent-pages/bands.css?raw';
+import HostedGalaxyDemo from './HostedGalaxyDemo.astro';
 
 const HOST = 'https://mcp.galaxyproject.org';
 const PLUGIN = 'https://github.com/galaxyproject/galaxy-hosted-plugin';
 const CLIENTS = 'https://github.com/goeckslab/galaxy-mcp-service/blob/main/docs/broker.md#connect-a-supported-client';
 const KEY_GUIDE = 'https://training.galaxyproject.org/training-material/faqs/galaxy/preferences_admin_api_key.html';
-
-/* Genes with adjusted p < 0.1 and |log2 fold change| > 0.5: DESeq2 on the counts of Zenodo record 14056162. */
-const genes: [name: string, log2fc: number][] = [
-  ['BNA4', 1.96],
-  ['BAT2', 1.62],
-  ['YEF3', -0.54],
-  ['TEF4', -0.58],
-  ['TDH2', -0.64],
-  ['LEU1', -0.88],
-  ['SSB1', -0.96],
-  ['GDH1', -1.32],
-  ['VTC4', -1.37],
-  ['VTC3', -1.42],
-  ['snR54', -1.44],
-  ['PHO84', -1.95],
-  ['PHO5', -2.15],
-  ['CHD1', -7.18],
-];
-const MIN = -8;
-const MAX = 2.6;
-const pct = (v: number) => ((v - MIN) / (MAX - MIN)) * 100;
-const label = (v: number) => (v > 0 ? '+' : '−') + Math.abs(v).toFixed(2);
 
 const apps = [
   { id: 'claude', name: 'Claude' },
@@ -70,36 +49,7 @@ const sites = [
         </div>
       </div>
 
-      <figure class="hg-demo">
-        <div class="hg-chat">
-          <p class="hg-chat__ask">
-            Which genes change between the two conditions in my yeast RNA-seq history? Plot the significant ones.
-          </p>
-          <p class="hg-chat__used">Used Galaxy · read “Annotate DESeq2/DEXSeq output tables on dataset 5 and 6”</p>
-          <p class="hg-chat__say">
-            <strong>14 genes</strong> pass adjusted p &lt; 0.1 and |log<sub>2</sub>FC| &gt; 0.5: 12 down, 2 up.
-          </p>
-          <div class="hg-plot">
-            <p class="hg-plot__title">log<sub>2</sub> fold change, changed vs. reference</p>
-            <ul class="hg-plot__rows">
-              {genes.map(([name, v]) => <li>
-                <span class="hg-plot__gene">{name}</span>
-                <span class="hg-plot__track" style={`--zero: ${pct(0).toFixed(2)}%`}>
-                  <span
-                    class:list={['hg-plot__bar', v > 0 && 'is-up']}
-                    style={`left: ${pct(Math.min(v, 0)).toFixed(2)}%; width: ${(pct(Math.abs(v)) - pct(0)).toFixed(2)}%`}
-                  ></span>
-                </span>
-                <span class="hg-plot__value">{label(v)}</span>
-              </li>)}
-            </ul>
-          </div>
-        </div>
-        <figcaption>
-          Example with real results: DESeq2 on usegalaxy.org, counts from
-          <a href="https://zenodo.org/records/14056162">Zenodo</a>.
-        </figcaption>
-      </figure>
+      <HostedGalaxyDemo />
     </div>
   </div>
 </section>
@@ -233,107 +183,6 @@ codex plugin add galaxy-plugin@galaxy-plugins</code></pre>
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 3px;
-  }
-
-  .hg-demo {
-    margin: 0;
-    min-width: 0;
-  }
-
-  .hg-demo figcaption {
-    margin-top: 0.7rem;
-    color: rgba(255, 255, 255, 0.85);
-    font-size: 0.85rem;
-  }
-
-  .hg-demo figcaption a {
-    color: #fff;
-    text-decoration: underline;
-  }
-
-  .hg-chat {
-    padding: 1.15rem 1.25rem 1.25rem;
-    border-radius: 0.85rem;
-    background: #fff;
-    color: var(--ag-dark);
-    font-size: 0.95rem;
-    line-height: 1.5;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
-  }
-
-  .hg-chat p {
-    margin: 0;
-  }
-
-  .hg-chat .hg-chat__ask {
-    width: fit-content;
-    max-width: 88%;
-    margin-left: auto;
-    padding: 0.65rem 0.95rem;
-    border-radius: 0.85rem 0.85rem 0.2rem;
-    background: var(--color-light-bg, #edf4fa);
-  }
-
-  .hg-chat .hg-chat__used {
-    margin-top: 0.85rem;
-    color: var(--color-galaxy-grey, #58585a);
-    font-size: 0.82rem;
-  }
-
-  .hg-chat .hg-chat__say {
-    margin-top: 0.35rem;
-  }
-
-  .hg-plot {
-    margin-top: 0.8rem;
-    padding: 0.8rem 0.95rem;
-    border: 1px solid color-mix(in srgb, var(--ag-primary) 16%, transparent);
-    border-radius: 0.6rem;
-  }
-
-  .hg-plot .hg-plot__title {
-    margin-bottom: 0.45rem;
-    font-size: 0.82rem;
-    font-weight: 700;
-  }
-
-  .hg-plot__rows {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: 0.76rem;
-    line-height: 1.35;
-  }
-
-  .hg-plot__rows li {
-    display: grid;
-    grid-template-columns: 3.1rem minmax(0, 1fr) 2.8rem;
-    gap: 0.5rem;
-    align-items: center;
-  }
-
-  .hg-plot__value {
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .hg-plot__track {
-    position: relative;
-    height: 1.02rem;
-    background: linear-gradient(#9aa5b1, #9aa5b1) var(--zero) 0 / 1px 100% no-repeat;
-  }
-
-  .hg-plot__bar {
-    position: absolute;
-    top: 0.16rem;
-    bottom: 0.16rem;
-    border-radius: 2px 0 0 2px;
-    background: #2f6ea5;
-  }
-
-  .hg-plot__bar.is-up {
-    border-radius: 0 2px 2px 0;
-    background: #c2571a;
   }
 
   .hg-band h2 {
@@ -539,8 +388,6 @@ codex plugin add galaxy-plugin@galaxy-plugins</code></pre>
   }
 
   @media print {
-    .hg-demo figcaption,
-    .hg-demo figcaption a,
     .hg-alt {
       color: #000;
     }

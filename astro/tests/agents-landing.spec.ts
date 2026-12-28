@@ -1,8 +1,8 @@
 import { test, expect, type Page } from '@playwright/test';
 
 /**
- * /agents/ -- the hosted connection only: hero with an example chat and three
- * steps. /agents/local/ -- the guides for running it on your own computer: 6
+ * /agents/ -- the hosted connection only: hero with example conversations and
+ * three steps. /agents/local/ -- the guides for running it on your own computer: 6
  * harness tabs (Claude Code, Codex CLI, Antigravity, Orbit, Claude Desktop,
  * Pi / Cursor / Other), each with its own steps. Old /agents/#guide-<id> links
  * go on to /agents/local/.
@@ -102,6 +102,33 @@ test.describe('Agents setup pages (/agents/, /agents/local/)', () => {
     await expect(page.locator('.hg-panel:visible')).toHaveCount(1);
     await expect(page.locator('.hg-panel:visible')).toContainText('codex plugin add galaxy-plugin');
     await context.close();
+  });
+
+  test('example conversations play in turn, pause, and open by name', async ({ page }) => {
+    await page.goto('/agents/');
+    const demo = page.locator('[data-hosted-demo]');
+    const scene = demo.locator('.hg-scene:visible');
+    await expect(demo.locator('.is-live')).toBeVisible();
+    await expect(scene).toHaveAttribute('data-scene', 'find');
+    await expect(scene).toHaveAttribute('data-scene', 'plot', { timeout: 15_000 });
+
+    await demo.getByRole('button', { name: 'Pause' }).click();
+    await expect(demo.getByRole('button', { name: 'Play' })).toBeVisible();
+    await demo.getByRole('radio', { name: 'Run a tool' }).check();
+    await expect(scene).toHaveAttribute('data-scene', 'run');
+    // Paused, a chosen conversation shows in full.
+    await expect(scene.locator('[data-at]:not(.is-in)')).toHaveCount(0);
+    await expect(scene).toContainText('812 reads');
+  });
+
+  test('example conversations stand still with reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/agents/');
+    const demo = page.locator('[data-hosted-demo]');
+    await expect(demo.getByRole('button', { name: 'Play' })).toBeVisible();
+    await expect(demo.locator('.is-live')).toHaveCount(0);
+    await demo.getByRole('radio', { name: 'Read and plot' }).check();
+    await expect(demo.getByRole('img', { name: /14 genes/ })).toBeVisible();
   });
 
   test('/agents/ holds only the hosted setup, with one link to the local guides', async ({ page }) => {
