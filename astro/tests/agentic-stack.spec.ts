@@ -58,7 +58,7 @@ test.describe('Agentic stack page', () => {
 
     // Coding agent first, Orbit second.
     const choices = page.locator('.ag-choice a.ag-go');
-    await expect(choices.nth(0)).toHaveAttribute('href', '/agents/');
+    await expect(choices.nth(0)).toHaveAttribute('href', '/agents/local/');
     await expect(choices.nth(1)).toHaveAttribute('href', '/agents/orbit/');
 
     // Every destination the page promises, each linked at least once.
@@ -66,7 +66,7 @@ test.describe('Agentic stack page', () => {
       '#get-started',
       'https://udt-signup.galaxyproject.org/',
       '/tools/user-defined-tools/',
-      '/agents/',
+      '/agents/local/',
       '/agents/orbit/',
       'https://galaxyproject.github.io/orbit/',
     ]) {

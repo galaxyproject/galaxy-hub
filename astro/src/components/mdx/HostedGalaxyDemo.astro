@@ -1,0 +1,303 @@
+---
+/**
+ * HostedGalaxyDemo: three screen recordings of claude.ai using Galaxy, played in
+ * turn in the hero of HostedGalaxy. Waiting is sped up and long answers are cut short.
+ *
+ * Without JavaScript each recording has the browser's own controls; with reduced
+ * motion the stills stand until someone presses Play.
+ */
+const DIR = '/images/agents/hosted';
+const scenes = [
+  {
+    id: 'find',
+    name: 'Find',
+    alt: 'Claude finds the latest yeast RNA-seq history, shows it as a Galaxy card, and sums up the analysis in it.',
+  },
+  {
+    id: 'plot',
+    name: 'Read and plot',
+    alt: 'Claude reads the DESeq2 results of the yeast history, names the genes that change, and draws their fold changes.',
+  },
+  {
+    id: 'run',
+    name: 'Run a tool',
+    alt: 'Claude loads a FASTQ file into a new Galaxy history, runs SeqKit stats, and reports 812 reads of 296 bases.',
+  },
+];
+---
+
+<figure class="hg-demo" data-hosted-demo>
+  <div class="hg-chat">
+    <div class="hg-chat__bar">
+      <fieldset class="hg-scenes">
+        <legend>Example recording</legend>
+        {scenes.map((s, i) => <label>
+          <input type="radio" name="hosted-scene" value={s.id} checked={i === 0} />
+          <span>{s.name}</span>
+        </label>)}
+      </fieldset>
+      <button type="button" class="hg-play is-paused" hidden>
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="currentColor">
+          <path class="hg-play__pause" d="M4 2h3v12H4zM9 2h3v12H9z"></path>
+          <path class="hg-play__play" d="M4 2l9 6-9 6z"></path>
+        </svg>
+        <span class="hg-play__label">Play</span>
+      </button>
+    </div>
+    {scenes.map((s) => (
+      <video
+        data-scene={s.id}
+        src={`${DIR}/${s.id}.mp4`}
+        poster={`${DIR}/${s.id}.webp`}
+        width="968"
+        height="1392"
+        aria-label={s.alt}
+        preload="none"
+        muted
+        playsinline
+        controls
+      />
+    ))}
+  </div>
+  <figcaption>
+    Screen recordings of Claude with usegalaxy.org, December 2026. Waiting is sped up, and long answers are cut short.
+    Data: <a href="https://zenodo.org/records/14056162">yeast counts</a>,
+    <a href="https://zenodo.org/records/3977236">reads</a>.
+  </figcaption>
+</figure>
+
+<style>
+  .hg-demo {
+    width: 100%;
+    max-width: 26rem;
+    margin: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .hg-demo {
+      margin-inline: auto;
+    }
+  }
+
+  .hg-demo figcaption {
+    margin-top: 0.7rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.85rem;
+  }
+
+  .hg-demo figcaption a {
+    color: #fff;
+    text-decoration: underline;
+  }
+
+  .hg-chat {
+    overflow: hidden;
+    border-radius: 0.85rem;
+    background: #fff;
+    color: var(--ag-dark);
+    line-height: 1.5;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  }
+
+  .hg-chat__bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0 0.5rem;
+    padding: 0.4rem 0.6rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--ag-primary) 16%, transparent);
+  }
+
+  .hg-scenes {
+    display: flex;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .hg-scenes legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .hg-scenes label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .hg-scenes input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .hg-scenes span {
+    display: block;
+    padding: 0.6rem;
+    border-radius: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .hg-scenes input:checked + span {
+    background: var(--color-light-bg, #edf4fa);
+    color: var(--ag-primary);
+    box-shadow: inset 0 -3px var(--ag-primary);
+  }
+
+  .hg-scenes input:focus-visible + span,
+  .hg-play:focus-visible {
+    outline: 2px solid var(--ag-primary);
+    outline-offset: -2px;
+  }
+
+  .hg-play {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex: none;
+    padding: 0.6rem;
+    border: 0;
+    border-radius: 0.4rem;
+    background: none;
+    color: var(--ag-primary);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .hg-play[hidden],
+  .hg-play:not(.is-paused) .hg-play__play,
+  .hg-play.is-paused .hg-play__pause {
+    display: none;
+  }
+
+  .hg-chat video {
+    display: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 968 / 1392;
+  }
+
+  .hg-chat:has(input[value='find']:checked) [data-scene='find'],
+  .hg-chat:has(input[value='plot']:checked) [data-scene='plot'],
+  .hg-chat:has(input[value='run']:checked) [data-scene='run'] {
+    display: block;
+  }
+
+  @media (max-width: 420px) {
+    .hg-play__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .hg-scenes span {
+      padding-inline: 0.5rem;
+    }
+  }
+
+  @media print {
+    .hg-demo figcaption,
+    .hg-demo figcaption a {
+      color: #000;
+    }
+  }
+</style>
+
+<script>
+  function mount(root: HTMLElement) {
+    const button = root.querySelector<HTMLButtonElement>('.hg-play')!;
+    const label = button.querySelector('.hg-play__label')!;
+    const radios = Array.from(root.querySelectorAll<HTMLInputElement>('.hg-scenes input'));
+    const videos = radios.map((r) => root.querySelector<HTMLVideoElement>(`[data-scene="${r.value}"]`)!);
+
+    let current = radios.findIndex((r) => r.checked);
+    let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let onScreen = false;
+
+    function update() {
+      button.classList.toggle('is-paused', !playing);
+      label.textContent = playing ? 'Pause' : 'Play';
+      videos.forEach((video, i) => {
+        if (i !== current || !playing || !onScreen) video.pause();
+      });
+      if (!playing || !onScreen) return;
+      videos[current].play().catch((error: DOMException) => {
+        // AbortError is our own pause or switch. Otherwise it cannot play: autoplay is off or the file did not load.
+        if (error.name === 'AbortError') return;
+        playing = false;
+        update();
+      });
+    }
+
+    function open(index: number) {
+      current = index;
+      radios[index].checked = true;
+      // Paused, a recording shows its still, which holds the answer; its first frame holds only the question.
+      if (!playing) videos[index].load();
+      else if (videos[index].currentTime > 0) videos[index].currentTime = 0;
+      update();
+    }
+
+    videos.forEach((video, i) => {
+      video.controls = false;
+      video.muted = true;
+      video.addEventListener('ended', () => {
+        if (playing && i === current) open((current + 1) % videos.length);
+      });
+    });
+    radios.forEach((radio, i) => {
+      radio.addEventListener('change', () => open(i));
+      // The next recording must not change the choice under someone who is on it with the keyboard.
+      const hold = () => {
+        if (!playing || !radio.matches(':focus-visible')) return;
+        playing = false;
+        update();
+        videos[current].load(); // back to the still, which holds the answer
+      };
+      radio.addEventListener('focus', hold);
+      radio.addEventListener('keyup', hold);
+    });
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      playing = !playing;
+      update();
+    });
+
+    const seen = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      update();
+    });
+    seen.observe(root.querySelector('.hg-chat')!);
+    update();
+
+    return () => {
+      seen.disconnect();
+      videos.forEach((video) => video.pause());
+    };
+  }
+
+  let unmount: (() => void) | undefined;
+  document.addEventListener('astro:page-load', () => {
+    const root = document.querySelector<HTMLElement>('[data-hosted-demo]');
+    if (root) unmount = mount(root);
+  });
+  document.addEventListener('astro:before-swap', () => {
+    unmount?.();
+    unmount = undefined;
+  });
+</script>

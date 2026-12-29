@@ -4,7 +4,8 @@
  *
  * Progressive enhancement: renders nothing server-side. On page load each
  * `.prose pre` is wrapped in a positioned container and given a button that
- * copies the block's text to the clipboard. Included by BaseLayout so every
+ * copies the block's text to the clipboard. Blocks inside `.not-prose` are left
+ * alone unless they carry `data-copy`. Included by BaseLayout so every
  * route that renders prose ships both the script and the styles, and view
  * transitions between routes cannot leave a page with one but not the other.
  */
@@ -143,7 +144,8 @@
 
   function enhance(): void {
     document.querySelectorAll<HTMLElement>('.prose pre').forEach((pre) => {
-      if (pre.closest('.code-block') || pre.closest('.not-prose')) return;
+      if (pre.closest('.code-block')) return;
+      if (pre.closest('.not-prose') && !pre.hasAttribute('data-copy')) return;
       if (!blockText(pre).trim()) return;
 
       // Move the block's own margins to the wrapper so nothing shifts on load.

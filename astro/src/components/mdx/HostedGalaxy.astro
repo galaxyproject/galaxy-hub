@@ -1,0 +1,403 @@
+---
+/**
+ * HostedGalaxy: the hosted connection at mcp.galaxyproject.org, for /agents/:
+ * hero with example recordings, then setup in two steps.
+ *
+ * The app picker is a set of radio buttons and works without JavaScript.
+ */
+import bandsCss from '../agent-pages/bands.css?raw';
+import HostedGalaxyDemo from './HostedGalaxyDemo.astro';
+
+const HOST = 'https://mcp.galaxyproject.org';
+const PLUGIN = 'https://github.com/galaxyproject/galaxy-hosted-plugin';
+const CLIENTS = 'https://github.com/goeckslab/galaxy-mcp-service/blob/main/docs/broker.md#connect-a-supported-client';
+const KEY_GUIDE = 'https://training.galaxyproject.org/training-material/faqs/galaxy/preferences_admin_api_key.html';
+
+const apps = [
+  { id: 'claude', name: 'Claude' },
+  { id: 'claude-code', name: 'Claude Code' },
+  { id: 'codex', name: 'Codex' },
+  { id: 'chatgpt', name: 'ChatGPT' },
+  { id: 'grok', name: 'Grok' },
+  { id: 'other', name: 'Other' },
+];
+
+const sites = [
+  { name: 'Galaxy US', host: 'usegalaxy.org' },
+  { name: 'Europe', host: 'usegalaxy.eu' },
+  { name: 'Australia', host: 'usegalaxy.org.au' },
+  { name: 'France', host: 'usegalaxy.fr' },
+  { name: 'Canada', host: 'usegalaxy.ca' },
+  { name: 'CFDE', host: 'galaxy.cfdeworkspace.org' },
+];
+---
+
+<style is:global set:html={bandsCss}></style>
+
+<section class="ag-top not-prose">
+  <div class="ag-top__hero focus-scope-dark">
+    <div class="ag-top__grid bg-grid-dark" aria-hidden="true"></div>
+    <div class="ag-top__inner hg-hero">
+      <div class="hg-hero__text">
+        <h1 class="ag-top__title">Your Galaxy analyses, <em>in conversation</em></h1>
+        <p class="ag-top__lede">
+          Ask Claude, ChatGPT, Codex or Grok to find your data, run tools and read the results.
+        </p>
+        <div class="hg-hero__actions">
+          <a class="hg-go" href="#connect">Connect Galaxy</a>
+          <a class="hg-alt" href="/agents/local/">Run it on your own computer instead</a>
+        </div>
+      </div>
+
+      <HostedGalaxyDemo />
+    </div>
+  </div>
+</section>
+
+<section class="ag-band ag-band--white hg-band not-prose" aria-labelledby="connect">
+  <h2 id="connect">Connect in two steps</h2>
+  <ol class="hg-steps">
+    <li>
+      <h3>Add Galaxy to your app</h3>
+      <div class="hg-setup">
+        <fieldset class="hg-apps">
+          <legend>Your app</legend>
+          {apps.map((a, i) => <label>
+            <input type="radio" name="hosted-app" value={a.id} checked={i === 0} />
+            <span>{a.name}</span>
+          </label>)}
+        </fieldset>
+
+        <div class="hg-panel" data-app="claude">
+          <ol>
+            <li>Click <strong>Customize</strong>, then <strong>Plugins → Add → Add marketplace</strong>.</li>
+            <li>
+              Enter <code>galaxyproject/galaxy-hosted-plugin</code>, click <strong>Sync</strong>, then
+              <strong>Add</strong> next to Galaxy.
+            </li>
+            <li>Connect Galaxy in the plugin's <strong>Connectors</strong> tab.</li>
+          </ol>
+          <p>On a Team or Enterprise plan, an owner may need to allow the connector first.</p>
+        </div>
+        <div class="hg-panel" data-app="claude-code">
+          <pre data-copy><code>/plugin marketplace add galaxyproject/galaxy-hosted-plugin
+/plugin install galaxy-plugin@galaxy-plugins</code></pre>
+          <p>Then run <code>/mcp</code> to sign in.</p>
+        </div>
+        <div class="hg-panel" data-app="codex">
+          <pre data-copy><code>codex plugin marketplace add galaxyproject/galaxy-hosted-plugin
+codex plugin add galaxy-plugin@galaxy-plugins</code></pre>
+          <p>Sign in with <code>codex mcp login galaxy</code> if asked.</p>
+        </div>
+        <div class="hg-panel" data-app="chatgpt">
+          <ol>
+            <li>Turn on <strong>Developer mode</strong> in <strong>Settings → Security and login</strong>.</li>
+            <li>Create an app: URL <code>{HOST}/mcp</code>, OAuth, client ID <code>galaxy-chatgpt</code>.</li>
+          </ol>
+          <p><a href={`${PLUGIN}#chatgpt-web`}>Full ChatGPT steps, with the Galaxy skill</a></p>
+        </div>
+        <div class="hg-panel" data-app="grok">
+          <pre data-copy><code>grok plugin install 'galaxyproject/galaxy-hosted-plugin#plugins/galaxy-grok'</code></pre>
+          <p>
+            Sign in from <code>/mcps</code>. Using Grok.com?
+            <a href={`${PLUGIN}/blob/main/docs/grok.md`}>See the guide</a>.
+          </p>
+        </div>
+        <div class="hg-panel" data-app="other">
+          <p>Add a remote MCP server:</p>
+          <pre data-copy><code>{HOST}/mcp</code></pre>
+          <p>
+            Only registered apps can sign in. See the
+            <a href={CLIENTS}>settings for VS Code, Cursor, Gemini and others</a>.
+          </p>
+        </div>
+      </div>
+    </li>
+    <li>
+      <h3>Connect your Galaxy site</h3>
+      <p>
+        Choose it on the <code>mcp.galaxyproject.org</code> page your app opens. Then sign in with your Galaxy account
+        where the site offers it, or paste your API key from <strong>User → Preferences → Manage API key</strong>
+        (<a href={KEY_GUIDE}>how to</a>). Never paste a key into a chat.
+      </p>
+      <details class="hg-sites">
+        <summary>Supported sites</summary>
+        <ul>
+          {sites.map((s) => <li><a href={`https://${s.host}`}>{s.name}</a> · {s.host}</li>)}
+        </ul>
+        <p><a href={`${HOST}/support#request-site`}>Request another site</a></p>
+      </details>
+    </li>
+  </ol>
+  <p class="hg-ask">
+    Then ask: <strong>“Show my recent Galaxy histories.”</strong> To add a site or disconnect, ask to “manage my Galaxy
+    connections”.
+  </p>
+  <p class="hg-fine">
+    For non-sensitive research data only. Requested content passes through this service to your AI provider; do not
+    connect clinical, regulated or identifiable human data, and check results yourself.
+    <a href={`${HOST}/privacy`}>Privacy</a> · <a href={`${HOST}/terms`}>Terms</a> ·
+    <a href={`${HOST}/support`}>Support</a> ·
+    <a href={PLUGIN}>GitHub</a>
+  </p>
+</section>
+
+<style>
+  .hg-hero {
+    display: grid;
+    gap: 2.25rem;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .hg-hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 3.5rem;
+    }
+  }
+
+  .hg-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-top: 1.6rem;
+  }
+
+  .hg-go {
+    padding: 0.6rem 1.3rem;
+    border-radius: 0.5rem;
+    background: var(--ag-gold);
+    color: var(--ag-dark);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .hg-go:hover {
+    background: var(--color-galaxy-gold-dark, #d19e00);
+  }
+
+  .hg-alt {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .hg-band h2 {
+    font-weight: 700;
+  }
+
+  .hg-band h3 {
+    margin: 0 0 0.4rem;
+    color: var(--ag-dark);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .hg-band p {
+    max-width: 46rem;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .hg-band a {
+    color: var(--ag-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .hg-band code {
+    padding: 0.1rem 0.35rem;
+    border-radius: 0.25rem;
+    background: color-mix(in srgb, var(--ag-primary) 9%, transparent);
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+
+  .hg-band pre {
+    margin: 0;
+    padding: 0.9rem 5.5rem 0.9rem 1.1rem;
+    border-radius: 0.5rem;
+    background: var(--ag-dark);
+    color: #fff;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+  }
+
+  .hg-band pre code {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  .hg-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: hg;
+  }
+
+  .hg-steps > li {
+    position: relative;
+    counter-increment: hg;
+    padding-left: 3.1rem;
+  }
+
+  .hg-steps > li + li {
+    margin-top: 2rem;
+  }
+
+  .hg-steps > li::before {
+    content: counter(hg);
+    position: absolute;
+    top: -0.15rem;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 999px;
+    background: var(--ag-primary);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .hg-setup {
+    margin-top: 0.8rem;
+    padding: 1.1rem 1.25rem 1.3rem;
+    border: 1px solid var(--ag-line);
+    border-radius: 0.65rem;
+    background: color-mix(in srgb, var(--color-light-bg, #edf4fa) 48%, #fff);
+  }
+
+  .hg-apps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 1.1rem;
+    padding: 0;
+    border: 0;
+  }
+
+  .hg-apps legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .hg-apps label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .hg-apps input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .hg-apps span {
+    display: block;
+    padding: 0.4rem 0.95rem;
+    border: 1px solid color-mix(in srgb, var(--ag-primary) 30%, transparent);
+    border-radius: 0.5rem;
+    background: #fff;
+    color: var(--ag-dark);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .hg-apps input:checked + span {
+    border-color: var(--ag-primary);
+    background: var(--ag-primary);
+    color: #fff;
+  }
+
+  .hg-apps input:focus-visible + span {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-focus-inner);
+  }
+
+  .hg-panel {
+    display: none;
+  }
+
+  .hg-setup:has(input[value='claude']:checked) [data-app='claude'],
+  .hg-setup:has(input[value='claude-code']:checked) [data-app='claude-code'],
+  .hg-setup:has(input[value='codex']:checked) [data-app='codex'],
+  .hg-setup:has(input[value='chatgpt']:checked) [data-app='chatgpt'],
+  .hg-setup:has(input[value='grok']:checked) [data-app='grok'],
+  .hg-setup:has(input[value='other']:checked) [data-app='other'] {
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .hg-panel ol {
+    margin: 0;
+    padding-left: 1.3rem;
+    list-style: decimal;
+    line-height: 1.6;
+  }
+
+  .hg-panel li + li {
+    margin-top: 0.35rem;
+  }
+
+  .hg-sites {
+    margin-top: 0.8rem;
+  }
+
+  .hg-sites summary {
+    width: fit-content;
+    color: var(--ag-primary);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .hg-sites ul {
+    margin: 0.5rem 0;
+    padding-left: 1.3rem;
+    list-style: disc;
+    line-height: 1.7;
+  }
+
+  .hg-band .hg-ask {
+    margin-top: 1.5rem;
+    padding-left: 3.1rem;
+  }
+
+  .hg-band .hg-fine {
+    max-width: 64rem;
+    margin-top: 2.25rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--ag-line);
+    color: var(--color-galaxy-grey, #58585a);
+    font-size: 0.9rem;
+  }
+
+  @media print {
+    .hg-alt {
+      color: #000;
+    }
+  }
+</style>
+
+<script>
+  /* The local guides used to be on this page: send their old links on. */
+  function forwardGuideLinks() {
+    if (!document.querySelector('.hg-hero')) return;
+    if (location.hash.startsWith('#guide-')) location.replace(`/agents/local/${location.hash}`);
+  }
+  document.addEventListener('astro:page-load', forwardGuideLinks);
+  window.addEventListener('hashchange', forwardGuideLinks);
+</script>

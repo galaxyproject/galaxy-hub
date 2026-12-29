@@ -164,7 +164,7 @@ Log in to [usegalaxy.org](https://usegalaxy.org) and open **User › Preferences
 
 Claude Code, Codex, Antigravity, Pi, or Cursor. Install two plugins: the Galaxy connection (`galaxy-mcp`) and the Galaxy skills, including `udt-authoring`, which the agent follows when it writes a tool. Claude Desktop gets the one-click MCP connection.
 
-<p class="ag-links"><a class="ag-go" href="/agents/">Set up your agent</a></p>
+<p class="ag-links"><a class="ag-go" href="/agents/local/">Set up your agent</a></p>
 
 </div>
 <div class="ag-choice">

@@ -342,6 +342,7 @@ export const KNOWN_COMPONENTS = [
   'CofestProject',
   'AgentShells',
   'HarnessGuides',
+  'HostedGalaxy',
   'HarnessGuide',
   'AgenticStack',
   'AgentsLanding',
