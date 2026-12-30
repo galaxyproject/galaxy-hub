@@ -45,6 +45,7 @@ export interface SidebarGroups {
 const DEFAULT_TOP_LINKS: SidebarLink[] = [
   { label: 'News', href: '/news/', scope: 'global' },
   { label: 'Events', href: '/events/', scope: 'global' },
+  { label: 'Agents', href: '/agents/', scope: 'global' },
 ];
 
 const DEFAULT_SECTIONS: SidebarSection[] = [
@@ -95,7 +96,6 @@ const DEFAULT_SECTIONS: SidebarSection[] = [
       { label: 'Monkeypox', href: '/projects/mpxv/', scope: 'global' },
       { label: 'VGP', href: '/projects/vgp/', scope: 'global' },
       { label: 'BRC Analytics', href: 'https://brc-analytics.org/', external: true, scope: 'global' },
-      { label: 'Agentic Galaxy', href: '/agents/', scope: 'global' },
     ],
   },
 ];
