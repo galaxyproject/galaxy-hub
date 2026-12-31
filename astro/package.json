@@ -57,7 +57,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "codemirror": "^6.0.2",
-    "glob": "^15.0.9",
+    "glob": "^15.0.14",
     "gray-matter": "^4.0.3",
     "lucide-static": "^1.94.0",
     "marked": "^18.4.2",
