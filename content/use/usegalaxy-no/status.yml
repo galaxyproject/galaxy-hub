@@ -1,34 +1,49 @@
 schema_version: 1
 platform_url: https://usegalaxy.no
-last_checked: "2026-12-16T01:18:43Z"
-last_success: "2026-12-16T01:18:43Z"
+last_checked: "2027-01-02T01:17:28Z"
+last_success: "2027-01-02T01:17:28Z"
 consecutive_failures: 0
 last_request:
     ok: true
     http_status: 200
-    response_time_ms: 511
+    response_time_ms: 619
     error: null
 observed:
     status: up
-    since: "2025-11-25T21:23:12Z"
+    since: "2026-12-29T01:27:01Z"
 public:
     status: up
-    since: "2025-11-25T21:23:12Z"
+    since: "2026-12-29T01:27:01Z"
 current_release: false
 counts:
-    tools: 2455
+    tools: 2456
     genomes: 1219
 steps:
     version:
-        last_success: "2026-12-16T01:18:43Z"
-        last_checked: "2026-12-16T01:18:43Z"
+        last_success: "2027-01-02T01:17:28Z"
+        last_checked: "2027-01-02T01:17:28Z"
     tools:
-        last_checked: "2026-12-16T01:18:43Z"
-        last_success: "2026-12-16T01:18:43Z"
-        count: 2455
+        last_checked: "2027-01-02T01:17:28Z"
+        last_success: "2027-01-02T01:17:28Z"
+        count: 2456
     references:
-        last_checked: "2026-12-16T01:18:43Z"
-        last_success: "2026-12-16T01:18:43Z"
+        last_checked: "2027-01-02T01:17:28Z"
+        last_success: "2027-01-02T01:17:28Z"
         count: 1219
-transitions: []
-failures: []
+transitions:
+    - time: "2026-12-29T01:27:01Z"
+      from: checking
+      to: up
+    - time: "2026-12-26T01:17:36Z"
+      from: up
+      to: checking
+failures:
+    - time: "2026-12-28T01:27:16Z"
+      step: version
+      error: "Connection error: HTTPSConnectionPool(host='usegalaxy.no', port=443): Max retries exceeded with url: /api/version (Caused by NewConnectionError(\"HTTPSConnection(host='usegalaxy.…"
+    - time: "2026-12-27T01:18:28Z"
+      step: version
+      error: "Connection error: HTTPSConnectionPool(host='usegalaxy.no', port=443): Max retries exceeded with url: /api/version (Caused by NewConnectionError(\"HTTPSConnection(host='usegalaxy.…"
+    - time: "2026-12-26T01:17:36Z"
+      step: version
+      error: "Connection error: HTTPSConnectionPool(host='usegalaxy.no', port=443): Max retries exceeded with url: /api/version (Caused by NewConnectionError(\"HTTPSConnection(host='usegalaxy.…"

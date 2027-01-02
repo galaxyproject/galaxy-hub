@@ -21,7 +21,7 @@ domains:
           timezone: Europe/Oslo
           currency: NOK
       response:
-          time: "2026-12-16T01:18:43Z"
+          time: "2027-01-02T01:17:28Z"
           status_code: 200
-          response_time_ms: 511
+          response_time_ms: 619
           reason: OK
